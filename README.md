@@ -17,12 +17,13 @@ single follow-ups only when an answer opens a new branch. Fewer round trips, sam
 ## Install
 
 ```sh
-# from npm, into a named profile
-dsh plugin --profile <profile> add @slyr/dsh-grill-me
+# straight from GitHub, into a named profile
+dsh plugin --profile <profile> add github:slyr-eng/dsh-grill-me
 ```
 
 Or in the Harness UI: **Plugins → Add plugin** and pick the local directory. Or let the agent do it
-with `plugin_manager` → `install_bundle`.
+with `plugin_manager` → `install_bundle`. There is no npm release yet — everything installs from
+this repository.
 
 Installing a bundle can activate through hot reload; open a new session afterwards so the session
 skill catalog is rebuilt. Then check **Plugins** for the `Grill me` row and its
