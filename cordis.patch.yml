@@ -1,0 +1,24 @@
+# grill-me — profile patch.
+#
+# This bundle ships no executable code. It inserts one extra row of the
+# `@deepseek-ai/dsh-skill-filesystem` provider that DSH already ships, pointed at
+# the skill folder inside this package. The provider parses every
+# `skills/<name>/SKILL.md` it finds there and publishes the skill through
+# `ctx.skills`, so the agent's skill catalog can list `grill-me` and the `skill`
+# tool can load its body on demand.
+#
+# The package path is resolved from the installed package identity anchored at
+# the profile (Loader `baseUrl`), never guessed from the profile directory. Keep
+# the directory name and the `name` field in package.json in sync with the
+# specifier below; `./package.json` is exported from package.json so that this
+# resolution works.
+#
+# Disable the skill without uninstalling: patch this row by id in the profile's
+# own cordis.patch.yml, or switch the bundle/plugin off from Plugins.
+- insert:
+    - id: grill-me-skill-filesystem
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: grill-me
+        includeDefaultRoots: false
+        bundledSkillDir: !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(String(baseUrl).endsWith('/') ? baseUrl : String(baseUrl) + '/').resolve('@slyr/dsh-grill-me/package.json')), 'skills')"

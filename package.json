@@ -1,0 +1,54 @@
+{
+  "name": "@slyr/dsh-grill-me",
+  "version": "0.1.0",
+  "description": "Relentless plan-and-design interview skill for DeepSeek Harness. Asks the next 3-6 independent decisions as one batch, then narrows to single follow-ups only when an answer opens a new branch.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "skill",
+    "grill-me",
+    "design-review",
+    "decision-tree"
+  ],
+  "homepage": "https://github.com/slyr-eng/dsh-grill-me#readme",
+  "bugs": {
+    "url": "https://github.com/slyr-eng/dsh-grill-me/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/slyr-eng/dsh-grill-me.git"
+  },
+  "license": "MIT",
+  "author": "糖醋里脊 <27739829457@qq.com>",
+  "type": "module",
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "icon": "icon.svg",
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills",
+    "docs",
+    "assets",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.0",
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

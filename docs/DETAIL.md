@@ -1,0 +1,1 @@
+![A design interview branches into a decision tree and ends as a settled list of decisions](preview.svg)
