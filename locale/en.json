@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Grill me",
-    "description": "Adds the grill-me skill: a relentless interview about your plan or design that walks the decision tree and asks the next 3-6 decisions as one batch, then narrows to single follow-ups only when an answer opens a new branch. Say \"grill me\" or ask to stress-test a plan to trigger it. It asks through the question popup with 2-4 concrete options, looks answers up in the codebase itself when they are discoverable there, and ends with a summary of the decisions made. It only interviews: implementation starts when you ask for it.",
+    "description": "Adds the grill-me skill: a relentless interview about your plan or design that walks the decision tree and asks the next 3-4 provably independent decisions as one batch, then narrows to single follow-ups only when an answer opens a new branch. Say \"grill me\", type /grill-me, or ask to stress-test a plan to trigger it. It shows the decision tree before each batch, asks through the question popup with concrete options, looks answers up in the codebase itself when they are discoverable there, stops on an explicit condition, and ends with a decision record you can save to a file. It only interviews: implementation starts when you ask for it.",
     "detail": "docs/DETAIL.md"
   }
 }

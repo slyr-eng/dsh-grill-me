@@ -9,8 +9,9 @@ What that means in practice:
   decision tree branch by branch, one decision per question, 2–4 concrete options, look up what the
   codebase can answer instead of asking, acknowledge briefly, end with a summary.
 - **Every line of text here was written for this package.** The skill body was rewritten for DSH:
-  the question channel is `ask_user_question`, the asking rhythm is batched (3–6 independent
-  questions per batch), and a plain-text fallback plus skip semantics were added.
+  the question channel is `ask_user_question`, the asking rhythm is batched (3–4 provably
+  independent questions per batch, with the decision tree shown first), and a plain-text fallback,
+  skip semantics, explicit stop conditions and a decision record were added.
 - **The original repository carries no license file.** No code or text is copied from it, and this
   package does not claim or relicense anything that repository may own. `LICENSE` (MIT) covers the
   contents of this package only.

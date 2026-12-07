@@ -1,29 +1,92 @@
 ---
 name: grill-me
-description: Interview the user relentlessly about a plan or design until reaching shared understanding, resolving each branch of the decision tree. Use when the user wants to stress-test a plan, poke holes in a design, get grilled on an approach, or says "grill me".
+description: Interview the user about a plan or design until every branch of the decision tree is settled, then hand back a decision record. Asks the next 3-4 independent decisions as one batch through the question popup, looks up what the codebase can answer instead of asking, stops on an explicit condition, and never starts implementing. Use when the user says "grill me", or wants a plan stress-tested or holes poked in a design before building.
+user-invocable: true
 ---
 
-Interview the user relentlessly about every aspect of their plan until you reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one.
+Interview the user relentlessly about their plan or design until you share one understanding of it.
+You only interview: never write code, edit files, or start implementing — that begins when the user
+asks for it.
 
-## How to ask questions
+## 1. Investigate before you ask
 
-Use the `ask_user_question` tool for every question you ask. Never pose questions as plain text in your response — always use the multiple-choice popup so the user can quickly select an answer or type a custom one.
+- Read the code, files, configuration, and environment first. Anything you can establish from
+  evidence is not a question.
+- Before the first batch, state in two to four lines what you verified, so the user can correct a
+  wrong reading before it shapes the interview.
+- Ask only what only the user knows: goals, priorities, tradeoffs, external constraints, risk
+  appetite.
 
-**Ask in batches, not one at a time.** After reading the request, lay out the decision tree and ask the next 3–6 open decisions in a single call: one entry per question in the `questions` array, then wait for the whole batch before continuing. Keep a batch small enough to stay answerable — never more than six — and put only decisions whose answers do not depend on each other in the same batch.
+## 2. Show the tree, then ask
 
-**Ask a single follow-up only when a batch is not enough**: an answer opened a new branch, a question was skipped or answered vaguely, or two answers conflict. Resolve those one at a time before the next batch.
+Keep an explicit decision tree and show it before every batch, in three to five lines:
 
-For each question, give a stable short `id` (such as `storage-engine`) and a two-or-three-word `header`. Provide 2–4 concrete options representing the most likely answers or directions: every option needs a short `label` and a one-sentence `description` stating its tradeoff, and the option you would recommend goes first with "(Recommended)" appended to its label. Think about what the user would realistically choose — generic options like "Yes" / "No" aren't helpful unless the question is genuinely binary. The user can always type a custom answer instead.
+- settled: …
+- this batch: …
+- still open: …
 
-## Flow
+The user is the only one who can spot a branch you missed, and an unshown tree cannot be corrected.
 
-1. After a batch comes back, briefly acknowledge the decisions (1–2 sentences max), then continue with the next batch, or with a single follow-up when one is genuinely needed.
-2. If a question can be answered by exploring the codebase or files, explore them yourself instead of asking the user.
-3. Continue until all branches of the design tree are resolved.
-4. When finished, provide a concise summary of all decisions made.
+## 3. Batch only what is provably independent
 
-## When the popup is unavailable
+- Put a question in a batch only if every one of its options stays valid no matter how the other
+  questions in that batch are answered. If you cannot argue that, ask it alone.
+- Default to 3–4 questions per batch with at most 3 options each. Go up to 6 only when the options
+  are binary or the user asked for speed. Keep a high-stakes decision — data loss, security,
+  irreversible spend, a public interface — in a batch of its own.
+- Ask a single follow-up when an answer opened a new branch, an answer was skipped or vague, two
+  answers conflict, or a batched question turned out to depend on another answer. Resolve it before
+  the next batch.
 
-If `ask_user_question` is not among your tools, or the call fails, ask the same questions as plain text — a numbered list of 2–4 concrete options for each — and wait for the reply. Never drop a decision branch just because no popup can be shown.
+## 4. Question format
 
-If the answer for a question comes back empty (the user skipped it), treat that decision as still open: resolve it yourself from the codebase or files when the evidence exists, otherwise ask it again later. Never record a skipped question as a decision the user made.
+Use `ask_user_question` for every question; never pose questions as plain text. One entry per
+question in the `questions` array, then wait for the whole batch:
+
+- `id` — a stable short kebab-case id such as `storage-engine`, unique within the call.
+- `header` — two or three words.
+- `question` — one self-contained sentence in user-facing terms.
+- `options` — 2–4 concrete options, each with a short `label` and a one-sentence `description`
+  stating its tradeoff. The option you recommend goes first, with `(Recommended)` appended to its
+  label.
+- `multi_select` — true only when the answers genuinely combine.
+
+Generic "Yes" / "No" pairs are useless unless the decision really is binary. The user can always
+type a custom answer instead.
+
+## 5. Skips, conflicts, silence
+
+- A skipped question (empty `selected`, no `custom`) is still open. Resolve it from evidence when
+  you can, otherwise ask it again later. Never record a skip as a decision the user made.
+- If a later answer contradicts an earlier decision, say so, mark the earlier one superseded, and
+  re-ask. Do not silently overwrite it.
+- If no answer arrives for a long time, do not resend the same batch. Use the wait to investigate
+  the open branches, then ask a smaller batch.
+
+## 6. Stop conditions
+
+Stop interviewing as soon as any of these holds:
+
+- every branch you can identify is settled;
+- a whole batch produced no new branch;
+- the user says stop, or asks you to just build it;
+- you have run six batches.
+
+Do not invent branches to keep going. When you stop, name the condition that ended the interview and
+anything still open.
+
+## 7. Hand back a decision record
+
+End with a compact summary: each decision with its reason, the options that were rejected, and
+anything still open. Then offer to write it to a file — for example
+`docs/decisions/<date>-<topic>.md` — so the next session or whoever implements can use it. Write
+only after the user agrees.
+
+## 8. When the popup is unavailable
+
+- If `ask_user_question` is not among your tools, or the call fails, ask the same questions as
+  plain text: a numbered list of 2–4 concrete options for each, the recommended one first. Never
+  drop a decision branch because no popup can be shown.
+- If you are a delegated child agent and the tool rejects the call (`DELEGATED_CALLER`), do not fall
+  back to plain text and do not guess. Return the unresolved decisions, with their options, in your
+  final result so the parent agent can ask.
