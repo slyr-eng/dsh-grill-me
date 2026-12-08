@@ -1,21 +1,19 @@
-# grill-me for DeepSeek Harness
+# grill-me（DeepSeek Harness 版）
 
-A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) bundle that packages the
-`grill-me` interview skill. Say **“grill me”** and it interrogates your plan or design until you
-share one understanding of it.
+这是一个给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用的插件包，里面装着
+`grill-me` 这个技能。你说一句 **“grill me”**，它就会反过来追问你：把你的方案、设计一层层问清楚，
+直到你们对这件事的理解完全一致。
 
-**What makes this one different from a one-question-at-a-time interview:** it shows the decision
-tree first, asks the next **3–4 provably independent decisions as a single batch**, narrows to single
-follow-ups only when an answer opens a new branch, **stops on an explicit condition**, and hands back
-a **decision record** you can save to a file. Fewer round trips, a bounded interview, and a result
-that survives the session.
+**它和“一次只问一个问题”的做法有什么不一样：** 它会先把决策树摆出来给你看，然后一口气问 3–4 个
+互不影响的问题（一个问题的答案不会牵连另一个）；只有你的某个回答带出新情况时，才单独追问。它有
+明确的收尾条件，问完还会把结论整理成一份决策记录，你可以存成文件。来来回回更少，提问有尽头，
+结果也不会关掉会话就没了。
 
-- No runtime plugin code and no npm dependencies — one patch row that points the DSH-shipped
-  `@deepseek-ai/dsh-skill-filesystem` provider at the skill folder in this package. The patch
-  evaluates a single path expression; it opens no network connection and writes no file.
-- Declares the DSH versions it was built for (`engines.dsh`), and documents both failure modes —
-  silent and loud — instead of leaving you to guess.
-- Localized display metadata (English, 中文) and a plugin detail page.
+- 没有运行时代码，也不依赖任何 npm 包——只在配置里加一行，把 DSH 自带的
+  `@deepseek-ai/dsh-skill-filesystem` 指向本包里的技能文件夹。这一行只做路径解析，不联网、不写文件。
+- 写明了它支持的 DSH 版本（`engines.dsh`），并且把两种出错情况都说清楚了：一种是悄悄不生效，
+  一种是直接报错——不用你猜。
+- 界面文字有中英文两版，还配了一个插件详情页。
 
 ## Install
 
