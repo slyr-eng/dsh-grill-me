@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "title": {
+    "en": "grill-me",
+    "zh": "grill-me"
+  },
+  "metadata": {
+    "categories": {
+      "skill": {
+        "title": {
+          "en": "Skill",
+          "zh": "技能"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "@slyr/dsh-grill-me",
+      "title": {
+        "en": "Grill me",
+        "zh": "Grill me"
+      },
+      "description": {
+        "en": "Interview your plan or design until every branch of the decision tree is settled. Shows the tree, asks the next 3-4 independent decisions as one batch, looks up what the codebase can answer instead of asking, stops on an explicit condition, and hands back a decision record you can save.",
+        "zh": "围绕你的方案或设计逐层追问，直到决策树每个分支都定下来。先亮决策树，一次问 3–4 个彼此独立的待定事项，能自己查的不问，满足明确的停止条件就收尾，并输出一份可落盘的决策记录。"
+      },
+      "icon": "https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/566886e2f81b9833b4f16e9275f42201ec5ae829/assets/icon-180.png",
+      "author": "糖醋里脊",
+      "homepage": "https://github.com/slyr-eng/dsh-grill-me#readme",
+      "repository": {
+        "url": "https://github.com/slyr-eng/dsh-grill-me"
+      },
+      "metadata": {
+        "category": "skill",
+        "keywords": [
+          "grill-me",
+          "skill",
+          "design-review",
+          "decision-tree"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1797057078,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/slyr-eng/dsh-grill-me",
+            "commit": "566886e2f81b9833b4f16e9275f42201ec5ae829"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
