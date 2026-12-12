@@ -50,7 +50,7 @@ for (const pub of ['lib/index.js', 'cordis.patch.yml', 'skills/grill-me/SKILL.md
 
 // --- patch ------------------------------------------------------------------
 const patch = read('cordis.patch.yml')
-if (!patch.includes("name: '@slyr/dsh-grill-me'")) fail('cordis.patch.yml: must insert its own package name')
+if (!patch.includes(`name: '${pkg.name}'`)) fail('cordis.patch.yml: must insert its own package name')
 if (!/^\s*- id: grill-me$/m.test(patch)) fail('cordis.patch.yml: expected row id "grill-me"')
 if (/!!js/.test(patch)) fail('cordis.patch.yml: must not carry evaluated expressions')
 
@@ -115,9 +115,12 @@ if (!existsSync(join(root, 'index.json'))) {
       const version = entry.versions?.find((candidate) => candidate.version === pkg.version)
       if (version === undefined) fail(`index.json: no version ${pkg.version} (package.json says ${pkg.version})`)
       else {
-        if (version.source?.type !== 'git') fail('index.json: source.type must be "git"')
-        if (!/^[0-9a-f]{40}$/.test(version.source?.commit ?? '')) fail('index.json: source.commit must be a 40-hex commit SHA')
-        if (version.source?.url !== 'https://github.com/slyr-eng/dsh-grill-me') fail('index.json: source.url must be the repository URL')
+        const kind = version.source?.type
+        if (kind !== 'npm' && kind !== 'git') fail('index.json: source.type must be "npm" or "git"')
+        if (kind === 'git') {
+          if (!/^[0-9a-f]{40}$/.test(version.source?.commit ?? '')) fail('index.json: source.commit must be a 40-hex commit SHA')
+          if (version.source?.url !== 'https://github.com/slyr-eng/dsh-grill-me') fail('index.json: source.url must be the repository URL')
+        }
         if (!Number.isInteger(version.publishTimestamp) || version.publishTimestamp <= 0) fail('index.json: publishTimestamp must be Unix seconds')
         if (version.engines?.dsh !== pkg.engines.dsh) fail('index.json: engines.dsh must equal package.json engines.dsh')
       }

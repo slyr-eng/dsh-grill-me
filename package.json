@@ -1,6 +1,6 @@
 {
   "name": "@slyr/dsh-grill-me",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Relentless plan-and-design interview skill for DeepSeek Harness. Asks the next 3-4 provably independent decisions as one batch, looks up what the codebase can answer, stops on an explicit condition, and hands back a decision record.",
   "keywords": [
     "deepseek-harness",

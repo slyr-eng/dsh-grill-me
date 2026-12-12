@@ -23,7 +23,10 @@
 ## 安装
 
 ```sh
-# 从 GitHub 装进指定的 profile
+# 从 npm 装（推荐）
+dsh plugin --profile <profile> add @slyr/dsh-grill-me
+
+# 或者直接从 GitHub 装
 dsh plugin --profile <profile> add github:slyr-eng/dsh-grill-me
 ```
 
@@ -39,15 +42,16 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 ```
 
 在 **Plugins → Discover** 里添加这个索引地址（需要先在“实验性插件”里启用**自定义插件索引**），
-就能看到 `Grill me` 并一键安装。索引里写的是**固定 commit**，所以装到的就是打过 tag 的那一版。
+就能看到 `Grill me` 并一键安装。索引钉的是精确版本 `@slyr/dsh-grill-me@0.2.1`（npm），所以装到的
+就是打过 tag 的那一版，也不依赖本机的 git。
 
 装完后会热加载生效；建议再开一个新会话，让技能目录重建一次。**Plugins** 里应该能看到 `Grill me`
 这一行（插件 id `grill-me`）。
 
-> 从 GitHub / 索引安装走的是 `git+https`，需要这台机器的 git 能访问 GitHub。如果报
+> 从 GitHub 安装走的是 `git+https`，需要这台机器的 git 能访问 GitHub。如果报
 > `ERR_PNPM_GIT_RESOLVE_FAILED` / `SEC_E_NO_CREDENTIALS`，请先在**普通终端**里确认
 > `git ls-remote https://github.com/slyr-eng/dsh-grill-me` 是否正常——有些受限环境（比如 agent
-> 沙箱）拿不到 Windows 凭据，但你自己开终端是好的。
+> 沙箱）拿不到 Windows 凭据，但你自己开终端是好的。走 npm 或市场索引则不需要 git。
 
 ## 使用
 
@@ -103,12 +107,13 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 
 ```sh
 node scripts/verify.mjs        # 本地自检，CI 也跑这个
-node scripts/build-index.mjs   # 用当前 HEAD 重新生成 index.json（先提交、打 tag 再跑）
+npm publish --access public    # 先发 npm（见下）
+node scripts/build-index.mjs --npm --timestamp <npm 发布时间>
 ```
 
-`index.json` 里钉的是**当前 HEAD 的 40 位 commit**。所以顺序是：提交代码 → `git tag v0.2.0` →
-跑 `build-index` → 再把 `index.json` 提交上去。这样索引指向的是带 tag 的代码提交，而索引本身在它
-之后的提交里，两边都稳定。
+发版顺序：`npm publish` → 用 `npm view @slyr/dsh-grill-me time.<version>` 拿到 Unix 秒级发布时间 →
+`build-index --npm --timestamp <秒>` → 提交 `index.json`。索引里写的是**精确版本 + 发布时间**，
+DSH 直接按 `@slyr/dsh-grill-me@0.2.1` 安装，不经过 git。
 
 ## 包里有什么
 
