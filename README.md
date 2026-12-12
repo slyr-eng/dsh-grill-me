@@ -9,29 +9,45 @@
 明确的收尾条件，问完还会把结论整理成一份决策记录，你可以存成文件。来来回回更少，提问有尽头，
 结果也不会关掉会话就没了。
 
-- 没有运行时代码，也不依赖任何 npm 包——只在配置里加一行，把 DSH 自带的
-  `@deepseek-ai/dsh-skill-filesystem` 指向本包里的技能文件夹。这一行只做路径解析，不联网、不写文件。
-- 写明了它支持的 DSH 版本（`engines.dsh`），并且把两种出错情况都说清楚了：一种是悄悄不生效，
-  一种是直接报错——不用你猜。
-- 界面文字有中英文两版，还配了一个插件详情页。
+## 它是怎么做的
+
+一个不到 100 行、没有依赖的 Host 插件（`lib/index.js`）：在 `ctx.skills` 上注册一个 provider，把本包
+`skills/grill-me/SKILL.md` 作为技能正文交出去。
+
+- **零 npm 依赖**，只用 Node 内置模块；不联网、不写文件；
+- 配置里**没有任何 `!!js` 表达式**——`cordis.patch.yml` 只插入一行普通插件引用，
+  所以不会在组装 profile 时执行代码；
+- 插件装载失败只会让**这一行**在 Plugins 里显示失败，不会把整个 profile 拖下水；
+- 技能正文通过 `import.meta.url` 定位，不依赖包名解析，fork 改名、别名安装都不会失效。
 
 ## 安装
 
 ```sh
-# 直接从 GitHub 装进指定的 profile
+# 从 GitHub 装进指定的 profile
 dsh plugin --profile <profile> add github:slyr-eng/dsh-grill-me
 ```
 
-也可以在 Harness 界面里操作：**Plugins → Add plugin**，选中本地这个目录。或者让 agent 代劳，
-用 `plugin_manager` → `install_bundle`。这个包没有发布到 npm，只能从仓库安装。
+也可以在 Harness 界面里：**Plugins → Add plugin**，选中本地这个目录；或者让 agent 用
+`plugin_manager` → `install_bundle`。
 
-装完之后会通过热加载生效；建议再开一个新会话，这样技能目录会重建一次。然后在 **Plugins** 里
-应该能看到 `Grill me` 这一行，以及它下面的 `grill-me-skill-filesystem` 条目。
+### 从市场索引安装（推荐）
 
-**Windows 上如果 GitHub 安装失败**，报 `ERR_PNPM_GIT_RESOLVE_FAILED` / `SEC_E_NO_CREDENTIALS`，
-那是因为这台机器上的 git 没法通过 HTTPS 向 github.com 认证。两种办法：配一个凭据管理器
-（credential helper），或者改用本地副本安装——把仓库克隆下来（或下载一个 release 压缩包），
-按本地目录 / `file:` 依赖的方式添加。
+本仓库根目录的 `index.json` 就是一份 DSH 插件市场索引（format 1），钉在发布提交上：
+
+```
+https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
+```
+
+在 **Plugins → Discover** 里添加这个索引地址（需要先在“实验性插件”里启用**自定义插件索引**），
+就能看到 `Grill me` 并一键安装。索引里写的是**固定 commit**，所以装到的就是打过 tag 的那一版。
+
+装完后会热加载生效；建议再开一个新会话，让技能目录重建一次。**Plugins** 里应该能看到 `Grill me`
+这一行（插件 id `grill-me`）。
+
+> 从 GitHub / 索引安装走的是 `git+https`，需要这台机器的 git 能访问 GitHub。如果报
+> `ERR_PNPM_GIT_RESOLVE_FAILED` / `SEC_E_NO_CREDENTIALS`，请先在**普通终端**里确认
+> `git ls-remote https://github.com/slyr-eng/dsh-grill-me` 是否正常——有些受限环境（比如 agent
+> 沙箱）拿不到 Windows 凭据，但你自己开终端是好的。
 
 ## 使用
 
@@ -52,71 +68,63 @@ dsh plugin --profile <profile> add github:slyr-eng/dsh-grill-me
 5. 最后给出一份决策记录：每个决定是什么、为什么、否掉了哪些选项、还有什么悬着。它会问你要不要
    存成文件，你同意它才写。它**不会**自己动手开始实现——下一步做什么由你决定。
 
-如果提问弹窗用不了，它会把这些题改成纯文本，按序号列出选项继续问。被你跳过的问题永远不会被
-当成你已经做过的决定。
+如果提问弹窗用不了，它会把这些题改成纯文本，按序号列出选项继续问。被子 agent 调用时，
+`ask_user_question` 会以 `DELEGATED_CALLER` 拒绝——这时它不会猜，而是把还没定的问题带回给父 agent。
+被你跳过的问题永远不会被当成你已经做过的决定。
 
-**想临时关掉**（不用卸载）：在 **Plugins** 里把 `grill-me-skill-filesystem` 这一行关掉，或者在
-profile 自己的 `cordis.patch.yml` 里给这一行设 `disabled: true`。
+**想临时关掉**（不用卸载）：在 **Plugins** 里把 `grill-me` 这一行关掉，或者在 profile 自己的
+`cordis.patch.yml` 里给这一行设 `disabled: true`。
 
 ## 兼容性
 
 | | |
 | --- | --- |
-| DSH | `>=0.2.2-rc.0`（写在 `engines.dsh` 里） |
-| Node | `>=22.3`——配置里那段表达式用了 `process.getBuiltinModule`，这个 API 是 Node 22.3 才有的。DSH 自带 Node 运行时（`0.2.2-rc.5` 上是 v24），所以只有你自己直接跑 loader 时才需要考虑这一条 |
+| DSH | `>=0.2.2-rc.1`（写在 `engines.dsh` 里；实测 `0.2.2-rc.5`） |
+| Node | 跟随 DSH 自带运行时；插件只用了 `node:fs/promises` 和 `node:url` |
 | npm 依赖 | 无 |
 
-这个包只加了一行 `@deepseek-ai/dsh-skill-filesystem`（DSH 自带的包），用到它的
-`providerName` / `includeDefaultRoots` / `bundledSkillDir` 三个配置项。
+这个包没有 npm 依赖，也不要求宿主提供 `@deepseek-ai/dsh-skill`：provider 接口就在注入的
+`ctx.skills` 服务上，`rank: 600` 是照 `BUNDLED_SKILL_RANK` 内联的常量。
 
-### 两种出错情况
+### 出问题时
 
-一共就两种，长得完全不一样。
+1. **Plugins 里 `grill-me` 这一行是 failed**：点开看错误。常见原因是包没装全（`skills/grill-me/
+   SKILL.md` 不在），重新装一次即可。
+2. **这一行是绿的，但技能目录里没有 `grill-me`**：多半被同名技能盖掉了。本包是 `bundled` 来源、
+   rank 600（整张表里最低），同一层里重名时**先到先得，被忽略的一方会写一条 warn 日志**
+   （`skill "grill-me" … ignored because a higher-priority skill already exists`）；跨层覆盖则是
+   最近的一层直接胜出，不写日志。把本地那个同名技能改名或删掉即可。
+3. **确认装的是哪一份**：用 `skill` 工具加载 `grill-me`，返回里的资源基址必须指向本包的
+   `skills/grill-me`。
+4. **插件本身跑不起来**：直接跑 `npm run verify`，它会检查清单、patch、技能 frontmatter、
+   市场索引，并用一个桩 `ctx` 真正加载一次 provider。
 
-**安静的——这一行挂上了，但什么都没发布出来。** 如果以后的 DSH 把 `bundledSkillDir` /
-`includeDefaultRoots` / `providerName` 改名或删掉，或者不再扫 `skills/<name>/SKILL.md`，
-这个技能就会从目录里直接消失，而且不报任何错。
+### 维护者：发布与索引
 
-**吵闹的——profile 根本起不来。** 配置里用
-`createRequire(baseUrl).resolve('@slyr/dsh-grill-me/package.json')` 解析本包自己的位置。如果
-loader 上下文里没有 `baseUrl`，或者拿这个名字解析不到包——比如 fork 之后改了 `name` 字段、
-用别名安装、目录被改名到和包名对不上——那么这段配置会在组装 profile 的时候直接抛错，
-可能导致**整个 profile 起不来**，而不只是这个技能失效。所以目录名、`package.json` 里的
-`name`、`cordis.patch.yml` 里的包名三者要保持一致；`package.json` 里之所以导出了
-`./package.json`，就是为了让这个解析能成立。
+```sh
+node scripts/verify.mjs        # 本地自检，CI 也跑这个
+node scripts/build-index.mjs   # 用当前 HEAD 重新生成 index.json（先提交、打 tag 再跑）
+```
 
-DSH 升级后、或者安装失败时，按这个顺序查：
-
-1. `cordis_inspect_query` → `Config.listConfigs`，`name: "@deepseek-ai/dsh-skill-filesystem"`：
-   应该有一个 `include:grill-me-skill-filesystem` 条目，状态是 `schema`。如果整个 profile 都起不来，
-   就改用 `--dump-config` 把组装后的配置打出来，找同一行。
-2. 新会话的技能目录里应该列出 `grill-me`。
-3. 用 `skill` 加载 `name: "grill-me"`，应该返回技能正文，并且资源基址指向本包的 `skills/grill-me`。
-4. 如果这一行不见了、或者字段变了：改 `cordis.patch.yml` 再重装。这种情况**不需要**改 `SKILL.md`。
-5. 如果 `@deepseek-ai/dsh-skill-filesystem` 整个都没了：这个包得改成一个小的 Host 插件，用
-   `ctx.skills.registerProvider()` 自己注册一个 provider。
-
-### 重名了怎么办
-
-本包注册的 provider 用的是 `bundledSkillDir`，文件系统 provider 扫它的优先级是 **rank 600——
-整张表里最低的一档**。而技能注册表遇到同名技能时是“先到先得”，被盖掉的那个不会给任何提示。
-所以，如果你的项目根目录（`.dsh/skills`、`.agents/skills`）、自定义技能目录、或者个人技能目录里
-已经有一个叫 `grill-me` 的技能，**赢的是它，本包就悄悄什么都不做**。别的插件也带了一个叫
-`grill-me` 的技能，结果一样。
-
-怎么确认：用 `skill` 工具加载 `grill-me`，看返回结果里的资源基址——它必须指向本包的
-`skills/grill-me`。如果指向别处，把本地那个同名技能改名或删掉。
+`index.json` 里钉的是**当前 HEAD 的 40 位 commit**。所以顺序是：提交代码 → `git tag v0.2.0` →
+跑 `build-index` → 再把 `index.json` 提交上去。这样索引指向的是带 tag 的代码提交，而索引本身在它
+之后的提交里，两边都稳定。
 
 ## 包里有什么
 
 ```
-package.json              bundle 清单——dsh.bundle.patch、exports、files、engines
-cordis.patch.yml          给本包插入那行技能 provider 配置
+package.json              bundle 清单——dsh.bundle.patch、main/exports、files、engines
+cordis.patch.yml          只插入一行：{ id: grill-me, name: '@slyr/dsh-grill-me' }
+lib/index.js              Host 插件：在 ctx.skills 上注册 provider，读 SKILL.md
 skills/grill-me/SKILL.md  真正的行为说明：先取证、亮决策树、批量提问、停止条件、决策记录
+index.json                DSH 市场索引（format 1），git 源钉到发布 commit
 locale/{en,zh}.json       Plugins 里那一行和详情页的文字
 docs/DETAIL.md(.zh.md)    详情文档（一张配图）
 docs/preview.svg          640x300 的示意图
 icon.svg / assets/*.png   36x36 矢量图标；180/512 位图，给市场卡片用
+scripts/verify.mjs        无依赖自检
+scripts/build-index.mjs   生成 index.json
+.github/workflows/verify.yml  CI 上跑同一个自检
 LICENSE                   MIT，只覆盖本包
 NOTICE.md                 来源说明：哪些沿用了原技能的想法，哪些没有
 ```
@@ -130,7 +138,7 @@ NOTICE.md                 来源说明：哪些沿用了原技能的想法，哪
 ——详见 [NOTICE.md](NOTICE.md)。
 
 npm 上还有一个更早的、与本包无关的 DSH 移植版 `dsh-grill-me@0.1.0`（作者 `satan9394`，MIT），
-它的仓库现在已经访问不到了。本包不是从它派生的，区别在于批量提问、零代码交付，以及明确声明了
+它的仓库现在已经访问不到了。本包不是从它派生的，区别在于批量提问、单插件交付，以及明确声明了
 兼容的版本。
 
 ## 许可

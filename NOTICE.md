@@ -17,7 +17,8 @@ What that means in practice:
   contents of this package only.
 - An earlier DSH port of the same idea exists on npm as `dsh-grill-me@0.1.0` (satan9394, MIT). Its
   repository no longer resolves. This package is an independent implementation and is not derived
-  from it; it differs in the batched asking rhythm, the zero-code delivery and the declared version
+  from it; it differs in the batched asking rhythm, the single small Host plugin that delivers the
+  skill and the declared version
   compatibility.
 
 If you are the author of the original skill and want the attribution changed or this package taken

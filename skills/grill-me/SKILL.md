@@ -31,8 +31,8 @@ The user is the only one who can spot a branch you missed, and an unshown tree c
 
 - Put a question in a batch only if every one of its options stays valid no matter how the other
   questions in that batch are answered. If you cannot argue that, ask it alone.
-- Default to 3–4 questions per batch with at most 3 options each. Go up to 6 only when the options
-  are binary or the user asked for speed. Keep a high-stakes decision — data loss, security,
+- Default to 3–4 questions per batch with 2–4 options each. Go up to 6 questions only when the
+  options are binary or the user asked for speed. Keep a high-stakes decision — data loss, security,
   irreversible spend, a public interface — in a batch of its own.
 - Ask a single follow-up when an answer opened a new branch, an answer was skipped or vague, two
   answers conflict, or a batched question turned out to depend on another answer. Resolve it before
