@@ -1,13 +1,23 @@
 # grill-me（DeepSeek Harness 版）
 
+<p align="center">
+  <a href="https://www.dsh.so/artifact/dsh-grill-me-slyr-eng/?ref=badge"><img height="20" src="https://cdn.dsh.so/badge/dsh-grill-me-slyr-eng.svg" alt="dsh.so risk: low"></a>
+  <a href="https://www.dsh.so/artifact/dsh-grill-me-slyr-eng/?ref=badge-install"><img height="20" src="https://cdn.dsh.so/badge/install/dsh-grill-me-slyr-eng@0.3.0-rc.1.svg" alt="dsh.so install verified (L5) on dsh 0.3.0-rc.1"></a>
+</p>
+
+> 已收录于社区目录 [dsh.so](https://www.dsh.so/artifact/dsh-grill-me-slyr-eng/)：
+> npm 版 `@slyr/dsh-grill-me@0.2.1` 已在 dsh `0.3.0-rc.1` 上通过 L5 运行时验证
+> （2026-12-14）；自动安全扫描为 low，0 critical / 0 high。dsh.so 是独立社区目录，
+> 扫描为自动分析，不构成安全保证。
+
 这是一个给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用的插件包，里面装着
 `grill-me` 这个技能。你说一句 **“grill me”**，它就会反过来追问你：把你的方案、设计一层层问清楚，
 直到你们对这件事的理解完全一致。
 
-**它和“一次只问一个问题”的做法有什么不一样：** 它会先把决策树摆出来给你看，然后一口气问 3–4 个
-互不影响的问题（一个问题的答案不会牵连另一个）；只有你的某个回答带出新情况时，才单独追问。它有
-明确的收尾条件，问完还会把结论整理成一份决策记录，你可以存成文件。来来回回更少，提问有尽头，
-结果也不会关掉会话就没了。
+**它和“一次只问一个问题”的做法有什么不一样：** 它先把决策树摆出来给你看，
+再一口气问 3–4 个互不影响的问题；只有某个回答带出新分支、被跳过或互相矛盾时，
+才单独追问。它有明确的收尾条件，问完还会整理出一份决策记录。
+来回更少，提问有尽头，结论也不会关掉会话就没了。
 
 ## 它是怎么做的
 
@@ -83,7 +93,7 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 
 | | |
 | --- | --- |
-| DSH | `>=0.2.2-rc.1`（写在 `engines.dsh` 里；实测 `0.2.2-rc.5`） |
+| DSH | `>=0.2.2-rc.1`（写在 `engines.dsh` 里；作者实测 `0.2.2-rc.5`，dsh.so 对 npm `0.2.1` 在 dsh `0.3.0-rc.1` 上做过 L5 运行时验证） |
 | Node | 跟随 DSH 自带运行时；插件只用了 `node:fs/promises` 和 `node:url` |
 | npm 依赖 | 无 |
 
