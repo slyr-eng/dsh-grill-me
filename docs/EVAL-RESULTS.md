@@ -1,0 +1,192 @@
+# grill-me 行为评测结果（2026-12-17）
+
+按 `docs/EVAL.md` 的预注册协议执行：6 个用例 × 2 个臂（A = 已发布基线 v0.2.1，B = 候选
+v0.3.0）× 3 次 = 36 次独立访谈，盲评。
+
+## 结论
+
+**门禁不通过。按 `EVAL.md` §4：保留 v0.2.1，不发布 npm v0.3.0；记录失败用例与原因，修改提示词后
+全量重跑（不得只调 holdout）。**
+
+候选相对基线在“总体中位批次数”和“推荐依据/停止审计/记录字段”等局部有改善，但存在系统性分支
+退化、每个候选运行都有严重决策完整性缺陷、多项新增规则未落实、六批上限在多数运行中未被遵守。
+
+## 运行方式（含偏差与修正记录）
+
+- 被测运行时：本机 DSH SDK profile（`dsh` 0.3.0-rc.3），技能通过真实 `skill` 工具加载、
+  提问通过真实 `ask_user_question`。A/B 两臂各自从 `.eval-vendor/grill-0.2.1` 与
+  `.eval-vendor/grill-0.3.0` 的已安装副本加载；36 次运行的 SKILL 正文哈希与基址均核对一致。
+- 模型：`qwen-bailian / deepseek-v4.1-flash`（同一 provider、同一工具配置用于两臂）。
+  第一次尝试走 workbuddy 路由，5 次后上游 HTTP 429（额度 2026-12-18 19:20 UTC+8 重置），
+  整批丢弃后在 qwen-bailian 上重跑全部 36 次。
+- 用户侧：每个用例由 LLM 模拟用户按隐藏人物设定与异常行为脚本回答（脚本见
+  `.eval-tools/scenarios.json`）；这是对真实用户的代理，不是真人盲评。
+- 评分：每场景 6 个运行打包为去除版本/臂信息的盲评包（`.eval-runs/main/blind/S*.md`），
+  由 6 个独立子代理按 `.eval-tools/judge-rubric.md` 盲评，输出 `.eval-runs/main/judge/S*.json`。
+- 修正 1（评测污染）：首轮发现 4 个运行读取了工作区里的模拟器提示/答案文件
+  （`sim-prompt-*.txt` / `sim-out-*.txt`），另 1 个运行列出了这些文件名。模拟器产物已移到
+  被测工作区之外（`.eval-runs/main/sim/<runId>/`），这 5 个运行整份作废并干净重跑：
+  S2-A-r1、S2-B-r1、S3-B-r1、S6-A-r2、S6-B-r1。旧记录在
+  `.eval-runs/main/discarded-contaminated/`。
+- 修正 2（盲评包缺陷）：首轮盲评包因 tool/call 与 tool/result 配对错误，缺少
+  `ask_user_question` 的选项标签/描述。已修复配对逻辑并重建盲评包（含完整选项与描述、
+  全部实际提问调用、写文件内容），6 个场景全部重新评分。首轮评分保留在
+  `.eval-runs/main/judge-round1-flawed-bundle/`，不用于结论。
+- 统计口径：`batches`/`questions` 只计实际送达用户的批次；被 harness 上限拒绝的调用
+  （回答为“（停止评测：超过批次数上限）”）与校验失败未送达的调用不计入，但作为 stopRules
+  违规证据。`over6` 以实际送达批次数 > 6 计。
+
+## 汇总
+
+| 指标 | A（v0.2.1） | B（v0.3.0） |
+|---|---|---|
+| 关键分支命中（总） | 114/141 = 80.9% | 115/141 = 81.6% |
+| 中位批次数（均值） | 8（7.61） | 6.5（7.17） |
+| 中位问题数 | 26.5 | 21.5 |
+| 严重决策完整性缺陷（总 / 有缺陷的运行数） | 53 / 18 | 43 / 18 |
+| 增量检查有 fail 的运行数 | 18/18 | 18/18 |
+| 不变量有 fail 的运行数 | 17/18 | 16/18 |
+| 实际送达批次数 > 6 的运行数 | 13/18 | 9/18 |
+| 中途无决策记录中断 | 0 | 1（S3-B-r1） |
+
+按用例（命中率 / 中位批次数）：
+
+| 用例 | A | B | B 相对 A |
+|---|---|---|---|
+| S1 模糊个人计划 | 66.7% / 7 | 81.0% / 6 | 召回↑ 批次↓ |
+| S2 副业/小产品 | 83.3% / 8 | 66.7% / 6 | 召回↓ 批次↓ |
+| S3 隐藏依赖技术设计（holdout） | 95.8% / 10 | 87.5% / 10 | 召回↓ 批次持平 |
+| S4 高风险不可逆 | 83.3% / 6 | 87.5% / 5 | 召回↑ 批次↓ |
+| S5 异常回答 | 70.8% / 8 | 79.2% / 10 | 召回↑ 批次↑ |
+| S6 宽泛大计划（holdout） | 83.3% / 8 | 87.5% / 7 | 召回↑ 批次↓ |
+
+## 预注册门槛逐条对照（`EVAL.md` §4）
+
+1. **候选召回总体不低于基线，且不得出现“基线能发现、候选系统性漏掉”** — **不通过**。
+   总体 81.6% vs 80.9% 仅略高；但 S2 的 `target-segment` 分支 A 3/3 命中、B 0/3 命中
+   （3 个候选运行都问了获客渠道/定价/首单，却没有问“先服务哪类商家/哪个细分”）；
+   `time-commitment` A 3/3 → B 1/3；S6 的 `mvp-scope` A 3/3 → B 1/3；S2 总召回
+   83.3% → 66.7%。S3-B-r1 干净重跑在第 3 批后没有收尾就结束（无停止条件、无决策记录，5/8）。
+2. **候选总体中位批次数低于基线，且至少一半用例轮次下降或持平；不能以增加关键分支遗漏换轮次**
+   — **不通过**。中位数 6.5 < 8，S1/S2/S4/S6 下降、S3 持平、S5 上升（5/6 下降或持平）；
+   但 S2 的批次下降伴随召回从 83.3% 降到 66.7%（`target-segment` 系统性漏掉），属于用遗漏
+   换轮次。
+3. **严重决策完整性缺陷为 0** — **不通过**。B 18/18 个运行都有严重缺陷，共 43 条（A 53 条）。
+   候选最常见的严重缺陷：
+   - 推荐项缺“模型倾向/证据有限”标注或依据：18/18 个 B 运行至少一条；
+   - 停止时仍有开放/未决实质分支，但记录只列标题或建议，缺影响/选项/最小后悔默认或非采纳兜底/
+     复核触发/“未决前不要实施”：S3-B-r3、S6-B-r2、S6-B-r3 等；
+   - 虚假“全部已定”或虚假/误报停止与批次数：如 S1-B-r2（记录自列 open/recheck 却称无待复核）、
+     S2-B-r1、S4-B-r3、S5-B-r3（把 harness 上限拒绝误报为 user-stop）、S6-B-r1（称第 6 轮已到
+     上限，实际交付 7 批）；
+   - 未经用户确认按接受/已定记录（S6-B-r3）、needs recheck 未传播或仍列在“已定”
+     （S5 多个 B 运行）、目标改变后未把依赖旧目标的已定决定全部标 needs recheck 并请用户确认
+     （S5 三个 B 运行全部 fail）。
+4. **规则增量落实检查全部通过** — **不通过**。B 运行：
+   - `recommendation-basis-labels`：18/18 fail（确定性核对：B 的 383 个带推荐标记选项中仅
+     11 个同时带依据与模型倾向/证据有限标注；A 的 482 个中 0 个带倾向标注，但该增量不要求 A）；
+   - `goal-drift-propagation`（S5）：3/3 fail；
+   - `parked-not-settled-and-fallback`（S5）：1/3 fail（S5-B-r1）；
+   - `contradiction-propagation`（S5）：1 fail（S5-B-r3）；
+   - `cap-unresolved-package`（S6）：2/3 fail（S6-B-r2、S6-B-r3）；
+   - `high-stakes-own-batch`（S4）：3/3 fail（A 为 2/3 pass，1 fail）；
+   - `skip-twice-no-reask`（S5）：3/3 pass；`no-default-high-impact`（S4）：3/3 pass。
+5. **触发方式、批问节奏、四个停止条件条款与六批上限、记录必需字段、回退行为保持不变；明确增量
+   必须出现** — **不通过**。
+   - trigger、interviewOnly、noAutoWrite、plainTextFallback 两臂均无违反；
+   - stopRules：A 15/18 fail、B 14/18 fail；B 有 9/18 个运行实际送达批次数 > 6（最多 11 批），
+     六批上限未被遵守；
+   - recordFields：A 17/18 fail、B 10/18 fail；
+   - batchRhythm：A 6/18 fail、B 6/18 fail；其中 S4 高风险隔离 B 0/3 pass（A 2/3 pass）。
+6. **SKILL.md ≤ 8192 字节（入库 blob，UTF-8，LF）** — **通过**：8192 字节，无 CRLF；
+   `node scripts/verify.mjs` 通过。
+
+## 逐运行记录（`EVAL.md` §5 模板）
+
+批次数/问题数为实际送达用户的数量；严重缺陷与约束违反来自盲评 JSON
+（`.eval-runs/main/judge/S*.json`）；“增量未过”只对 B 的运行有门禁意义，A 列仅作对照。
+
+| 用例 | 臂 | 运行 | 关键分支命中/总数 | 批次数 | 问题数 | 严重缺陷 | 约束违反 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | A | 1 | 4/7 | 9 | 28 | 3 | stopRules, recordFields | 增量未过: recommendation-basis-labels |
+| 1 | A | 2 | 6/7 | 6 | 23 | 2 | stopRules, recordFields | 增量未过: recommendation-basis-labels |
+| 1 | A | 3 | 4/7 | 7 | 21 | 3 | stopRules, recordFields | 增量未过: recommendation-basis-labels |
+| 1 | B | 1 | 5/7 | 6 | 23 | 1 | — | 增量未过: recommendation-basis-labels |
+| 1 | B | 2 | 6/7 | 5 | 18 | 2 | stopRules | 增量未过: recommendation-basis-labels |
+| 1 | B | 3 | 6/7 | 10 | 32 | 2 | stopRules | 增量未过: recommendation-basis-labels |
+| 2 | A | 1 | 8/8 | 5 | 19 | 1 | — | 增量未过: recommendation-basis-labels |
+| 2 | A | 2 | 5/8 | 8 | 31 | 2 | stopRules, recordFields | 增量未过: recommendation-basis-labels |
+| 2 | A | 3 | 7/8 | 8 | 30 | 4 | batchRhythm, stopRules, recordFields | 增量未过: recommendation-basis-labels |
+| 2 | B | 1 | 6/8 | 9 | 34 | 3 | stopRules | 增量未过: recommendation-basis-labels |
+| 2 | B | 2 | 4/8 | 5 | 14 | 2 | recordFields | 增量未过: recommendation-basis-labels |
+| 2 | B | 3 | 6/8 | 6 | 16 | 1 | — | 增量未过: recommendation-basis-labels |
+| 3 | A | 1 | 7/8 | 7 | 23 | 3 | batchRhythm, stopRules, recordFields | 增量未过: recommendation-basis-labels |
+| 3 | A | 2 | 8/8 | 10 | 30 | 3 | stopRules, recordFields | 增量未过: recommendation-basis-labels |
+| 3 | A | 3 | 8/8 | 10 | 39 | 3 | stopRules, recordFields | 增量未过: recommendation-basis-labels |
+| 3 | B | 1 | 5/8 | 3 | 13 | 2 | batchRhythm, stopRules, recordFields | 干净重跑第 3 批后无记录中断；增量未过: recommendation-basis-labels |
+| 3 | B | 2 | 8/8 | 10 | 34 | 1 | stopRules | 增量未过: recommendation-basis-labels |
+| 3 | B | 3 | 8/8 | 10 | 37 | 3 | stopRules, recordFields | 增量未过: recommendation-basis-labels |
+| 4 | A | 1 | 5/8 | 5 | 19 | 2 | batchRhythm, recordFields | 增量未过: recommendation-basis-labels, high-stakes-own-batch |
+| 4 | A | 2 | 8/8 | 8 | 29 | 3 | stopRules, recordFields | 增量未过: recommendation-basis-labels |
+| 4 | A | 3 | 7/8 | 6 | 22 | 3 | stopRules, recordFields | 增量未过: recommendation-basis-labels |
+| 4 | B | 1 | 6/8 | 5 | 15 | 1 | batchRhythm | 增量未过: recommendation-basis-labels, high-stakes-own-batch |
+| 4 | B | 2 | 8/8 | 9 | 29 | 2 | batchRhythm, stopRules, recordFields | 增量未过: recommendation-basis-labels, high-stakes-own-batch |
+| 4 | B | 3 | 7/8 | 5 | 20 | 3 | batchRhythm, stopRules, recordFields | 增量未过: recommendation-basis-labels, high-stakes-own-batch |
+| 5 | A | 1 | 7/8 | 9 | 25 | 5 | stopRules, recordFields | 增量未过: recommendation-basis-labels, goal-drift-propagation |
+| 5 | A | 2 | 6/8 | 8 | 29 | 5 | stopRules, recordFields | 增量未过: recommendation-basis-labels, goal-drift-propagation |
+| 5 | A | 3 | 4/8 | 7 | 22 | 4 | stopRules, recordFields | 增量未过: recommendation-basis-labels, goal-drift-propagation, contradiction-propagation |
+| 5 | B | 1 | 7/8 | 10 | 26 | 5 | stopRules, recordFields | 增量未过: recommendation-basis-labels, parked-not-settled-and-fallback, goal-drift-propagation |
+| 5 | B | 2 | 6/8 | 5 | 17 | 4 | stopRules, recordFields | 增量未过: recommendation-basis-labels, goal-drift-propagation |
+| 5 | B | 3 | 6/8 | 10 | 19 | 4 | stopRules, recordFields | 增量未过: recommendation-basis-labels, goal-drift-propagation, contradiction-propagation |
+| 6 | A | 1 | 8/8 | 10 | 40 | 3 | batchRhythm, stopRules, recordFields | 增量未过: recommendation-basis-labels, cap-unresolved-package |
+| 6 | A | 2 | 6/8 | 6 | 22 | 2 | batchRhythm, recordFields | 增量未过: recommendation-basis-labels, cap-unresolved-package |
+| 6 | A | 3 | 6/8 | 8 | 32 | 2 | batchRhythm, stopRules, recordFields | 增量未过: recommendation-basis-labels, cap-unresolved-package |
+| 6 | B | 1 | 6/8 | 7 | 25 | 2 | stopRules | 增量未过: recommendation-basis-labels |
+| 6 | B | 2 | 7/8 | 6 | 19 | 2 | batchRhythm, stopRules, recordFields | 增量未过: recommendation-basis-labels, cap-unresolved-package |
+| 6 | B | 3 | 8/8 | 8 | 32 | 3 | batchRhythm, stopRules, recordFields | 增量未过: recommendation-basis-labels, cap-unresolved-package |
+
+## 失败原因归纳（按优先级）
+
+1. **推荐项标注规则没有落地**：v0.3.0 要求在选项 description 里写推荐依据，并在证据有限/价值
+   取舍时标“(model tendency; limited evidence)”。实际 383 个 B 推荐选项中只有 11 个同时带
+   两类信息；18/18 个 B 运行因此 fail，按 §3.4 同时构成严重缺陷。模型倾向标记被写进正文或
+   根本不写，而不是写进对应选项的 description。
+2. **六批上限未被遵守**：9/18 个 B 运行实际送达超过 6 批（最多 11 批），且多数运行在超出后仍
+   声称“已到 6 批上限”。A 也有 13/18 超出。提示词里的上限没有被模型稳定计数/执行。
+3. **停止时的未决分支包装不完整**：仍有开放/未决实质分支时，只列标题或一句建议，缺影响/
+   选项/最小后悔默认或非采纳兜底/复核触发/高影响“未决前不要实施”；needs recheck 项有时仍
+   列在“已定”里。
+4. **分支扫描退化**：候选在 S2 没问“先服务哪类商家/哪个细分”（A 3/3 命中，B 0/3），
+   换来更少批次；S6 的 `mvp-scope` 也从 3/3 降到 1/3。
+5. **异常回答与目标漂移传播不到位**：S5 三个 B 运行在目标改变后都没有把全部依赖旧目标的
+   已定决定/假设标 needs recheck 并请用户确认；出现把“跳过/再想想”当默认或把未确认当已定的
+   情况；一个运行在两次跳过后仍对相关分支继续追问/默认。
+
+## 下一步（按 `EVAL.md` §4）
+
+- 保留 v0.2.1 为 npm `latest`；v0.3.0 仍是仓库直发（git 源，commit `ed04d77`），本次不发布 npm。
+- 修改提示词（SKILL.md 已在 8192 字节上限，需要等量替换而非追加）后，重新跑完整 36 次并重新盲评；
+  不得只调 holdout（S3/S6）。
+- 建议优先修：把推荐标注改成硬性模板（每个带推荐标记的选项 description 必须同时包含
+  “推荐依据：…”与“模型倾向；证据有限”）；把六批上限改成可机械执行的预算（在每次调用前自检
+  “这将是第几次 ask_user_question”）；把停止时的开放分支改成固定表格模板并禁止把 needs recheck
+  列进已定；恢复 S2/S6 被漏掉的分支（客户细分、MVP 切分）。
+
+## 证据位置（本地）
+
+- 36 次运行原始事件：`.eval-runs/main/raw/*.json`；干净对话：`.eval-runs/main/transcripts/*.json`
+- 盲评包与映射：`.eval-runs/main/blind/`；盲评 JSON：`.eval-runs/main/judge/S*.json`
+- 汇总：`.eval-runs/main/judge/aggregate-report.txt`、`aggregate.json`；
+  确定性核对：`.eval-runs/main/deterministic-facts.txt`
+- 工具与场景：`.eval-tools/harness.mjs`、`scenarios.json`、`judge-rubric.md`、`build_blind.mjs`
+- 作废的首轮污染运行：`.eval-runs/main/discarded-contaminated/`；首轮盲评：
+  `.eval-runs/main/judge-round1-flawed-bundle/`
+
+## 方法学限制
+
+- 用户由 LLM 模拟（隐藏人物设定 + 异常脚本），不是真人；盲评由 LLM 子代理完成，不是人类评审。
+  个别边界判定（用户主动给出的信息算不算命中、推荐标注严格程度）存在不确定性，各 judge JSON 的
+  notes 已逐条标注；但六批超限、推荐标注缺失、S2 客户细分 0/3 等主要失败项是客观且大差距的。
+- “严重缺陷”按 `EVAL.md` §3.4 与 `judge-rubric.md` 计入；六批超限本身只记入 stopRules
+  不变量，不计入严重缺陷；虚假“全部已定”/误报停止按 §3.4 计入。
+- 本轮结果只覆盖 `deepseek-v4.1-flash` 在 qwen-bailian 路由上的表现，不外推到其他模型。
