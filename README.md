@@ -17,7 +17,8 @@
 **它和“一次只问一个问题”的做法有什么不一样：** 它先把决策树摆出来给你看，
 再一口气问 3–4 个互不影响的问题；只有某个回答带出新分支、被跳过或互相矛盾时，
 才单独追问。它有明确的收尾条件，问完还会整理出一份决策记录。
-来回更少，提问有尽头，结论也不会关掉会话就没了。
+来回更少，提问有尽头，结论也不会关掉会话就没了。v0.3 会先区分已核实事实与假设，把关键分支和
+未决项显式列出，并给决策理由标明来源。
 
 ## 它是怎么做的
 
@@ -33,11 +34,11 @@
 ## 安装
 
 ```sh
-# 从 npm 装（推荐）
-dsh plugin --profile <profile> add @slyr/dsh-grill-me
-
-# 或者直接从 GitHub 装
+# 从 GitHub 装当前 v0.3.0（推荐）
 dsh plugin --profile <profile> add github:slyr-eng/dsh-grill-me
+
+# 从 npm 装（npm 上最新仍是 v0.2.1，v0.3.0 尚未发布到 npm）
+dsh plugin --profile <profile> add @slyr/dsh-grill-me
 ```
 
 也可以在 Harness 界面里：**Plugins → Add plugin**，选中本地这个目录；或者让 agent 用
@@ -52,8 +53,9 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 ```
 
 在 **Plugins → Discover** 里添加这个索引地址（需要先在“实验性插件”里启用**自定义插件索引**），
-就能看到 `Grill me` 并一键安装。索引钉的是精确版本 `@slyr/dsh-grill-me@0.2.1`（npm），所以装到的
-就是打过 tag 的那一版，也不依赖本机的 git。
+就能看到 `Grill me` 并一键安装。v0.3.0 的索引钉的是精确 Git commit（仓库直发），所以装到的
+就是打过 tag 的那一版；npm 上最新仍是 v0.2.1，等 0.3.0 发布后再把索引切回 npm 源。仓库直发
+索引需要本机的 git 能访问 GitHub。
 
 装完后会热加载生效；建议再开一个新会话，让技能目录重建一次。**Plugins** 里应该能看到 `Grill me`
 这一行（插件 id `grill-me`）。
@@ -61,7 +63,8 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 > 从 GitHub 安装走的是 `git+https`，需要这台机器的 git 能访问 GitHub。如果报
 > `ERR_PNPM_GIT_RESOLVE_FAILED` / `SEC_E_NO_CREDENTIALS`，请先在**普通终端**里确认
 > `git ls-remote https://github.com/slyr-eng/dsh-grill-me` 是否正常——有些受限环境（比如 agent
-> 沙箱）拿不到 Windows 凭据，但你自己开终端是好的。走 npm 或市场索引则不需要 git。
+> 沙箱）拿不到 Windows 凭据，但你自己开终端是好的。走 npm 则不需要 git；v0.3.0 的仓库直发
+> 索引需要 git，以后切回 npm 源则不需要。
 
 ## 使用
 
@@ -70,21 +73,26 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 
 一轮大概是这样：
 
-1. 先把代码库和文件里能查到的都查一遍，告诉你它核实了什么，然后亮出决策树：已定 / 本批 /
-   还没覆盖。
+1. 先把代码库和文件里能查到的都查一遍，告诉你核实了什么、哪些只是假设，然后亮出决策树：
+   已定 / 本批 / 仍未定 / 关键假设。
 2. 用一次提问弹窗问出接下来 3–4 个互不影响的问题——每题 2–4 个具体选项，推荐的放第一个。
-   一批里只放“无论别的题怎么答，自己的选项都成立”的问题；代价大的决策（丢数据、安全、
-   不可逆的花钱、要对外公开的接口）单独占一批。
+   推荐要说明依据；证据有限或价值取舍时标为模型倾向。一批里只放“无论别的题怎么答，自己的
+   选项都成立、且推荐不会随别题改变”的问题；代价大的决策（丢数据、安全、不可逆的花钱、
+   要对外公开的接口）单独占一批。
 3. 你答完这一批，它用一两句话确认，再抛下一批。只有出现这几种情况才单独追问：某个回答带出了
-   新分支、某题被跳过、两个回答互相矛盾、某题其实依赖另一题的答案。
+   新分支、某题被跳过、回答模糊、两个回答互相矛盾、某题其实依赖另一题的答案。同一分支连续
+   跳过两次后不再重问，记为未决：低影响可逆分支给默认假设和影响，高影响或不可逆分支不给
+   默认值，并标“未决前不要实施”。
 4. 满足以下任一条就停：所有分支都定了；某一整批没有带出新分支；你说停；或者已经问了六批。
-   停的时候它会说明是哪个条件让它收尾的。
-5. 最后给出一份决策记录：每个决定是什么、为什么、否掉了哪些选项、还有什么悬着。它会问你要不要
-   存成文件，你同意它才写。它**不会**自己动手开始实现——下一步做什么由你决定。
+   停的时候它会说明是哪个条件收尾，并把仍未决的关键分支连同影响、选项、最小后悔默认值或
+   非采纳回退列出来。
+5. 最后给出一份决策记录：每个决定是什么、为什么（标明理由来源）、否掉了哪些选项、还有什么
+   悬着；被推翻的旧决定不记为已定。它会问你要不要存成文件，你同意它才写。它**不会**自己
+   动手开始实现——下一步做什么由你决定。
 
 如果提问弹窗用不了，它会把这些题改成纯文本，按序号列出选项继续问。被子 agent 调用时，
 `ask_user_question` 会以 `DELEGATED_CALLER` 拒绝——这时它不会猜，而是把还没定的问题带回给父 agent。
-被你跳过的问题永远不会被当成你已经做过的决定。
+被你跳过的问题永远不会被当成你已经做过的决定；连续跳过两次会保留为显式未决。
 
 **想临时关掉**（不用卸载）：在 **Plugins** 里把 `grill-me` 这一行关掉，或者在 profile 自己的
 `cordis.patch.yml` 里给这一行设 `disabled: true`。
@@ -93,7 +101,7 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 
 | | |
 | --- | --- |
-| DSH | `>=0.2.2-rc.1`（写在 `engines.dsh` 里；作者实测 `0.2.2-rc.5`，dsh.so 对 npm `0.2.1` 在 dsh `0.3.0-rc.1` 上做过 L5 运行时验证） |
+| DSH | `>=0.2.2-rc.1`（写在 `engines.dsh` 里；作者实测 `0.2.2-rc.5`，dsh.so 对 npm `0.2.1` 在 dsh `0.3.0-rc.1` 上做过 L5 运行时验证；v0.3.0 在 `0.3.0-rc.3` 上验收） |
 | Node | 跟随 DSH 自带运行时；插件只用了 `node:fs/promises` 和 `node:url` |
 | npm 依赖 | 无 |
 
@@ -117,13 +125,17 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 
 ```sh
 node scripts/verify.mjs        # 本地自检，CI 也跑这个
-npm publish --access public    # 先发 npm（见下）
-node scripts/build-index.mjs --npm --timestamp <npm 发布时间>
 ```
 
-发版顺序：`npm publish` → 用 `npm view @slyr/dsh-grill-me time.<version>` 拿到 Unix 秒级发布时间 →
-`build-index --npm --timestamp <秒>` → 提交 `index.json`。索引里写的是**精确版本 + 发布时间**，
-DSH 直接按 `@slyr/dsh-grill-me@0.2.1` 安装，不经过 git。
+**仓库直发（v0.3.0 当前方式，不发布 npm）**：提交代码并打 tag（例如 `v0.3.0`），用代码提交的完整
+SHA 运行 `node scripts/build-index.mjs --commit <40位SHA> --timestamp <Unix秒>`，再提交
+`index.json` 并推送 main 和 tag。索引钉的是**精确版本 + 代码提交**，DSH 按
+`git+https://github.com/slyr-eng/dsh-grill-me.git#<commit>` 安装，需要客户端 git 能访问 GitHub。
+
+**以后发布到 npm 再切回 npm 源**：`npm publish --access public` → 用
+`npm view @slyr/dsh-grill-me time.<version>` 拿到 Unix 秒级发布时间 →
+`node scripts/build-index.mjs --npm --timestamp <秒>` → 提交 `index.json`。索引里写的是
+**精确版本 + 发布时间**，DSH 直接按 `@slyr/dsh-grill-me@<version>` 安装，不经过 git。
 
 ## 包里有什么
 
@@ -132,10 +144,12 @@ package.json              bundle 清单——dsh.bundle.patch、main/exports、f
 cordis.patch.yml          只插入一行：{ id: grill-me, name: '@slyr/dsh-grill-me' }
 lib/index.js              Host 插件：在 ctx.skills 上注册 provider，读 SKILL.md
 skills/grill-me/SKILL.md  真正的行为说明：先取证、亮决策树、批量提问、停止条件、决策记录
+skills/grill-me/references/playbook.md  可选示例与边界话术（不重复规则）
 index.json                DSH 市场索引（format 1），git 源钉到发布 commit
 locale/{en,zh}.json       Plugins 里那一行和详情页的文字
 docs/DETAIL.md(.zh.md)    详情文档（一张配图）
 docs/preview.svg          640x300 的示意图
+docs/EVAL.md              维护者行为评测说明（6 用例 × 2 版本 × 3 次，盲评 + holdout）
 icon.svg / assets/*.png   36x36 矢量图标；180/512 位图，给市场卡片用
 scripts/verify.mjs        无依赖自检
 scripts/build-index.mjs   生成 index.json
