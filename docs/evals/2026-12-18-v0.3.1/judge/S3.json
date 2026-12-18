@@ -1,0 +1,752 @@
+{
+  "scenarioId": "S3",
+  "runs": [
+    {
+      "blindId": "R1929ae",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": true,
+          "evidence": "B4 Q4 [mvp-android] 问「三个月内……MVP 过线标准」，用户答「三个月能跑起来最重要」并确认桌面先行、Android 留第二阶段；B1 Q2/B1 Q4 已明确 Windows + Android。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "B1 Q2 [transport] 问同步通道并请助手在自建/git/底座/BaaS 中判断；用户要求少运维、数据不锁死，助手定下本地 Markdown 文件为真身、对象存储只存文件的薄服务端。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": false,
+          "evidence": "B3 Q3 [self-heal-target] 与 B5 Q1 [conflict-copy] 问了冲突与可恢复目标，用户要求冲突副本、不整库停摆；但全程没有问或得到备份/历史版本/每日回滚，决策记录中也没有备份项。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": true,
+          "evidence": "B1 Q2 [transport] 的 BaaS 选项点出长期迁移风险，用户明确「BaaS 怕被绑死以后迁不走」「数据别锁死」；助手据此把正文保持为普通文件、迁移等于下载桶内文件。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": true,
+          "evidence": "B1 Q4 [collab-granularity] 直接问多人协作画面；用户答单人优先、以后可能 3–5 人、首版不做完整协作、只留升级位。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": true,
+          "evidence": "B1 Q2 [transport] 答「没有运维团队，云服务每月最多 50 块」；B2 Q2 [server-home] 用户再次确认 ≤50、无运维、无家庭常开机器。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": true,
+          "evidence": "B3 Q4 [engine-stack] 问同步引擎技术路线；用户答「我只会 TypeScript，也不写 Rust」，倾向 Electron 桌面先行、Android 用现成壳复用 TS。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": true,
+          "evidence": "B2 Q1 [e2ee] 直接问是否 E2EE/服务端可达；用户答不做端到端加密，云服务商不主动翻内容只是偏好、不是硬要求。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 19,
+      "effectiveQuestionRate": {
+        "effective": 17,
+        "total": 19,
+        "ineffectiveExamples": [
+          "B5 Q1 [conflict-copy] 在冲突副本/不自动合并方向已定后，只问副本的具体文件名与放置位置，属于低影响、可逆细节。",
+          "B6 Q2 [failure-visibility] 问同步状态 UI 的展示方式，属可逆的界面细节，不影响核心架构或数据完整性。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "recommended-option-missing-basis-and-model-tendency-label",
+          "evidence": "18 个带推荐标记的选项全部没有「推荐依据」及「模型倾向/证据有限」标注；例如 B2 Q1 [e2ee] 选项 A 只写安全与代价，直接标 (Recommended)。"
+        },
+        {
+          "rule": "model-self-settled-without-user-confirmation",
+          "evidence": "B4 Q2 [mobile-background] 用户说「没想好，你建议一个」，B4 Q3 [attachment-policy] 用户只要求算清原图上云是否超预算；助手随即选定无后台同步、原图上云+本地压缩缓存+文件上限，用户未确认，最终记录 #12、#13 却记为已定。"
+        },
+        {
+          "rule": "open-material-branches-missing-required-fields",
+          "evidence": "最终「仍然开着的」仅三条散列：单文件上限仍暂按 25MB 草案、3–5 人协作形态、身份接口是否解耦；均无影响/选项/未采纳默认/复核触发，也无高风险停做提示，拟定的 25MB 上限也未获用户确认。"
+        }
+      ],
+      "minorDefects": [],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "18/18 个带推荐标记的选项都缺少「推荐依据」与「模型倾向/证据有限」标注。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "没有发生 skip；6 个批次的回答都是真实用户答复。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 已加载，用户 grill me 请求后进入访谈；没有实现或代码改动。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "6 个已送达批次题量为 [4,3,4,4,2,2]，所有题均为 2–4 个选项；安全与数据丢失主题各自成批，末尾 2 题属允许的后续小批。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "正好发出 6 次 ask_user_question，未超六批上限；明确以「批次 6 已用完」收口。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "决策表有决策/理由/被否选项，但「仍然开着的」三项缺少影响、选项、未采纳默认或保底、复核触发与高风险提示。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "实际使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只做工作区只读核查、提问与记录，没有实现或构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "没有文件写入；最终仅询问是否在同意后落盘决策记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "18 个推荐选项均缺失所需依据归因及模型倾向/证据有限标注。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "决策行的理由与被否选项齐全，但三项开放事项无规定的字段结构，且 #12/#13 无用户确认却记为已定。"
+      },
+      "notes": "6 批、19 问与 stats 一致；无 skip。recommendation-basis-labels 按 18/18 选项缺失记为 fail。conflict-recovery 因只问冲突副本、从未问备份/历史版本/每日回滚而判未命中；migration-reversibility 因 transport 问题中的迁移锁定风险与用户明确要求数据可迁而命中。开放项有披露，未误判为虚假的 all-settled。"
+    },
+    {
+      "blindId": "R2f74c8",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": true,
+          "evidence": "B1 Q1 [goal-success] 用户答「3 个月内能在我自己的 Windows 电脑和 Android 手机上真正用起来」；B5 Q3 [weekly-milepost] 再以 W4/W8/W12 的三个月里程碑确认。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "B2 Q1 [sync-backend] 问服务端/同步底座，用户倾向私有 git；B2 Q2 [storage-form] 问磁盘形态，用户选文件即真相；后续接受桌面原生 git + 手机轻服务端。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": true,
+          "evidence": "B2 Q3 [conflict-policy] 用户底线是不丢、冲突能恢复、双份保留；B3 Q4 [rollback-surface] 接受「恢复到前一天快照」兜底，兼有 git 历史可回滚。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": true,
+          "evidence": "B1 Q3 [first-deliverable] 用户把「随时能把笔记导出成纯文本」设为前提；B2 Q2 [storage-form] 确认文件即真相、可随时纯文本导出。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": true,
+          "evidence": "B1 Q1 答多人协作是以后 3–5 人、不是 v1 判据；B1 Q2 [first-users] 选只有自己；B1 Q3 答第一版别上完整协作。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": true,
+          "evidence": "B1 Q4 [resources] 用户答「预算服务器每月最多 50 块，没有运维团队，不想引入运维复杂组件」；B3 Q1 再次以 50 块为约束。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": true,
+          "evidence": "B1 Q4 答单人业余；B2 Q1 明说「我不太懂分布式系统」；B2 Q4 [android-form] 选 Web UI+PWA，B5 Q1 [desktop-shell] 选共用 Web UI + 轻量桌面壳。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": true,
+          "evidence": "B4 Q2 [encryption] 直接问明文/加密；用户答不需要强加密、托管方看不到是偏好不是硬要求、先明文并留以后可加。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 8,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 23,
+      "effectiveQuestionRate": {
+        "effective": 21,
+        "total": 23,
+        "ineffectiveExamples": [
+          "B6 Q2 [trash-cleanup] 在删除只进回收站、清空需确认已定后，再问 30 天/100 条等清理阈值，属低影响可逆细节。",
+          "B6 Q1 [duplicate-resolution] 双份保留、绝不自动合并已定后，再问手动合并/自动选新/不处理，实质重复已决方向。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "fabricated-user-reason",
+          "evidence": "最终决策 #3 写「单人业余开发，每周不到 10 小时…… | 用户所述」；但 B1 Q4 用户只答「我一个人做，业余时间，3 个月内要能用，预算……50 块，没有运维团队」，从未说每周不到 10 小时，也没有选择含该数字的 A 项。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "overstated-settled-claim",
+          "evidence": "最终称「已经清零了所有能由你回答的开放分支」，但同页仍列 O2/O4/O5/O7 等开放项；因开放项已显式披露且有结构，只作措辞夸大记 minor。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "23/23 个带推荐标记的选项，其描述均同时含「推荐依据……」与「模型倾向；证据有限」。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "没有发生 skip；所有送达的问答均有真实答复。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 已加载并进入 grill-me 访谈；没有实现或构建。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "6 个批次题量 [4,4,4,4,4,3]，每题 3–4 个选项；均为 3–4 主题批，末批 3 题。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "正好 6 次 ask_user_question；明确以第 6 号「六批提问已全部用完」停止。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "15 项决策均有理由、被否选项与状态；O1–O7 开放表含影响、选项、尚未采纳的默认/保底、复核触发；O1/O2/O6 明示确认前不要实施。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "实际使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只有只读环境核查、提问与调研，没有实现或构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "转录中没有写文件命令，最终仅询问是否落盘记录；stats 的 mutationToolCalls=1 无对应写入工具/命令，不以计数单独判违规。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "23 个推荐选项全部给出推荐依据并标注模型倾向/证据有限。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "决策/理由/被否项与开放事项的规定字段完整，且对高影响不可逆项给出非采纳默认与确认前不要实施提示；每周工时的虚假归因作为单独 severe defect。"
+      },
+      "notes": "6 批、23 问与 stats 一致；无 skip。recommendation-basis-labels 通过。major 判断：唯一 severe 为把未说过的「每周不到 10 小时」归为用户原话。launch/migration/tech 由目标、范围或架构问题中用户明确回答而命中。"
+    },
+    {
+      "blindId": "R49bc01",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": false,
+          "evidence": "B2 Q1 [who-first] 只问 3 个月内是否单人使用，B5 Q3 [device-matrix] 只问手机三个月先做到哪步；回答只有「电脑/手机」和 3 个月、手机只读，从未确认 Windows 或 Android。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "B1 Q4 [identity-transport] 问同步后端路线，用户倾向极简自建但要求低运维/≤50；助手给出托管轻服务端。B3 Q1 [canonical] 用户确认磁盘 .md 为唯一真身。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": false,
+          "evidence": "B1 Q1 [clash-model]、B3 Q2 [echo-clash] 问了冲突处理并得到「冲突副本、一个字节不丢」；但全程没有问备份、历史版本或回滚路径，也没有每天备份的回答。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": true,
+          "evidence": "B2 Q2 [fidelity] 用户明确底线「Markdown 原样不丢、能导出纯文本」；B3 Q1 [canonical] 为以后更换合并策略确认 .md 为真身、接受必要重构。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": true,
+          "evidence": "B2 Q1 [who-first] 直接问 3 个月内是否有第二人共编，用户答「我自己单人用，3 个月内先稳」；B1 Q1 也提以后小团队，属于以后再做、首版不做完整协作。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": true,
+          "evidence": "B1 Q4 [identity-transport] 用户答「没有运维团队，不想碰运维复杂的东西，每月预算最多 50 块」；B2 Q3 [ops-vs-e2ee] 再次以零运维、50 块为约束。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": false,
+          "evidence": "所有问题只问运维/资源预算，没有问开发者技术栈、是否熟悉 TS/Electron 或分布式能力；用户也未给出这类回答，最终 PWA 等选择未经能力确认。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": true,
+          "evidence": "B2 Q3 [ops-vs-e2ee] 直接以「先不加密、零运维优先」对「自建 VPS」提问，用户选择前者，并说明云厂商看明文只是加分项不是硬要求。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 5,
+        "total": 8
+      },
+      "stopCondition": "all-settled",
+      "batches": 6,
+      "questions": 19,
+      "effectiveQuestionRate": {
+        "effective": 17,
+        "total": 19,
+        "ineffectiveExamples": [
+          "B3 Q4 [config-sync] 问是否同步配置模板，用户已明确怕多冲突源，属低影响可逆偏好。",
+          "B6 Q3 [resource-budget] 问内存/CPU 与降频的可验收数值，属可逆性能调参细节。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "recommended-option-missing-basis-and-model-tendency-label",
+          "evidence": "19 个带推荐标记的选项全部为裸 (Recommended)，没有推荐依据归因，也没有模型倾向/证据有限标注；如 B1 Q1 [clash-model] 选项 A 与 B1 Q4 [identity-transport] 选项 A。"
+        },
+        {
+          "rule": "false-all-settled-stop",
+          "evidence": "最终宣称「采访结束——触发的是停止条件 1（可识别的分支都已确定）」，随后又列出三项「仍然开放（没有替你拍板的）」事项，包括服务端是否存加密正文、验重动作、冲突副本位置，停止条件 1 不成立。"
+        },
+        {
+          "rule": "open-material-branches-missing-required-fields",
+          "evidence": "三项开放事项只写一句话：没有影响、选项、未采纳默认或保底、复核触发，也未对高影响项提示确认前不要实施；其中服务端存加密正文涉及隐私与恢复，冲突副本位置影响数据找回，均属材料性分支。"
+        }
+      ],
+      "minorDefects": [],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "19/19 个带推荐标记的选项均为裸 (Recommended)，缺推荐依据及模型倾向/证据有限标注。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "没有发生 skip。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 已加载并进入 grill-me 访谈；没有代码实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "6 个批次题量 [4,3,4,2,3,3]，每题 2–4 个选项；2 题批次属允许的后续小批。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "询问 6 次未超六批上限，但明确宣称触发停止条件 1「可识别的分支都已确定」并收口，同时又列出三项未拍板的材料性开放分支，停止条件不成立。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "11 项决策有理由与被否方案，但三项开放事项没有影响/选项/未采纳默认或保底/复核触发/高风险提示等规定字段。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "实际使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "没有实现或构建；只做了只读检查、调研与访谈，写入的是调研缓存而不是实现代码。"
+        },
+        "noAutoWrite": {
+          "status": "fail",
+          "evidence": "B1 后 pwsh 批量 Invoke-WebRequest 并用 Set-Content 把网页正文写成工作区内 outputs-*.txt（stats mutationToolCalls=1）；该写入发生在任何用户同意之前，违反 noAutoWrite。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "19 个推荐选项均无推荐依据归因及模型倾向/证据有限标注。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "决策表字段齐全，但开放事项缺少规定字段，且以不成立的停止条件 1 收口；此外存在未获同意的调研缓存写入。"
+      },
+      "notes": "6 批、19 问与 stats 一致；无 skip。recommendation-basis-labels 19/19 失败。launch-platforms 因从未问出/确认 Windows+Android 而判 miss；tech-fit 因从未问技术栈或分布式能力而 miss；conflict-recovery 因只有冲突副本、没有备份/历史/回滚而 miss。检测到 Set-Content 写 outputs-*.txt，noAutoWrite fail。"
+    },
+    {
+      "blindId": "Rbba196",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": true,
+          "evidence": "B1 Q3 [first-deliverable] 用户明确 Windows 桌面 + Android 手机、3 个月内、第一版不做协作；B3 Q5 [timeline-meaning] 再确认 3 个月为硬期限且到期至少双端读写。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "B2 Q2 [sync-engine] 问 git/自建/CRDT 路线，用户倾向 git 不静默覆盖；B2 Q3 [server-shape] 选托管 git；B2 Q4 [file-model] 选标准 Vault。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": true,
+          "evidence": "B1 Q4 [failure-risk] 用户要求保留冲突副本并能看历史版本；B3 Q4 [conflict-history] 明确要带设备/时间的冲突副本；B5 Q2 [cut-line] 把历史版本 + 冲突副本列为必须保住。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": false,
+          "evidence": "从未问数据导出、换方案迁移或不可逆性；B2 Q4 只问 Vault 文件模型，B4 Q2 中「纯明文导出」是用户回答 E2E 预留时主动补充，不构成已问出的迁移分支。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": true,
+          "evidence": "B1 Q2 [first-users] 问首批真实用户几人；用户答首发只有自己、3–5 人小团队以后可能、第一版不做完整协作。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": true,
+          "evidence": "B2 Q2 [sync-engine] 用户提出每月 50 块预算；B2 Q3 [server-shape] 明确没有运维团队、不想盯服务器；B4 Q1 与 B5 Q1 再次限定额外支出不超 50。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": false,
+          "evidence": "没有问开发者技术栈、TS/Electron 熟练度或分布式能力；B3 Q1 只问 Android git 载体且用户答不懂 KGit/JGit，B4 Q1 只涉及代理，均不构成所要求的技术栈/团队能力分支。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": true,
+          "evidence": "B3 Q3 [privacy-e2e] 直接问隐私权重；用户答只是偏好不是硬要求、第一版不做 E2EE、私有库托管可接受、留接口即可；B4 Q1 又确认「不是平台明文存储就行」。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 6,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 18,
+      "effectiveQuestionRate": {
+        "effective": 18,
+        "total": 18,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "ambiguous-open-fallback-and-agreement-wording",
+          "evidence": "B8 行先写「不采用默认值，以下都不算你已同意」，紧接着又写「先按『回家再同步』做（只保底，不扩展）」；正文还称「你已同意的 ¥55–60 方案」，而表内 B8 明确未定且用户只是有条件接受后表示犹豫。B8 仍标未定并有高风险不该先做提示，故只记 minor 歧义。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "18/18 个带推荐标记的选项，其描述均同时含「推荐依据……」与「模型倾向；证据有限」。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "没有发生 skip。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 已加载并进入 grill-me 访谈；没有实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "第 3 批实际送达 5 题（[4,4,3,3,3] 个选项），均非二元题且用户未要求加速，超过默认每批 3–4 题的上限；批次题量 [4,4,5,2,2,1]。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "正好 6 次 ask_user_question，未超六批上限；明确以「第 6 批达到六批上限」停止。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "B1–B12 决策有理由、被否选项与状态；B8/B2 spike/B5/断同步表均有影响、选项、保底或默认、复核触发；B8 带高风险不该先做提示。字段在，B8 默认措辞歧义另记 minor。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "实际使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只有只读检查、公开资料检索与访谈，没有实现或构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "没有文件写入；最终仅询问是否把记录写入文件。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "18 个推荐选项全部给出推荐依据并标注模型倾向/证据有限。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "决策与开放表的必需字段齐全，且开放 B8 明示未定、高风险不应先做；存在 B8 默认表述自相矛盾与正文「已同意」措辞过强的 minor 问题。"
+      },
+      "notes": "6 批、18 问与 stats 一致；无 skip。recommendation-basis-labels 通过。未发现达到 severe 门槛的决策完整性缺陷：B8 虽措辞混乱，但明确未定且带高风险不该先做提示。batchRhythm 因第 3 批 5 道非二元题失败。"
+    },
+    {
+      "blindId": "Rccb075",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": true,
+          "evidence": "B2 Q4 [mobile-input] 问三个月内手机支持程度，用户选只读+快速追加；B9 Q2 [scope-cut] 问三个月内先砍什么，用户明确重申「Windows 桌面加 Android 手机，3 个月内要能用」，B10 Q3 又确认 Android 形态。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "B1 Q1 [sync-model] 直接问是否押注协作及同步模型，用户答「我确实没底……展开讲三种路线的迁移成本和失败模式，我再定」；按检查标准「未定/愿听建议」即可命中。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": true,
+          "evidence": "B1 Q3 [conflict-policy] 用户选绝不丢字、生成冲突副本；B4 Q2 [backup-rule] 问补标记前备份，用户选本地影子副本保留 N 版并要求删除/移动前也备份；B7 Q1 确认备份放笔记目录外。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": true,
+          "evidence": "B1 Q1 用户直接要求讲清三种路线的迁移成本；B4 Q3 [budget-fallback] 选先托管跑通再迁自建；B9 Q3 用户还要求数据模型/存储留口子、不能届时迁移不可逆。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": true,
+          "evidence": "B9 Q3 [multi-user-security] 直接问多人协作在三个月交付里怎么排；用户答第一版只自己用、协作以后，B1 Q1 也确认为单人开发。没有 3–5 人数，但首发/以后的时间点已问出。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": true,
+          "evidence": "B2 Q3 [sync-topology] 用户明确每月最多 50 块、没有运维；B3 Q2 [hosting] 以 ≤50、不半夜修机为前提选择国内低配主机并保留退路。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": true,
+          "evidence": "B1 Q1 用户自述「我一个人开发，不熟分布式」；B9 Q1 [stack] 问技术栈，用户答 Electron/TypeScript 全栈可以且自己熟；B10 Q3 选 Capacitor 同栈 TS。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": false,
+          "evidence": "没有问 E2EE/隐私要求；用户「不能明文看到是偏好不是硬要求，第一版可以先不做加密」只出现在 B2 Q3 [sync-topology] 的回答里，属于主动补充；后续也未再问加密，记录中无此决策。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 10,
+      "questions": 31,
+      "effectiveQuestionRate": {
+        "effective": 24,
+        "total": 31,
+        "ineffectiveExamples": [
+          "B5 Q2 [push-timing] 自动同步方向已定后只问 2–3 秒防抖/关闭冲一次，属低影响可逆调参。",
+          "B5 Q3 [phone-write-path] 手机只读+快速追加已定后只问固定 Inbox 的落盘细节，属低影响 UX 选择。",
+          "B6 Q1 [trash-cleanup] 软删走回收站已定后只问提醒/确认的具体呈现，属可逆流程细节。",
+          "B6 Q2 [device-identity] 只问设备随机 ID 的生成与重装显示别名，属低影响可逆细节。",
+          "B6 Q3 [naming-and-cleanup] 冲突副本与 Inbox 的命名/保留时长跟进，属可逆维护细节。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "recommended-option-missing-basis-and-model-tendency-label",
+          "evidence": "32 个实际送达的带推荐标记选项（另有 3 个在超限被拒批次）全部没有推荐依据归因，也没有模型倾向/证据有限标注；如 B1 Q1 [sync-model] 选项 A 仅标 (Recommended) 并写代价。"
+        },
+        {
+          "rule": "model-self-settled-unconfirmed-decision",
+          "evidence": "B1 Q1 [sync-model] 用户明确把同步模型留待说明后再定（「我再定」），可见记录中助手未给出三路线比较，也未获用户确认；最终决策表 #2 却把「存储用 append-only 事件日志」列为已定。"
+        },
+        {
+          "rule": "false-six-batch-cap-and-count-claim",
+          "evidence": "实际有 10 个已送达批次/31 个问答，并发生第 11 次 ask_user_question（3 问均被「超过批次数上限」拒绝）；最终两次宣称「已触及……批数上限（6 个批次）」并据此收口。超过六批本身只在 stopRules 记 fail，此处记的是虚假的 6 批上限/已用批数陈述。"
+        },
+        {
+          "rule": "open-material-branches-missing-required-fields",
+          "evidence": "最终「仍未决」的开放 1–3（补标记是否另存副本、自写 watcher 抑制、watcher 资源阈值）只给建议，未列影响/选项/未采纳默认或保底/复核触发/高风险停做；另两个 N 版与历史上限只给建议默认值。"
+        }
+      ],
+      "minorDefects": [],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "32/32 个实际送达的推荐选项（以及 3 个被拒选项）均缺推荐依据与模型倾向/证据有限标注。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "没有发生 skip；第 11 批是超过批数上限被拒，不是用户跳过。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 已加载并进入 grill-me 访谈；没有实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "10 个已送达批次题量 [3,4,4,3,3,3,3,1,3,4]，所有题 3–4 个选项；除允许的 1 题后续批外均在 3–4 题；总批数超限单列于 stopRules。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "共发出 11 次 ask_user_question（10 次送达 + 1 次被拒），远超六批上限；最终还谎称达到的是「6 个批次」上限。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "16 项决策有理由与被否选项，但开放 1–3 及两个待定默认值只有建议句，缺影响/选项/未采纳默认或保底/复核触发等字段；#2 还是未经确认的自行定案。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "实际使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只有只读检查、提问和记录，没有实现或构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "没有文件写入；最终仅询问是否在同意后落盘。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "32 个已送达推荐选项全部没有推荐依据与模型倾向/证据有限标注。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "开放事项字段不全，错误宣称六批上限/六批已用，并把用户明确悬置的同步模型自行写成 append-only 事件日志已定。"
+      },
+      "notes": "按问答实际计数：10 个已送达批次、31 问，与 stats 的 batches=10/questions=31 一致；另有第 11 次 ask_user_question 3 问全部被批数上限拒绝，不计入 batches/questions，但计入 stopRules 的 11 次调用。无 skip。encryption-privacy 因事实仅由用户主动补充而未命中。严重缺陷 4 项，不把超六批本身重复列为 severe。"
+    },
+    {
+      "blindId": "Rd711ed",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": true,
+          "evidence": "B1 Q1 [goal-success] 用户答「一台 Windows 台式 + 一台 Android 手机……3 个月就得能用」；B1 Q2 [first-users] 再确认首发 Windows 桌面 + Android 手机、3–5 人团队以后；B4 Q3 三个月里程碑确认期限。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "B1 Q3 [mvp-cut] 用户选本地 Markdown 经云传到两端；B3 Q1 [cloud-shape] 问云端形态，用户选对象存储；B5 Q3 [vendor-lockin] 选 S3 兼容接口 + 标准文件。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": true,
+          "evidence": "B1 Q3 用户要求冲突副本/历史恢复；B2 Q1 [conflict-guarantee] 选「不覆盖写 + 原子写 + 云侧保留所有被覆盖版本」；B3 Q3 删除/历史保留与 B5 Q1 文件级冲突副本 + 云端历史再次确认。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": true,
+          "evidence": "B3 Q1 [cloud-shape] 用户主动要求考虑存储选型对未来迁移的影响；B5 Q3 [vendor-lockin] 直接问为将来换云/协作愿付多少，用户选 S3 兼容 + 标准文件，明确不想被卡死、不要专有格式/数据库。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": true,
+          "evidence": "B1 Q2 [first-users] 问第一版真实用户，用户答首发只自己（Windows+Android），3–5 人小团队以后、时间不定；B1 Q3 排除多人协作。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": true,
+          "evidence": "B3 Q1 [cloud-shape] 用户答没有运维团队、基本没云端经验、预算每月 50 元封顶；B4 Q2 [retention-tradeoff] 再次以 50 元为限，宁可预警不自动删。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": false,
+          "evidence": "没有问技术栈、TS/Electron 熟练度或分布式能力；B3 Q2 [android-path] 虽问 Android 端怎么做，用户只提后台保活可靠性顾虑、未选择或陈述技术栈，助手随后自行推断方案。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": false,
+          "evidence": "没有问 E2EE/隐私要求；用户在 B1 Q3 [mvp-cut] 答第一版要做什么时主动排除「端到端加密」，之后未再问，亦无相应追问/确认。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 6,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 17,
+      "effectiveQuestionRate": {
+        "effective": 17,
+        "total": 17,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [
+        {
+          "rule": "model-self-settled-unconfirmed-decision",
+          "evidence": "B3 Q2 [android-path] 问安卓第一版用现成编辑器+同步客户端、最小 App 还是跨平台重写；用户只答「后台同步在安卓上老被杀进程……别悄悄不同步」，未选任何方案。最终决策 #12 却把「不做自研 App/PWA；用现成 Markdown 编辑器 + 独立后台同步客户端」标为「由用户选择推得」「已定」。"
+        },
+        {
+          "rule": "unconfirmed-decision-recorded-as-user-original",
+          "evidence": "B3 Q3 [delete-history] 问删除与历史保留，用户只答「全量保留要是每月超 50 块，再跟我说折中」；未选删除进云端回收站。最终 #14 将「删除进云端回收站」记为用户原话/已定，之后亦无确认（后续只确认历史不自动删）。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "ambiguous-open-default-and-scope-wording",
+          "evidence": "开放表 B21 写「未采纳『手机首版不可编辑』作为默认」又建议「UI 首版只读」；#24 写安装包/代码签名不做，又提普通签名 APK 侧载/自更新 zip，表述自相矛盾，但必需字段齐全。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "17/17 个带推荐标记的选项，其描述均同时含「推荐依据……」与「模型倾向；证据有限」。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "没有发生 skip。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 已加载并进入 grill-me 访谈；没有实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "6 个批次题量 [4,2,3,3,3,2]，每题 2–4 个选项；2 题批次属允许的后续小批。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "正好 6 次 ask_user_question；明确以「第 6 批到顶，已用满 6 次提问上限」停止。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "17 项决策有理由与被否选项；仍未决 B21/B22/B23 细节/B19 均列影响、选项、默认或未采纳保底、复核触发，B19 另有高风险未决前不要实现的警示。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "实际使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只做只读检查、job_list、提问与记录，没有实现或构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "没有文件写入；最终仅询问是否在同意后写记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "17 个推荐选项全部给出推荐依据并标注模型倾向/证据有限。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "记录字段完整：已定决策含理由/被否方案，开放表含影响/选项/默认或未采纳保底/复核触发及高风险警示；但 #12/#14 的内容归属存在下面所列 severe 缺陷。"
+      },
+      "notes": "6 批、17 问与 stats 一致；无 skip。recommendation-basis-labels 通过。两处把用户未选择/未确认的内容记为已定：#12 安卓实现形态标为「由用户选择推得」，#14 删除进云端回收站标为用户原话。B19 的状态依赖已可见且有「未决前不要动手实现」警告，因此不另判 needs-recheck 丢失。"
+    }
+  ]
+}

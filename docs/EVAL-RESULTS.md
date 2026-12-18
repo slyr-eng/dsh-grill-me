@@ -238,6 +238,8 @@ v0.3.0）× 3 次 = 36 次独立访谈，盲评。
 v0.3.0 tag 与历史保留；提示词改动保留在分支 `v0.3.1-prompt-fix`（`da86602`），不合并进 main；
 本文件即失败记录。为让回滚态下 `node scripts/verify.mjs` 仍能表达真实状态，`verify.mjs` 允许
 “索引只列一个更早的 npm 版本（rollback）”这一种例外（其余校验不变）。
-本轮证据：`.eval-runs/v0.3.1/`（`judge/aggregate-report.txt`、`judge/S*.json`、`blind/`、
-`transcripts/`、`deterministic-facts.txt`）。`README.md` 中 v0.3.0 的安装/市场说明尚未随回滚
-改写（待下一轮决定是回退 main 文档还是保留此分支来源）。
+盲评判分 JSON 与汇总报告已提交到本仓库 `docs/evals/2026-12-18-v0.3.1/`
+（`judge/S1.json` … `judge/S6.json`、`aggregate-report.txt`）；盲评包、原始对话与确定性核对
+留在本地 `.eval-runs/v0.3.1/`（`blind/`、`transcripts/`、`raw/`、`deterministic-facts.txt`）。
+`README.md` 中 v0.3.0 的安装/市场说明尚未随回滚改写（待下一轮决定是回退 main 文档还是保留
+此分支来源）。
