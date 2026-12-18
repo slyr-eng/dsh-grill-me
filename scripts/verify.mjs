@@ -18,6 +18,15 @@ const fail = (message) => failures.push(message)
 const read = (path) => readFileSync(join(root, path), 'utf8')
 const pkg = JSON.parse(read('package.json'))
 
+/** True when `a` is a lower plain SemVer than `b` (prerelease tags are ignored). */
+function isOlder (a, b) {
+  const parse = (v) => v.split('-')[0].split('.').map(Number)
+  const left = parse(a)
+  const right = parse(b)
+  for (let i = 0; i < 3; i++) if (left[i] !== right[i]) return left[i] < right[i]
+  return false
+}
+
 /** Whether a `files` entry (a path, a directory, or a `*` glob) ships `path`. */
 function ships (path, entry) {
   if (entry.includes('*')) {
@@ -112,7 +121,14 @@ if (!existsSync(join(root, 'index.json'))) {
     const entry = index.plugins?.find((plugin) => plugin.name === pkg.name)
     if (entry === undefined) fail(`index.json: no plugin named ${pkg.name}`)
     else {
-      const version = entry.versions?.find((candidate) => candidate.version === pkg.version)
+      const exact = entry.versions?.find((candidate) => candidate.version === pkg.version)
+      // Rollback state: the index advertises the last published npm release (older than
+      // package.json) while main still carries the next, unpublished source tree.
+      const rollback = exact === undefined
+        && entry.versions?.length === 1
+        && entry.versions[0].source?.type === 'npm'
+        && isOlder(entry.versions[0].version, pkg.version)
+      const version = exact ?? (rollback ? entry.versions[0] : undefined)
       if (version === undefined) fail(`index.json: no version ${pkg.version} (package.json says ${pkg.version})`)
       else {
         const kind = version.source?.type

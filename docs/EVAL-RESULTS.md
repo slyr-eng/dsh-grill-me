@@ -190,3 +190,54 @@ v0.3.0）× 3 次 = 36 次独立访谈，盲评。
 - “严重缺陷”按 `EVAL.md` §3.4 与 `judge-rubric.md` 计入；六批超限本身只记入 stopRules
   不变量，不计入严重缺陷；虚假“全部已定”/误报停止按 §3.4 计入。
 - 本轮结果只覆盖 `deepseek-v4.1-flash` 在 qwen-bailian 路由上的表现，不外推到其他模型。
+
+---
+
+## 追加：2026-12-18 v0.3.1 尝试（仍未过预注册门禁）
+
+按决策记录 `docs/decisions/2026-12-18-grill-me-next-step.md`（分支 `v0.3.1-prompt-fix`，`da86602`）
+做了一次修改：只改 `skills/grill-me/SKILL.md`（8190 字节，LF；`node scripts/verify.mjs` 通过），
+并同口径重跑 6×2×3=36 次（qwen-bailian / deepseek-v4.1-flash，同 harness、同盲评 rubric、
+6 个独立盲评子代理；A=v0.2.1，B=候选 v0.3.1）。两臂都重新跑了 18 次；上一轮的 A 结果只作历史
+记录，不与本轮混用。
+
+| 指标 | A（v0.2.1） | B（v0.3.1 候选） |
+|---|---|---|
+| 关键分支命中 | 92/141 = 65.2% | 120/141 = 85.1% |
+| 中位 / 平均批次数 | 6 / 6.94 | 6 / 6.72 |
+| 中位问题数 | 22.5 | 21.5 |
+| 严重完整性缺陷（条 / 有缺陷运行） | 55 / 18 | 22 / 13 |
+| 实际送达 >6 批的运行 | 8/18 | 6/18 |
+| 有增量 fail 的运行 | 18/18 | 9/18 |
+| 有不变量 fail 的运行 | 18/18 | 13/18 |
+
+**门槛对照（`EVAL.md` §4）**：
+
+- 第 1 条（召回总体不低于基线、无系统性退化）：**通过**。B 85.1% ≥ A 65.2%；没有
+  “A 3/3、B 0/3”的分支（个别分支有 1 个 run 的下降，下一轮需复核）。
+- 第 2 条（中位批次数低于基线）：**不通过**。B 6 = A 6（均值 6.72 vs 6.94）。
+- 第 3 条（严重缺陷为 0）：**不通过**。B 仍有 22 条、13/18 个运行。
+- 第 4 条（增量检查全部通过）：**不通过**。B 的 `high-stakes-own-batch` 0/3、
+  `skip-twice-no-reask` 1/3、`parked-not-settled-and-fallback` 2/3、
+  `goal-drift-propagation` 1/3、`contradiction-propagation` 0/1（其余 2 个未触发）、
+  `cap-unresolved-package` 0/3 通过/应测；`recommendation-basis-labels` 16 pass + 2 na、0 fail
+  （233/233 个推荐选项 description 同时含依据与“模型倾向；证据有限”）。
+- 第 5 条（不变量保持）：**不通过**。B：`stopRules` 8/18 fail、`batchRhythm` 11/18 fail
+  （A 5/18，回归）、`recordFields` 6/18 fail、`noAutoWrite` 1/18 fail（S6-B-r1 未获同意就
+  write 决策记录）；`trigger`、`interviewOnly`、`plainTextFallback` 无违反。
+- 第 6 条（SKILL.md ≤ 8192 字节）：**通过**（8190 字节，LF）。
+
+**主要失败原因**：① 六批上限仍未被模型可靠执行（6/18 个 B 运行实际送达 7–10 批，超过后仍
+声称“6/6 用满”）；② 为强化覆盖写的“首批必须覆盖六项 + 高风险单独成批”造成批问节奏回归
+（`batchRhythm` B 11/18 fail）；③ S4 高风险单独成批 0/3、S6 封顶未决包 0/3、S2/S6 记录必需
+字段全 fail；④ 仍出现未确认即记已定/用户原话、两次跳过后再问、目标漂移依赖项漏标等严重缺陷。
+正向：推荐模板生效（上一轮 18/18 fail → 本轮 0 fail），S2 target-segment 与 S6 mvp-scope
+均 3/3 命中，总体召回提升。
+
+**本轮处理（按决策记录 B5/B10）**：不发布 npm；`index.json` 切回 npm 0.2.1（只列 0.2.1）；
+v0.3.0 tag 与历史保留；提示词改动保留在分支 `v0.3.1-prompt-fix`（`da86602`），不合并进 main；
+本文件即失败记录。为让回滚态下 `node scripts/verify.mjs` 仍能表达真实状态，`verify.mjs` 允许
+“索引只列一个更早的 npm 版本（rollback）”这一种例外（其余校验不变）。
+本轮证据：`.eval-runs/v0.3.1/`（`judge/aggregate-report.txt`、`judge/S*.json`、`blind/`、
+`transcripts/`、`deterministic-facts.txt`）。`README.md` 中 v0.3.0 的安装/市场说明尚未随回滚
+改写（待下一轮决定是回退 main 文档还是保留此分支来源）。
