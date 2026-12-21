@@ -187,6 +187,12 @@ function startInterview (h) {
   })
   assert.match(h.guard(format('推荐依据：你说过预算有限。代价是功能少。')), /question format rejected/)
   assert.match(h.guard(format('推荐依据：你说过预算有限；模型倾向。代价是功能少。')), /question format rejected/)
+  assert.match(h.guard(h.tool('ask_user_question', {
+    questions: [{ id: 'q3', header: '选择', question: '选哪个？', options: [
+      { label: '甲（Recommended）', description: '推荐依据：你说过预算有限。代价是功能少。' },
+      { label: '乙', description: '另一个选择。' },
+    ] }],
+  })), /question format rejected/)
   assert.equal(h.guard(format('推荐依据：你说过预算有限；模型倾向；证据有限。代价是功能少。')), undefined)
   assert.equal(h.guard(format('推薦依據：你说过预算有限；模型傾向；證據有限。代价是功能少。')), undefined)
   assert.equal(h.guard(h.tool('ask_user_question', {
@@ -258,7 +264,8 @@ function startInterview (h) {
   ])
   await h.turnStopping()
   assert.equal(h.steers.length, 1)
-  assert.match(h.steers[0].content[0].text, /delegated at least one choice/)
+  assert.match(h.steers[0].content[0].text, /These user answers delegated a choice/)
+  assert.match(h.steers[0].content[0].text, /Do NOT downgrade/)
 }
 
 // Answers returned through ask_user_question (tool results, not user-role messages) are scanned too.
@@ -272,7 +279,7 @@ function startInterview (h) {
   ])
   await h.turnStopping()
   assert.equal(h.steers.length, 1, 'delegation inside a tool result must trigger the audit')
-  assert.match(h.steers[0].content[0].text, /delegated at least one choice/)
+  assert.match(h.steers[0].content[0].text, /These user answers delegated a choice/)
 }
 
 // A goal/hard-constraint change also triggers the audit even without an explicit delegation phrase.

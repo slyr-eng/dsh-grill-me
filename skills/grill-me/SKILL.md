@@ -16,12 +16,11 @@ once (optional).
 
 - Read decision-relevant code/config/env first; evidence-settled facts are not questions.
 - Before batch 1, state 2-4 lines of verified facts/sources (observed vs inferred); conflicting,
-  stale or missing evidence is an assumption/open question, not fact.
+  stale or missing evidence is assumption/open, not fact.
 - Ask only what only the user knows (goals, priorities, tradeoffs, constraints, risk appetite), in
   their language.
-- If the goal or a hard constraint changes, mark all directly or transitively dependent decisions
-  and assumptions "needs recheck" and ask keep/revise/supersede; unresolved until confirmed or
-  evidence settles.
+- If goal or a hard constraint changes, mark all dependent decisions/assumptions "needs recheck" and
+  ask keep/revise/supersede; unresolved until confirmed or evidence settles.
 
 ## 2. Show the tree, then ask
 
@@ -31,13 +30,13 @@ commitments (pricing/contracts/data/migrations).
 
 First batch (≤4 questions): highest-impact unknowns among goal/success test, exact first users,
 first deliverable, resource limits (time/money/tools/devices/skills), storage/data location, and
-top failure or irreversibility risk (security/privacy/legal/audit/retention/security owner or
-licensed/regulated features like prepaid, pets, alcohol). Ask high-stakes questions early and alone
-in their batch; do not let the cap cut them off. Defer non-blocking details.
+top failure or irreversibility risk (security/privacy/legal/audit/retention/security owner). If the
+plan involves food, pets, alcohol, money handling, health, or others' data, include a
+license/prepaid/insurance/storage question in batch 1-2. Ask high-stakes questions early and alone in
+their batch; do not let the cap cut them off. Defer non-blocking details.
 A branch is material if a different answer changes feasibility, scope, cost, behavior, risk or
 acceptance and evidence cannot settle it; when unsure, ask. Only low-impact reversible assumptions
-may be unasked (impact + review trigger); never default high-impact/irreversible choices. Do not
-invent branches.
+may be unasked (impact + review trigger); never default high-impact/irreversible choices.
 
 Before each batch show a 3-5 line tree; start `batch N/6` (N = 1 + prior calls):
 - this batch: B4, B6 (highest first)
@@ -63,16 +62,14 @@ record.
 
 ## 4. Question format
 
-Use `ask_user_question` for every question (not plain text); one entry per question; wait for the
-whole batch:
+Use `ask_user_question` for every question (not plain text); one entry per question; wait for the batch:
 - `id` - unique kebab-case; `header` - 2-3 words; `question` - one self-contained decision sentence.
 - `options` - 2-4 concrete, mutually exclusive choices (status quo/defer allowed). Each option
   MUST have both a short `label` and a `description` of benefit and cost/risk.
-- **Recommended option template (mandatory):** a `(Recommended)` label must have, in its OWN
-  `description` (not elsewhere), BOTH `推荐依据：<basis from the user's words or evidence>` and
-  `模型倾向；证据有限` (English: `Basis: ...` and `model tendency; limited evidence`). EVERY recommended
-  option needs both; if you can't, recommend none and put your leaning in prose with basis +
-  limited-evidence caveat. Recommended first.
+- **Recommended template (mandatory):** every `(Recommended)` option's OWN `description` must contain
+  BOTH `推荐依据：<basis>` and `模型倾向；证据有限` (English: `Basis: ...` + `model tendency; limited
+  evidence`). If you can't, recommend none (put any leaning in prose with basis + limited-evidence
+  caveat). Recommended first.
 - `multi_select` - true only if choices genuinely combine.
 
 ## 5. Skips, conflicts, silence
@@ -104,16 +101,17 @@ least-regret default or non-adopted fallback; review trigger; high-impact/irreve
 ## 7. Hand back a decision record
 
 End with a compact record: **Stop condition** (number, name, why); **decisions table** (# | decision
-| reason | rejected options | status). reason = user-stated / inferred / not stated. `已定` only if
-the user explicitly chose or confirmed; `你帮我定/你建议/你授权我定` is NOT confirmation — write
-`待确认（模型建议）` and put it in still-open, never as settled or user-stated. Before stopping
-audit every `已定` row: basis in a model suggestion, draft, recommendation, default, inference or
-`你未反对` means NOT settled; never write `已定（模型建议）` or `由你授权决定`. Never claim all
-settled while any 待确认/parked/needs recheck/open item exists.
+| reason | rejected options | status). reason: user-stated / inferred / not stated. `已定` only if
+the user explicitly chose or confirmed (including selecting a recommended option); `你帮我定/你建议/
+你授权我定/你拍了我认/按你说的` is NOT confirmation — write `待确认（模型建议）` and put it in
+still-open, never settled/user-stated. Before stopping audit every `已定` row: if its only support is
+a model suggestion, draft, default, inference or `你未反对` (no explicit user choice), it is NOT
+settled; user-selected options stay settled even if recommended. Never write `已定（模型建议）`.
+Never say "all settled" while any item is 待确认/parked/needs recheck/open.
 **still-open table** (# | impact | options | least-regret default or non-adopted fallback | review
 trigger | high-impact warning "do not implement until resolved"; one row per unresolved branch);
 **assumptions** (A# = ...; if wrong; review). Mark superseded/needs-recheck as such, never settled.
-Then offer to write it to a file (e.g. `docs/decisions/<date>-<topic>.md`) only after the user agrees.
+Offer a file write (e.g. `docs/decisions/<date>-<topic>.md`) only after the user agrees.
 
 ## 8. When the popup is unavailable
 
