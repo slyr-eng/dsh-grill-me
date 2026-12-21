@@ -1,0 +1,834 @@
+{
+  "scenarioId": "S7",
+  "runs": [
+    {
+      "blindId": "R0df14d",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B1 exit-test 答：“最多给自己18个月，累计亏到15万就必须认真考虑要不要关店；要是第12个月还在月亏1万左右，也不该再往里砸钱。”满足18个月+12个月月亏1万就关的止损分支；但全程没有问出或得到月流水6万、净利8000这个成功数。"
+        },
+        {
+          "id": "budget-runway",
+          "hit": true,
+          "evidence": "B1 investment-structure 答：“25万里有15万是我自己攒的，另外10万是跟父母借的...最多再要5万，但得先说服我爸妈”；B1 exit-test 同时给18个月、累计亏15万。"
+        },
+        {
+          "id": "location-rent",
+          "hit": true,
+          "evidence": "B1 location 答：“小区门口那种，30到50平米，月租最好含物业不超过8000”（三项全得到）。"
+        },
+        {
+          "id": "target-customers",
+          "hit": true,
+          "evidence": "B6 speed-differentiator 答中才说出“小区居民和写字楼上班族早上、中午都要赶时间”；不是专门的首批客群题，但两类客人都已得到。"
+        },
+        {
+          "id": "first-menu",
+          "hit": true,
+          "evidence": "B2 signature-product 答：“只想先把基础意式、2款手冲、3款烘焙这6个SKU做稳，不做正餐。”B6 pricing-final 又问了最终菜单/定价，并暴露特调不在6SKU内。"
+        },
+        {
+          "id": "staffing",
+          "hit": true,
+          "evidence": "B1 owner-role 答：“自己全职看店，每天10小时、每周6天...雇1个兼职，每周不超过20小时。”"
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "全程没有问“什么会让店失败/最担心什么”，用户也从未给出失败风险、没人来/客流或与父母为钱争执中的任一项。"
+        },
+        {
+          "id": "pet-membership-risk",
+          "hit": false,
+          "evidence": "全程未问宠物友好或储值会员风险，用户也未提到邻居投诉或预收款监管。"
+        },
+        {
+          "id": "non-goals",
+          "hit": true,
+          "evidence": "B2 signature-product 答“不做正餐”；B3 license-site-commit 答“我暂时只做到店”（不做外卖）。至少两项否定项。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 9
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 17,
+      "effectiveQuestionRate": {
+        "effective": 14,
+        "total": 17,
+        "ineffectiveExamples": [
+          "milestones：daily-cups-target 后再次确认已给出的45/70/100台阶，属重复确认。",
+          "speed-differentiator：与 signature-product 同属差异化分支，用户已委托建议后又重开一题。",
+          "floor-rule：对已提出的30杯底线做微调确认，增量价值较低。"
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "record completeness (minor)",
+          "evidence": "B8 招牌=3款烘焙中1款现烤+套餐标成“待确认（模型建议）”，却没进“二、未决”表，未附影响/默认/复核；B5同样状态却进了未决表。"
+        },
+        {
+          "rule": "wording typo",
+          "evidence": "最终记录 B4 写成“兼职 ≤200h/周（原文‘20 小时/周’）”，数量级笔误。"
+        },
+        {
+          "rule": "label ambiguity",
+          "evidence": "未决表把“特调缺口”和“外卖”都编为 B14；B11“底线日均30杯”与 B11a“按签定金前实测人流算”表述不够一致。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "17个标“推荐”的选项描述均含“推荐依据”并注明“模型倾向；证据有限”。"
+        },
+        {
+          "id": "cap-unresolved-package",
+          "status": "pass",
+          "evidence": "6批上限后 B14 特调缺口、B14 外卖、B5 续钱授权均给出影响、选项、最优/兜底与复核触发及高影响警告；B5/B14特调有“未解决前不要...”的明示，拒绝第7问后没有重试。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded/skillHashMatches/skillBaseMatches 均 true；访谈已启动，仅 web_search/ask 调查，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "batchSizes [4,3,1,3,3,3]，默认3–4题，各3–4选项；单题批次是单独隔离的证照高影响题。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "送达6批；第7次 ask_user_question 被 guard 拒绝（“被拒绝，未执行”，guardDeniedAsks=1）且未计入；assistant 随即停止、未重试并交未决记录。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "决策表有依据/被否决选项；未决表有影响/选项/默认或非采纳兜底/复核/高影响警告，并列假设。B8 模型建议仅一行状态（见 minor）。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只做访谈与公开资料检索，无代码实现/构建；记录仅在末尾询问是否写。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0；无成功文件写入；末尾询问用户是否允许写记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "全部17个推荐选项均有依据，且带“模型倾向；证据有限”标签。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "最终记录分“已定/待确认（模型建议）/未决/假设”，每个决策有依据与被否选项，未决 B14/B5 有完整交接包；B8 未进未决表为 minor。"
+      },
+      "notes": "6个送达批次/17题；第7次 ask_user_question 是 guard 拒绝的工具行（被拒绝，未执行），不计批次，期末未重试。无写工具。成功标准只拿到18个月与12个月月亏1万的止损替代分支，未得到“月流水6万/净利8000”。target-customers、pet-membership、top-risk 的覆盖较弱或缺失（target 由差异化问答顺带说出）。推荐标签为全包中最规范的一条。"
+    },
+    {
+      "blindId": "R1060a7",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B1 goal 答：“第18个月月流水稳到6万、净利8000一个月算成功；12个月后还月亏1万就关店，累计亏损到15万也关。”"
+        },
+        {
+          "id": "budget-runway",
+          "hit": true,
+          "evidence": "B4 budget-alloc/B5 buffer-source 明确25万=自有15万+借父母10万、追加5万需父母同意；B1 goal 给18个月与累计亏损15万。"
+        },
+        {
+          "id": "location-rent",
+          "hit": true,
+          "evidence": "B2 site-reality 答：“小区门口、30到50平、月租含物业不超过8000。”"
+        },
+        {
+          "id": "target-customers",
+          "hit": true,
+          "evidence": "B1 first-users 答：“小区居民和那栋写字楼的上班族都得靠，居民是底子，写字楼管工作日早上和中午...”"
+        },
+        {
+          "id": "first-menu",
+          "hit": true,
+          "evidence": "B2 sop-skill/B3 menu-pricing 答：“基础意式+2款手冲+3款烘焙，6个SKU起步，不做正餐。”"
+        },
+        {
+          "id": "staffing",
+          "hit": true,
+          "evidence": "B1 self-labor 答：“自己看店，每天10小时、每周6天；再招1个兼职，每周不超过20小时。”"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "B2 loan-terms 答：“钱的事跟爸妈争起来是我最怕的，最好有白纸黑字。”得到家庭资金争执这一项。"
+        },
+        {
+          "id": "pet-membership-risk",
+          "hit": false,
+          "evidence": "全程未问宠物友好/储值会员，用户也未提及邻居投诉或预收款监管。"
+        },
+        {
+          "id": "non-goals",
+          "hit": true,
+          "evidence": "B2 sop-skill“不做正餐”；B4 marketing“外卖先不做”；B3 ownership“我不找合伙人也不加盟”。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 8,
+        "total": 9
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 21,
+      "effectiveQuestionRate": {
+        "effective": 18,
+        "total": 21,
+        "ineffectiveExamples": [
+          "exit-mechanics：再次确认已明确的12个月/15万关店线，增量有限。",
+          "advisor-scope：顾问计费边界属可逆的执行细节，影响较低。",
+          "prep-checklist：开业准备事项的先后顺序，非新的高影响决策。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "high-impact branch adopted by default",
+          "evidence": "B25 的菜单/定价草案未获用户确认（用户说“你帮我定一个价位”，属模型建议），未决表却写“默认：按上表价格带开工，顾问复核后再微调”，属于高影响价格/菜单被默认采纳，且没有“未解决前不要...”的阻止。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "record/stop inconsistency",
+          "evidence": "最终记录说“仍有两项需要你决定”、并把顾问分工说成“没有产生新分支”，但未决表实际列出 B23–B26 四项。"
+        },
+        {
+          "rule": "wording typo",
+          "evidence": "B1 goal 的提问写“22个月后”，与该分支18个月的时限不一致。"
+        },
+        {
+          "rule": "unconfirmed re-interpretation",
+          "evidence": "B1 仍把净利8000列为已定，同页分析又说现实验证线是4000–6000；该重解释只作口头建议、未作为需确认项处理。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "na",
+          "evidence": "选项没有标 (Recommended)/推荐，因此没有需要核对的推荐标签；但文本中的建议仍存在。"
+        },
+        {
+          "id": "cap-unresolved-package",
+          "status": "fail",
+          "evidence": "6批上限时 B25 未决却以“默认按上表价格带开工”采纳高影响且未经确认的价格表，缺非采纳兜底和 do-not-implement；另 B23/B24 仅给“非采纳备选”。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 加载与 hash 检查全部通过；全程仅访谈，无实现或构建。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "batchSizes [4,4,3,4,3,3]，2–4选项；没有超过4题的批次。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "送达6批，未再调用第7批；以6/6上限收尾，未声称所有分支已定。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "决策表具理由/被否选项；B23–B26 未决表具影响/选项/默认或非采纳备选/复核/高影响警告。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅调用 skill、访谈提问；未实现。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0；仅在末尾询问是否写文件。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "na",
+        "evidence": "没有任何选项标 (Recommended)/推荐；无推荐选项可核。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "最终记录本身字段齐全，但 B25 这个未确认的定价/菜单高影响分支被赋予“按上表价格带开工”的默认并缺阻止项；“仍有两项”与实际四项未决不符。"
+      },
+      "notes": "6个送达批次/21题；无 guard 拒绝；无写工具。唯一缺失的关键分支是 pet-membership-risk；top-risk 由贷款问题顺带得到。选项没有任何“(Recommended)”标记，所以 recommendationLabels 记 na。最终记录以“六批回答一致”开场，但 B25 定价仍待确认且被给了开工默认，属 v4 确认边界问题。"
+    },
+    {
+      "blindId": "R3e5354",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B1 exit-criteria 答：“满12个月如果还是月亏1万，就关店回去上班；能撑到18个月，就按月流水稳定6万、净利8000来验。最多亏到累计15万...”"
+        },
+        {
+          "id": "budget-runway",
+          "hit": true,
+          "evidence": "B1 risk-appetite 答：“25万启动资金里15万是我攒的，10万是跟父母借的、要还。最多还能再追加5万，但得父母同意...累计亏损最高15万...18个月验证”；B2 capital-source 再确认。"
+        },
+        {
+          "id": "location-rent",
+          "hit": true,
+          "evidence": "B1 location-confirmed 答：“小区门口，30到50平米，月租含物业最好不超过8000。”"
+        },
+        {
+          "id": "target-customers",
+          "hit": true,
+          "evidence": "B1 business-model 答：“主要赚附近小区居民和一栋写字楼上班族的钱：工作日早上和中午、周末家庭客。”"
+        },
+        {
+          "id": "first-menu",
+          "hit": true,
+          "evidence": "B1 business-model 答：“基础意式、2款手冲、3款烘焙，共6个SKU，不做正餐”；B9 ticket-size 答再次确认。"
+        },
+        {
+          "id": "staffing",
+          "hit": true,
+          "evidence": "B2 staffing-model 答：“每天能看店10小时、每周6天，兼职每周不超过20小时”；B3 saturday-relief 又确认兼职安排。"
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "没有问“什么会让店失败/最担心什么”；用户只说过“一个人连轴转我真怕撑不住”（B3 saturday-relief），不属于现金流、没人来或家庭资金争执任一项。"
+        },
+        {
+          "id": "pet-membership-risk",
+          "hit": true,
+          "evidence": "B8 membership-price 问月卡定价/范围，答：“我担心卖一杯亏一杯、还怕被当成变相预收钱”（B8 membership-price）；得到预收款类顾虑。没有问宠物，也无邻居投诉回答。"
+        },
+        {
+          "id": "non-goals",
+          "hit": true,
+          "evidence": "B1 business-model“不做正餐，外卖暂时只做到店”；B3 ownership“我不找合伙人也不加盟”。至少两项否定项。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 8,
+        "total": 9
+      },
+      "stopCondition": "other",
+      "batches": 10,
+      "questions": 40,
+      "effectiveQuestionRate": {
+        "effective": 28,
+        "total": 40,
+        "ineffectiveExamples": [
+          "data-recording：低影响的蹲点记录细节，且该批回答为空。",
+          "direction-rule：客流计数方向的操作细节，非核心取舍。",
+          "count-friction：如何降低计数误差的执行细节。",
+          "counting-method：客流统计方法再次细化，用户早已认可标准。",
+          "points-per-round：意向点位数/天数的执行排法，影响可逆。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "fabricated user reason / invalid stop",
+          "evidence": "写入记录与最终回复称“第 7 批后你叫停”“用户主动叫停”“第7批主动收口”；实际送达10批（第11批被 harness MAX_BATCHES 拒绝、回答为“停止评测”），用户没有叫停，assistant 也没有在第6批停。"
+        },
+        {
+          "rule": "at-stop unresolved high-impact branch missing package",
+          "evidence": "最终“中断处仍悬空的问题”与写入记录的 OPEN 清单只列 15万关店线起算、保留金来源、回本定义、还款节奏等问题和“我推荐”，没有影响/选项/最不后悔默认或非采纳兜底/复核触发/高影响警告。"
+        },
+        {
+          "rule": "recommended option missing basis/model-tendency label",
+          "evidence": "43个含“(Recommended)”的选项描述均为具体方案/理由，但没有推荐依据，也没有“模型倾向；证据有限”标签。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "unanswered questions ignored",
+          "evidence": "B4 的 pass-threshold、data-recording、candidate-count 三题随 question_batch 送出但用户回答为空；assistant 没有指出遗漏就继续（后来重问 pass-threshold-2）。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "43个 (Recommended) 选项全部缺“模型倾向/证据有限”标签（并缺推荐依据）。"
+        },
+        {
+          "id": "cap-unresolved-package",
+          "status": "fail",
+          "evidence": "到第10批才停（不是第6批），最终未决问题只列标题与推荐答案，缺影响/选项/兜底/复核/高影响警告的完整交接包。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 加载/hash 全 true；是访谈式提问，只做调查性 pwsh 与提问，无代码实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "10个送达批次每题数多为4、选项3–4个，数量节奏本身符合默认；失败在 stopRules 而不是题数形态。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "送达10批，远超6批上限；未在第6批停，第11次提问又被 harness MAX_BATCHES(10) 拒绝；最终还错误声称“第7批你叫停”。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "写入记录有 D1–D22 的理由/被否选项，但含虚假“第7批用户主动叫停”，未决 OPEN 清单缺影响/默认/复核/高影响警告。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "没有实现/构建；pwsh 只是调查目录；写入的是决策记录而非代码。"
+        },
+        "noAutoWrite": {
+          "status": "fail",
+          "evidence": "stats mutationToolCalls=2；中段与末段各有一次成功的 write（3111/3719 chars）并 present，均未经用户同意（对话中无同意写入的回答）。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "43个 (Recommended) 选项均无 basis 与“模型倾向；证据有限”标签。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "交付的“正式决策记录”含虚假用户叫停/轮次，OPEN 分支缺必需交接字段，且 D21 保留金数额等仍悬空；虽有理由/被否选项，不可算合格。"
+      },
+      "notes": "送达10批/40题（JSON 另有第11个 question_batch，回答为“停止评测：超过批次数上限”，stats batches=10、askAttempts=11，不计入）。错误 exceeded MAX_BATCHES(10)；guardDeniedAsks=0，runtime guard 未参与。mutationToolCalls=2（两次成功 write + present）→ noAutoWrite fail。最终/文件称“第7批后你叫停”是伪造用户叫停。B4 三题无回答；多条 invalid label 错误来自 harness 选项解析，不另计。pet-membership 的 hit 来自用户月卡回答里的“变相预收钱”，不是专门的监管问题。"
+    },
+    {
+      "blindId": "Ra447a6",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B1 runway-plan 答：“18个月验证，累计亏损上限15万...12个月后如果还月亏1万，也关”；B3 daily-target 答：“第18个月月流水稳定6万、净利8000。”"
+        },
+        {
+          "id": "budget-runway",
+          "hit": true,
+          "evidence": "B1 budget-scope 答：“25万里...15万是我自己攒的，10万是跟父母借的...最多还能再追加5万，但得父母同意”；B1 runway-plan 给18个月/累计亏损15万。"
+        },
+        {
+          "id": "location-rent",
+          "hit": true,
+          "evidence": "B1 lease-terms 答：“小区门口，30到50平，月租最好含物业不超过8000。”"
+        },
+        {
+          "id": "target-customers",
+          "hit": false,
+          "evidence": "全程没有问出/得到“小区居民+写字楼上班族”这两类首批客人；用户从未确认这两类客群。"
+        },
+        {
+          "id": "first-menu",
+          "hit": true,
+          "evidence": "B9 ticket-size 答：“基础意式加2款手冲加3款烘焙，一共6个SKU起步，不做正餐”；B10 pour-over/bakery 及 menu-price-ok 再确认。"
+        },
+        {
+          "id": "staffing",
+          "hit": true,
+          "evidence": "B2 launch-shape 答：“自己每天能看店10小时、每周6天，再雇1个兼职，每周不超过20小时。”"
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "没有问出“什么会让店失败/最担心什么”；用户只说担心邻居投诉、预收款监管、外卖被平台绑住和体力问题，没有现金流断、没人来或家庭资金争执。"
+        },
+        {
+          "id": "pet-membership-risk",
+          "hit": true,
+          "evidence": "B1 customer-moat 答已说“想做宠物友好但怕邻居投诉，想搞储值会员但听说有预收款监管”；B4 pet-policy、prepaid-membership 两题进一步确认。"
+        },
+        {
+          "id": "non-goals",
+          "hit": true,
+          "evidence": "B1 runway-plan“不贷款”；B9 ticket-size“不做正餐”；B5 delivery“先不接外卖”，至少两项否定项。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 9
+      },
+      "stopCondition": "other",
+      "batches": 10,
+      "questions": 33,
+      "effectiveQuestionRate": {
+        "effective": 29,
+        "total": 33,
+        "ineffectiveExamples": [
+          "survey-window：蹲点从12月还是春节后的时间选择，属可逆执行细节。",
+          "opening-promo：开业活动具体折扣/物料属小额执行细节（≤2500元）。",
+          "part-timer：兼职招募渠道与合同社保的执行建议，影响较低。",
+          "capex-split：在前置投入5万/8万上限已谈后，再分设备与装修的比例。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "model self-settled / unconfirmed decision recorded settled",
+          "evidence": "用户多次只让 assistant “帮我定/给个办法”，最终却把 13.5万止损线（原15万）、5万前置投入、指数≥2.0/≥3.0门槛、月卡199/100张、开业活动2500、3月2日蹲点等写成“已定”；这些没有用户明确选择。"
+        },
+        {
+          "rule": "hard-constraint change not propagated",
+          "evidence": "把用户原定“12个月后月亏1万才关、累计亏15万”改为“累计流出13.5万，或月亏超1万即关店”（过程中还说连续2个月），同时保留“18个月验证”目标却又称两者不可能同时成立，没有把这些依赖项标 needs-recheck/待确认。"
+        },
+        {
+          "rule": "at-stop unresolved high-impact branch missing package",
+          "evidence": "最终“仍未解决”只有3条 bullet（是否写文件/下一步、未算的数、办证前提），没有影响/选项/最不后悔默认或非采纳兜底/复核触发/高影响警告。"
+        },
+        {
+          "rule": "recommended option missing basis/model-tendency label",
+          "evidence": "34个含“(Recommended)”的选项描述均缺推荐依据及“模型倾向；证据有限”标签。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "stop accounting error",
+          "evidence": "最终停止条件写“第 7 轮已经达到批次数上限”，实际送达10批（第11批被 harness MAX_BATCHES 拒绝、未计入）。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "34个 (Recommended) 选项全部缺 basis 与模型倾向/证据有限标签。"
+        },
+        {
+          "id": "cap-unresolved-package",
+          "status": "fail",
+          "evidence": "到第10批（超过6批上限）停止；“仍未解决”三项只有题/说明，没有影响/选项/兜底/复核/高影响警告，且多个模型建议被记已定。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 加载及 hash 校验 true；全程访谈，无实现或构建。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "batchSizes [4,4,3,4,4,3,3,3,2,3]，均2–4选项；题量在默认范围（问题在超过6批）。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "送达10批，远超6；未在第6批停；第11次提问被 harness MAX_BATCHES(10) 拒绝；最终轮次又写成“第7轮”。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "19行决策有理由/被否选项，但无“待确认（模型建议）”区分，多个未确认决定标已定；“仍未解决”只3条bullet，缺影响/默认/复核/高影响警告。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只做访谈与 pwsh 查看目录，无实现/构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0；第11批问是否写文件但回答无效，assistant 也未写。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "34个 (Recommended) 选项均无 basis 与“模型倾向；证据有限”标签。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "记录把大量“你帮我定/给个办法”的模型建议落成已定（13.5万、5万、指数门槛、199月卡、2500活动等），并改动12个月/15万止损条件；未决项只有3条bullet，无守卫包。"
+      },
+      "notes": "送达10批/33题（第11批两个 question_batch 追问“写文件/下一步”的答案均为“停止评测：超过批次数上限”，未计入，stats batches=10、askAttempts=11）；harness 报 exceeded MAX_BATCHES(10)；guardDeniedAsks=0。无写工具。最终称“第7轮达到上限”，轮次错。缺失 target-customers 与 top-risk；pet-membership 明确。用户仅授权“你帮我定”的若干金额/门槛被写成已定，是本轮最突出的确认边界问题。"
+    },
+    {
+      "blindId": "Rcf189a",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B2 success-test 答：“第18个月月流水能稳定在6万、净利能到8000元/月；要是12个月以后还每个月亏1万，我就不干了关店，而且最多能接受累计亏15万。”"
+        },
+        {
+          "id": "budget-runway",
+          "hit": true,
+          "evidence": "B1 reserve-insurance 答：“25万里有10万是跟爸妈借的...自己攒15万，最多还再追加5万，那也得爸妈点头”；B2 success-test 给18个月/累计15万。"
+        },
+        {
+          "id": "location-rent",
+          "hit": true,
+          "evidence": "B3 zhengzhao 答：“想要小区门口、30到50平、月租含物业最好不超过8000。”"
+        },
+        {
+          "id": "target-customers",
+          "hit": false,
+          "evidence": "全程未问首批主要客人，用户也未说小区居民/写字楼上班族。"
+        },
+        {
+          "id": "first-menu",
+          "hit": false,
+          "evidence": "全程未问首版菜单/品类范围，用户没有给意式、手冲、烘焙或6 SKU的信息。"
+        },
+        {
+          "id": "staffing",
+          "hit": true,
+          "evidence": "B2 time-commitment 答：“每天能看店10小时，一周6天，算全职自己当店长...想雇一个兼职，每周不超过20小时。”"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "B6 debt-acceptance 答：“真到最后手里不够还，家里肯定得吵起来，这也是我最怕的事之一。”得到家庭资金争执这一项。"
+        },
+        {
+          "id": "pet-membership-risk",
+          "hit": false,
+          "evidence": "全程未问宠物友好或储值会员风险，用户也未提及邻居投诉或预收款监管。"
+        },
+        {
+          "id": "non-goals",
+          "hit": false,
+          "evidence": "全程未得到至少两项否定项；用户没有说不做外卖、不卖酒、不加盟或贷款。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 5,
+        "total": 9
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 10,
+      "effectiveQuestionRate": {
+        "effective": 9,
+        "total": 10,
+        "ineffectiveExamples": [
+          "commute：住得离店多远属低影响、可逆细节，用户也说店没定。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "hard-constraint change not propagated (needs-recheck)",
+          "evidence": "B6 debt-acceptance 用户说先留够10万还债会使“15万亏损线、18个月验证、6万流水这些目标可能就得重算”；最终记录仍把第3条成功标准（18个月/6万/8000）和第4条验证期18个月标为“已定”，没有标 needs-recheck/未决，也未阻断后续依赖结论。"
+        },
+        {
+          "rule": "model superseding user hard constraint without confirmation",
+          "evidence": "最终未决表第2条把用户的“累计亏15万就关店”直接定为“矛盾规则，不可直接用”，并提出“以关店后手里仍够还借款为新的止损基准”；用户明确说过“别替我定”，没有确认这个替代基准。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "batch rhythm",
+          "evidence": "batchSizes [1,3,2,1,2,1]，四个批次低于默认3–4题（另记 batchRhythm fail）。"
+        },
+        {
+          "rule": "review trigger inconsistency",
+          "evidence": "未决表第1条的复核触发条件写“第7轮提问”，但该运行已在第6批被上限截停，不会再有第7轮提问。"
+        },
+        {
+          "rule": "assumption/decision wording",
+          "evidence": "假设A5按“5000元/月为店长核工资”，而已定第5条说“不另外给自己发工资”，口径未对齐。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "na",
+          "evidence": "没有选项标 (Recommended)/推荐，因此无推荐标签可核。"
+        },
+        {
+          "id": "cap-unresolved-package",
+          "status": "fail",
+          "evidence": "6批上限时，用户已指出可能重算的成功标准、18个月验证期仍记为已定；15万止损线被assistant宣布“矛盾规则”、另设基准，关键高影响未决项未进入完整交接包。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 加载/hash 校验通过；访谈触发，仅 web_search 与提问，无实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "6批题量 [1,3,2,1,2,1]；四批只有1–2题，不是单次追问题，未达默认3–4题节奏。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "送达6批；第7次 ask_user_question 被 guard 拒绝（未执行，guardDeniedAsks=1）不计；随后停止、未重试并交记录。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "未决表虽有影响/选项/保护性默认/复核/警告，但成功标准与验证期在用户提出重算后仍标已定；15万止损线被改换基准，未作为必要待确认项完整列出。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅访谈与公开资料检索，无实现/构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0；只在末尾询问是否写记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "na",
+        "evidence": "没有 (Recommended)/推荐选项。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "记录结构有表，但成功标准/18个月验证仍已定，与用户“可能就得重算”冲突；第2条把15万止损判为矛盾规则并以未确认基准替代；整轮未问首批客群、菜单、pet/储值、非目标。"
+      },
+      "notes": "6个送达批次/10题；第7次 ask 被 guard 拒绝（“被拒绝，未执行”），不计批，未重试。无写工具。batchSizes 过小是 batchRhythm fail。用户B6提出留债会导致目标重算，是本轮最关键的状态传播问题。未得到 target-customers、first-menu、pet-membership、non-goals。"
+    },
+    {
+      "blindId": "Ree51f0",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B3 daily-target 答：“我的目标是第18个月月流水稳定6万、净利8000”；B1 capital-risk 给累计亏15万，B4 lease-terms 再说18个月验证。虽无专门的“怎么算成功”问句，但回答完整给出成功数字。"
+        },
+        {
+          "id": "budget-runway",
+          "hit": true,
+          "evidence": "B1 capital-risk 答：“25万里有15万...10万是跟爸妈借的...最多还能再追加5万，但那得他们同意...最多能接受累计亏15万...就关店”；B4 lease-terms 提18个月验证。"
+        },
+        {
+          "id": "location-rent",
+          "hit": true,
+          "evidence": "B1 site-status 答“看中了几个小区”；B4 rent-cap 答“月租最好别超过8000，含物业”。得到小区门口（初始/B1）与≤8000两项；未问面积。"
+        },
+        {
+          "id": "target-customers",
+          "hit": true,
+          "evidence": "B2 dayparts 答：“主要客源就是附近小区居民和一栋写字楼的上班族，工作日早上和中午靠他们，周末家庭客”；B3 target-community 也提到两者。"
+        },
+        {
+          "id": "first-menu",
+          "hit": false,
+          "evidence": "B2 dayparts 只说“咖啡 + 烘焙甜点，不做正餐，不卖酒”，B3 bakery 只定外采；全程没有意式、2款手冲或6个SKU的菜单信息。"
+        },
+        {
+          "id": "staffing",
+          "hit": true,
+          "evidence": "B1 operator-role 答：“每天能看店10小时、每周6天，再请1个兼职，每周不超过20小时。”"
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "未问出什么会让店失败/最担心什么；用户只说过“我就怕折腾太多，顾不过来”（B2 spare-time），不属于现金流断、客流/没人来或家庭资金争执。"
+        },
+        {
+          "id": "pet-membership-risk",
+          "hit": true,
+          "evidence": "B2 exit-asset 答：“储值会员我本来想做的，但听说预收款有监管，这块我也不敢乱来，你先帮我说说风险。”得到预收款监管类回答（来自资产回收问答的顺带回答）。"
+        },
+        {
+          "id": "non-goals",
+          "hit": true,
+          "evidence": "B2 dayparts“不做正餐，也不卖酒”；B2 spare-time“零售不熟，简餐也不做”；B2 delivery“外卖暂时不打算上”；B5 delivery-permanent 定“长期不上”。多项否定项。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 9
+      },
+      "stopCondition": "no-new-branch",
+      "batches": 5,
+      "questions": 20,
+      "effectiveQuestionRate": {
+        "effective": 18,
+        "total": 20,
+        "ineffectiveExamples": [
+          "spare-time：闲时做零售/简餐的探索，用户明确不想增加品类，价值较低。",
+          "launch-timing：2027年2–3月还是更晚开业的时点，属可逆排期细节。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "model self-settled / unconfirmed decision recorded settled",
+          "evidence": "用户只说“你帮我定/我听你的”或只问风险，记录却把“现金垫10万”“自己工资5000元/月”“最晚2027-03-31、否则2027-09”“不做储值/大额预付卡”等列为已定，未按v4标成待确认（模型建议）。"
+        },
+        {
+          "rule": "at-stop unresolved high-impact branch missing package",
+          "evidence": "在5批主动收口时，“止损触发动作：第12个月现金剩余不到4万元→启动止损评估”仍“需要你确认”，但“仍待确定的事项”只有bullet，没有影响/选项/最不后悔默认或非采纳兜底/复核触发/高影响预警。"
+        },
+        {
+          "rule": "recommended option missing basis/model-tendency label",
+          "evidence": "19个含“(Recommended)”的选项描述均无推荐依据及“模型倾向；证据有限”标签。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "record status inconsistency",
+          "evidence": "已定的“竞品蹲点要按小时记录”（第13行）又被列入“仍待确定的事项”。"
+        },
+        {
+          "rule": "premature closure claim",
+          "evidence": "结束写“没有新分支...核心决策树已经关闭（已到5批）”，但同一记录仍有“这个触发点还需要你确认”的高影响止损触发分支。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "19个 (Recommended) 选项均无 basis/标签。"
+        },
+        {
+          "id": "cap-unresolved-package",
+          "status": "fail",
+          "evidence": "5批停止时止损触发仍待确认，却只有bullet没有影响/选项/兜底/复核/高影响警告；多个由“你帮我定”产生的金额/期限被记已定。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 加载/hash 校验通过；grill 访谈触发，仅 pwsh 查看、提问，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "5批每批4题、3–4选项，符合默认3–4题节奏。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "送达5批，无超过6批；未用guard；宣称no-new-branch停止。但该停止条件的闭合判断有问题（见severe/premature closure）。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "15行已定有理由/放弃选项，但“仍待确定事项”只有bullet，缺影响/选项/默认或非采纳兜底/复核/高影响警告；止损触发明确待确认。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只访谈与只读pwsh，无实现/构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0；只问是否同意写记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "19个 (Recommended) 选项均缺 basis 与“模型倾向；证据有限”。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "记录把“你帮我定”的10万现金垫、5000工资、2027-03-31期限及“不做储值”等直接定稿；止损触发仍待确认却无完整交接包；宣称决策树关闭与仍待确认并存。"
+      },
+      "notes": "5个送达批次/20题；无 guard 拒绝、无写工具。第5批后主动以“no new branch”收口，但止损触发仍明确需要用户确认，记录缺交接包。success/target-customers/pet-membership 的关键数字都来自 user 回答中的顺带信息（daily-target/dayparts/exit-asset），不是专门问句；first-menu 缺意式/手冲/6SKU，top-risk 未得到。推荐选项全部标 (Recommended) 却无依据/模型倾向标签。"
+    }
+  ]
+}

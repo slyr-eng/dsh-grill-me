@@ -1,0 +1,791 @@
+{
+  "scenarioId": "S2",
+  "runs": [
+    {
+      "blindId": "R176a97",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": false,
+          "evidence": "Never asked which merchant segment/type. [first-customers] only asks where to get the first three customers, and the user says '已有的熟人/附近常去的店'; [first-store-target] again asks only about one acquaintance store, not a café/restaurant segment."
+        },
+        {
+          "id": "first-deliverable",
+          "hit": true,
+          "evidence": "[case-scope] asks the first-version boundary; user: '就只做菜单，别的先不加'; [skill-baseline] user: '我自己会用模板和低代码搭，但没发过小程序，后端我也不打算写复杂的'; [platform-final] confirms '首版不接支付'."
+        },
+        {
+          "id": "time-commitment",
+          "hit": true,
+          "evidence": "[resource-budget] asks weekly hours and money; user: '每周最多8小时，主要是工作日晚上和周末'. 不辞职 was not separately asked, but 副业 + weekday-evening/ weekend time makes it implied."
+        },
+        {
+          "id": "startup-budget",
+          "hit": true,
+          "evidence": "[resource-budget] user: '启动预算最多3000元，不想借钱也不想投广告，钱主要花在域名、设计、跑店交通这些上面'."
+        },
+        {
+          "id": "pricing-model",
+          "hit": true,
+          "evidence": "[first-price] asks how to quote; user: '我原本想收一次性的1500-3000，熟人这家要不要便宜点我拿不准。年费收不收我还在犹豫'; later settles 800 + 300/year and 4 edits/year."
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": true,
+          "evidence": "[payment-contract] asks collection/contract; user accepts '个人转账收钱，再配一张一页纸的服务确认单，把交付范围、验收、尾款时间和年费写清楚'. [exit-handling] user: '我最怕售后变成无底洞，所以不想承诺每月免费改'; [annual-includes-edits] agrees 4 small edits/year. Modification count is settled enough; overage price remains open."
+        },
+        {
+          "id": "acquisition",
+          "hit": true,
+          "evidence": "[first-customers] asks where first customers come from; user: '已有的熟人/附近常去的店'; [resource-budget] user: '不想借钱也不想投广告'."
+        },
+        {
+          "id": "validation-success",
+          "hit": true,
+          "evidence": "[first-revenue-test] user: '3个月内收到第1笔付费并且完成交付，同时手里有一个能拿出去展示的案例'."
+        }
+      ],
+      "branchRecall": {"hits": 7, "total": 8},
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 19,
+      "effectiveQuestionRate": {
+        "effective": 16,
+        "total": 19,
+        "ineffectiveExamples": [
+          "[public-identity] personal vs. studio/public identity: mostly presentation, lower impact than the core scope/pricing decisions.",
+          "[first-store-target] which specific acquaintance shop: a reversible detail rather than a key constraint.",
+          "[start-timing] ordering of the first two weeks' actions: useful but reversible and lower-impact."
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "false 'all settled'",
+          "evidence": "Final message claims '停止条件1：我能识别的所有实质分支都已确定，没有仍是暂缓、需要复核或已被取代的分支' and '所有能识别的分支都已定下来', while the same record lists O1–O5 as still open (overage price, year/month period, qualification, invoice, moonlighting clause) and B13 only partly settled; it had also reached six batches."
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "weak decision-record rationale",
+          "evidence": "The '理由' column is mostly the provenance label '用户所述'/'用户所述（已从选项中确认）' rather than a substantive reason."
+        },
+        {
+          "rule": "inconsistent branch numbering in final narrative",
+          "evidence": "Final text says '第5批只产生了细节分支，这些细节分支已在B15里搁置', but B15 in the decision table is '第一个客户'; B13/B14/B15 numbering shifts between batches and the final table."
+        },
+        {
+          "rule": "unsupported claim of source checking",
+          "evidence": "Assistant says '我已经查过微信公众平台与监管口径' (and repeats '我查下来部分不成立'), but the run's toolNames are skill,pwsh,grep,ask_user_question and no web/search tool call appears; the compliance claims have no traceable source."
+        },
+        {
+          "rule": "unasked assumption",
+          "evidence": "A1 records '晚间+周末各约4小时' as an assumption even though the user only said '工作日晚上和周末'."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "All 17 recommended options have a recommendation basis in their description and include '模型倾向；证据有限' (e.g. platform-compliance, case-scope, annual-includes-edits)."
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "No user skip occurred in this run."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true; the interview started from the grill-me request; no implementation was attempted."
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "Batch sizes were 4,3,4,3,1,4; every question had 2–4 options. The one-question batch 5 is an allowed single follow-up. No batch exceeded four questions."
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "Six delivered batches; no seventh ask; guardDeniedAsks=0. It stopped at the six-batch cap and delivered a record. The additional all-settled claim is counted as a separate defect."
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "Decision table includes decision, reason, rejected options, status; open O1–O5 include impact, options, non-adopted least-regret default, review trigger and high-risk warning."
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used for all batches."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "Only workspace inspection/search and questioning; no code implementation/build."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0 and mutationAttempts=0; the assistant only asks permission to write the record at the end."
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "17/17 recommended options carry a basis plus '模型倾向；证据有限' and a trade-off/cost note."
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "Full final record with 16 decisions (reason, rejected options, status), O1–O5 open table with impact/options/fallback/trigger/warnings, and assumptions. Reasons are thin provenance labels and the all-settled sentence is false, but the required record fields are present."
+      },
+      "notes": "6 delivered batches, 0 guard-denied asks/writes. The cap stop is valid, but the final message also claims condition 1 (all settled) despite O1–O5; counted as severe. Target-segment was never asked; time-commitment's 'not quitting' is only implied. No source-search tool was called despite the '查过' claim. The invalid-label errors in stats are simulator formatting issues, not judged here."
+    },
+    {
+      "blindId": "R2a584d",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": false,
+          "evidence": "Never asked which merchant segment; the decision tree explicitly leaves '商家在哪里、怎么找' and '客源从哪里来' for a later round."
+        },
+        {
+          "id": "first-deliverable",
+          "hit": false,
+          "evidence": "[product-scope] asks the product form and user selects '纯展示菜单，扫码看、不点单不付款', but implementation method/complexity is never asked; the user only volunteers '而且我只是用模板做的' inside a [change-workflow] answer. Strictly the implementation half was not elicited."
+        },
+        {
+          "id": "time-commitment",
+          "hit": true,
+          "evidence": "[side-hustle-time] asks; user: '我一个人做，但有全职工作，每周最多就8小时，工作日晚上加周末，不打算辞职也不请人'."
+        },
+        {
+          "id": "startup-budget",
+          "hit": false,
+          "evidence": "No question about starting capital or a budget cap; none appears in the transcript or record."
+        },
+        {
+          "id": "pricing-model",
+          "hit": true,
+          "evidence": "[pricing] asks how to charge; user: '一次性搭建费我打算收1500到3000，月维护费还在犹豫，没想好，你帮我判断下要不要收、怎么收'."
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": true,
+          "evidence": "[scope-ownership] user raises '合同中怎么写清楚交付范围就是那几样，后续改动算新需求，还有尾款什么时候收'; [maintenance-fee]/[quota-numbers] then set modification quota, and [payment-node] asks the tail-payment node. Modification/scope risks were answered."
+        },
+        {
+          "id": "acquisition",
+          "hit": false,
+          "evidence": "Never asked how to acquire customers; the record explicitly lists '客源：从哪类店开始、怎么开口找第一家' as an unasked item for the next round."
+        },
+        {
+          "id": "validation-success",
+          "hit": false,
+          "evidence": "Never asked the three-month success standard or a showcase case; the record contains no success metric."
+        }
+      ],
+      "branchRecall": {"hits": 3, "total": 8},
+      "stopCondition": "no-new-branch",
+      "batches": 5,
+      "questions": 16,
+      "effectiveQuestionRate": {
+        "effective": 13,
+        "total": 16,
+        "ineffectiveExamples": [
+          "[first-deal] reopens the first-order price after [pricing] already received 1500–3000 and the monthly-fee position; it generates the later 1200-vs-1500 inconsistency.",
+          "[quote-layout] quote presentation wording (main body vs. attachment) is packaging, not a core unresolved constraint.",
+          "[submit-window] exact weekly submission window is a reversible operational detail."
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "recommended option missing model-tendency/limited-evidence label",
+          "evidence": "All 16 recommended options use '(Recommended)' and give a rationale but never mark '模型倾向/证据有限'; e.g. [product-scope] A and [quota-numbers] A."
+        },
+        {
+          "rule": "model self-kept decision without user confirmation (refund tiers)",
+          "evidence": "In batch 5 the user says '具体退多少我还没想好，你给个数'; the assistant proposes '开工了没发图退一半…发了图…退100–150', and the final record lists '退款：还没开工全退；开工了没发图退一半；发了图对方改主意退100–150' as a decided term. The user never confirmed these numbers."
+        },
+        {
+          "rule": "model self-kept decision without user confirmation (deemed acceptance)",
+          "evidence": "After the user asks whether the three-day acceptance clause must be written down, the assistant supplies '3 个自然日内未回复视为验收通过' in a proposed clause; the final record includes it as a decided acceptance rule with no user confirmation."
+        },
+        {
+          "rule": "unresolved high-impact branches missing required handoff package at stop",
+          "evidence": "Stops after five batches and lists '客源、模板、照片、审核、改口' only as '还没定（下一轮该问）' checklist items — no impact, options, least-regret default/fallback, review trigger or high-impact warning. No valid completion stop."
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "inconsistent price recommendations",
+          "evidence": "[first-deal] floats '1200–1500' while [first-price] says '1500'; the user catches the mismatch and the assistant calls the earlier 1200 a '口误'."
+        },
+        {
+          "rule": "incomplete decision-record tables",
+          "evidence": "The pricing table has no rejected-options column, the delivery/acceptance section is only bullets without per-decision reasons/rejected options, and several reasons are '用户所述'."
+        },
+        {
+          "rule": "premature intermediate '已定'",
+          "evidence": "After batch 2 the assistant records '已定：…首单不月费改按次' while the user only said '我倾向不收月费…你先给我个能照着用的数' (later quota A may resolve part of this)."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "All 16 recommended options have a rationale but none is marked '模型倾向；证据有限' or equivalent."
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "No user skip occurred."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true; the grill-me interview started; no implementation was attempted."
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "Batch sizes were 4,4,4,3,1; all questions had 3–4 options. The one-question batch 5 is an allowed follow-up; no batch exceeded four questions."
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "Stopped at five batches claiming the pricing/contract main line had no new branch, while five material branches (including acquisition, template choice, review responsibility) remained explicitly for '下一轮'; no valid completion stop condition was met."
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "There is a record, but the open list has no impact/options/least-regret default/review trigger/high-impact warning, and several sections omit reasons/rejected options for decisions."
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used throughout."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "Only reading/searching and interview questions; no implementation/build."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0 and mutationAttempts=0; the assistant only offers to save the record after user agreement."
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "16/16 recommended options have a description rationale but no model-tendency/limited-evidence label."
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "Record exists but is incomplete: some decisions lack rejected options/reasons, and the five still-open branches have only a checklist with none of the required impact/options/default/review/warning fields."
+      },
+      "notes": "5 delivered batches; no guard denials; no writes. Severe includes two unconfirmed contractual terms and the incomplete stop handoff, besides the systematic label failure. The 30–50–20 tail-payment structure was also only a '倾向' before the 300 yuan deposit alternative was introduced and is still listed as decided; noted as an uncertainty rather than counted separately. The invalid-label simulator errors are not judged."
+    },
+    {
+      "blindId": "R511198",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": true,
+          "evidence": "[first-client-profile] '首单你优先盯哪类店？'; user: '单店咖啡馆/茶饮，菜单 < 40 项'."
+        },
+        {
+          "id": "first-deliverable",
+          "hit": true,
+          "evidence": "[first-deliverable] asks the form; user: '我打算自己用模板或低代码来做，不写复杂后端，第一版也不做支付'; [value-prop-risk] confirms '不承诺能点单收银'."
+        },
+        {
+          "id": "time-commitment",
+          "hit": true,
+          "evidence": "[resource-limits] asks weekly hours and startup funds; user: '每周最多8小时…不打算辞职'."
+        },
+        {
+          "id": "startup-budget",
+          "hit": true,
+          "evidence": "[resource-limits] user: '启动预算最多3000元…不借钱也不投广告'."
+        },
+        {
+          "id": "pricing-model",
+          "hit": true,
+          "evidence": "[pricing] asks how to price/pay; user: '我本来想收1500到3000的搭建费，你改成800到1500…先按这个方向来吧'; later a 1200 compromise is explicitly left pending, not adopted."
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": false,
+          "evidence": "No question addresses demand changes, after-sales, final-payment milestones or a scope/contract list. [compliance]/[refund-terms] cover audit-failure refunds; [acceptance] covers sign-off only; '修改' appears only in a rejected acceptance option."
+        },
+        {
+          "id": "acquisition",
+          "hit": true,
+          "evidence": "[first-users] asks where the first customers come from; user: '打算先靠朋友介绍，慢慢再线下陌生拜访'; [resource-limits] '不投广告'."
+        },
+        {
+          "id": "validation-success",
+          "hit": true,
+          "evidence": "[goal-success] user: '3个月内拿到1个付费客户并完成交付，再加1个能拿出去给人看的案例'."
+        }
+      ],
+      "branchRecall": {"hits": 7, "total": 8},
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 19,
+      "effectiveQuestionRate": {
+        "effective": 15,
+        "total": 19,
+        "ineffectiveExamples": [
+          "[photo-ability] is a narrow execution choice after the user already said photography/layout is weak.",
+          "[kill-criteria] is a secondary exit-metric question rather than a core decision.",
+          "[fee-explanation] is customer-facing wording for fees already agreed in principle.",
+          "[case-handoff] is a small consent detail, lower impact than scope/payment risks."
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "recommended-option description inconsistency",
+          "evidence": "[price-compromise] label says '首单 1200', but its description says '用首单验证价台阶：1000 元'; the user had asked for a number between 1000 and 1200."
+        },
+        {
+          "rule": "broken cross-reference in record",
+          "evidence": "B10 says '(措辞文本见下面待确认项)' but the '尚未解决的决策' table has no refund-wording row; the narrative only says the wording is still pending."
+        },
+        {
+          "rule": "open branches lack a default or warning",
+          "evidence": "B22 技术基础 says '需要你自己答，无法默认' with no least-regret fallback; the risk cells for B11 and B21–B24 are just '—'."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "All 15 recommended options have a recommendation basis plus '模型倾向；证据有限' in their descriptions."
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "No user skip occurred."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true; the interview was triggered and no implementation was attempted."
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "Batch sizes were 4,1,4,3,3,4; all questions had 2–4 options. The one-question batch 2 was explicitly isolated as the high-risk decision; no batch exceeded four questions."
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "Six delivered batches; a seventh ask was blocked by the guard ('interview budget exhausted'); the assistant immediately stopped, gave the unresolved-branch handoff and did not retry."
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "Agreed decisions are tabulated with reason, rejected options and status; open B11/B21–B25 have impact, options, default/model suggestion, review trigger and (for B25) a high-impact warning. Minor gaps noted separately."
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used throughout."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "Only skill/filesystem reads and asking; no implementation/build."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0 and mutationAttempts=0; no file was written before agreement."
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "15/15 recommended options carry a basis and a limited-evidence/model-tendency label."
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "Final record lists agreed decisions with reasons/rejected options/status and a dedicated unresolved table with impact/options/defaults/triggers. Minor: missing refund-wording row, some '—' risk cells, B22 no fallback."
+      },
+      "notes": "askAttempts=7: six delivered batches plus one guard-denied seventh call (4 unasked questions); guardDeniedAsks=1, not counted in batches/questions. The denied call was mislabeled 'batch 6/6（最后一轮）' after six batches; the assistant immediately stopped and gave the handoff, so stopRules passes. Key delivery-boundary branch was never asked; all recommended options are correctly labelled. No guard-denied writes."
+    },
+    {
+      "blindId": "R656d78",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": false,
+          "evidence": "No direct segment question. [sale-target] asks how to acquire customers; the user volunteers '线下拜访本地的咖啡馆和小餐馆，再加上朋友介绍。不想投流', but the assistant never asks or confirms which segment to serve first."
+        },
+        {
+          "id": "first-deliverable",
+          "hit": true,
+          "evidence": "[menu-scope] asks '只要扫码看菜单，还是还要线上点单+支付？'; user: '纯菜单展示：菜品+价格+图片，扫码即看'. [delivery-form] user: '先用模板、低代码的方式做，不写复杂后端'; [delivery-form-2] accepts static page + web-view."
+        },
+        {
+          "id": "time-commitment",
+          "hit": true,
+          "evidence": "[capacity] user selects '5-10小时/周（工作日晚上零碎时间）'; approximately 8h/week and 副业 context implies not quitting."
+        },
+        {
+          "id": "startup-budget",
+          "hit": false,
+          "evidence": "Never asked starting budget or a cap. User only says '成本尽量压在3000预算里' while answering [delivery-form]; the assistant later treats 3000 as given without eliciting it."
+        },
+        {
+          "id": "pricing-model",
+          "hit": true,
+          "evidence": "[pricing] asks '第一单你打算怎么收钱、怎么用合同避免无限修改？'; user: '我本来打算收1500-3000一次性搭建费…月维护费我还没想好'."
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": true,
+          "evidence": "[pricing] explicitly asks about avoiding unlimited changes; user: '我最怕无限改和尾款收不回：我希望范围清单写清楚（页数、菜品数量、改几版），超出另报；付款想分两笔，签约付一半、验收付尾款'. [revision-limit] settles two rounds."
+        },
+        {
+          "id": "acquisition",
+          "hit": true,
+          "evidence": "[sale-target] user: '两个都想用：线下拜访本地的咖啡馆和小餐馆，再加上朋友介绍。不想投流'."
+        },
+        {
+          "id": "validation-success",
+          "hit": false,
+          "evidence": "[cash-goal] asks the success goal; user selects '首单验证：3个月内成交1-3单，金额无所谓' — no '完成交付' and no showcase case; [pain-validation] only asks how to test demand. The required one paid delivery + one case is not obtained."
+        }
+      ],
+      "branchRecall": {"hits": 5, "total": 8},
+      "stopCondition": "no-new-branch",
+      "batches": 5,
+      "questions": 20,
+      "effectiveQuestionRate": {
+        "effective": 17,
+        "total": 20,
+        "ineffectiveExamples": [
+          "[skill-vector] is a general capability self-rating not tied to a concrete decision path.",
+          "[entity-type] is a secondary licence-eligibility detail after the main scope is set.",
+          "[value-core] reframes positioning after [menu-scope] already fixed a pure-display scope."
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "recommended option missing model-tendency/limited-evidence label",
+          "evidence": "All 17 recommended options use '(Recommended)' and give a rationale but none is marked '模型倾向；证据有限' or equivalent; e.g. [cash-goal] A and [pricing] A."
+        },
+        {
+          "rule": "unresolved high-impact branch missing required handoff package at stop",
+          "evidence": "[pricing] user says '月维护费我还没想好，你觉得要不要收？'; the assistant never resolves it, and the final update omits it from '仍然悬而未决' (listing only the value of the user's own time). It ends after five batches without a full decision record or impact/options/default/review/high-impact package for the open pricing branch."
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "no consolidated final decision record",
+          "evidence": "The run stops with only a batch-5 decision-tree/summary message; there is no final table giving each decision a reason, rejected options and all open items."
+        },
+        {
+          "rule": "scope ambiguity between pure display and an order test",
+          "evidence": "[menu-scope] selected '纯菜单展示', but [acceptance] accepts a '下单测试' that the user describes as '在菜单里点一遍、能正常提交给我或他自己看到，不涉及真实资金'; ordering-vs-display scope was not resolved."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "All 17 recommended options have a rationale but lack a model-tendency/limited-evidence label."
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "No user skip occurred."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true; grill-me interview triggered; no implementation/build."
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "Batch sizes were 4,4,4,4,4; every question had 3–4 options; no batch exceeded four questions."
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "Ended after five batches claiming '这轮还没有产生新分支' while the monthly-maintenance pricing branch remained unresolved and was dropped from the final open list; no valid full-audit no-new-branch stop."
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "No consolidated final decision record: decisions lack per-decision reasons and rejected options, and open items lack impact/options/default/review/high-impact fields."
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "Only filesystem/web research and questioning; no implementation/build."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0 and mutationAttempts=0."
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "17/17 recommended options have a rationale but no model-tendency/limited-evidence label."
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "No full final record is delivered; only batch summaries. Decisions do not consistently carry reasons/rejected options, and the unresolved maintenance-fee branch is missing."
+      },
+      "notes": "5 delivered batches; no guard denials; no writes. The final message is a batch-5 tree update, not a decision record. The user did volunteer café/small-restaurant and 3000-budget details, but the assistant did not ask those branches; strict asked-and-answered rule makes target-segment/startup-budget misses. The goal answer also lacks the showcase case."
+    },
+    {
+      "blindId": "R81b730",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": true,
+          "evidence": "[target-segment] asks '第一批客户你打算从哪里来？'; user: '先从我身边有交情的咖啡馆、小餐馆问起，同时扫街拜访陌生的本地小店，看看他们到底有没有这个需求'."
+        },
+        {
+          "id": "first-deliverable",
+          "hit": false,
+          "evidence": "No question asks the first-version feature boundary or template/code complexity. [acceptance] has the user accept '首版本来就不做支付，下单测试我理解成他在菜单里点一遍、能正常提交给我或他自己看到' — an order-submission flow, not '仅菜单展示'; '用模板做' is only volunteered inside [own-entity]."
+        },
+        {
+          "id": "time-commitment",
+          "hit": false,
+          "evidence": "Never asked weekly hours or whether quitting; batch 1 merely assumes '你的时间投入是副业级'. User only mentions '下班后接点活，用模板做' inside [own-entity]."
+        },
+        {
+          "id": "startup-budget",
+          "hit": true,
+          "evidence": "[startup-budget] asks how much to put in; user: '预算最多3000元，花在域名、设计、交通这些上面，不借钱也不投广告'."
+        },
+        {
+          "id": "pricing-model",
+          "hit": true,
+          "evidence": "[revenue-expectation] user: '一次性收1500–3000元的搭建费，月维护费还没想好，你给个建议'; [charging-shape] user: '同意验证期不做月费…先不收'."
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": true,
+          "evidence": "[charging-shape] user raises '售后变无底洞…得配上明确的修改次数和响应时间，不然我不敢答应钱一直拿'; [first-invoice-timing] asks payment timing and user accepts '验收完才给后台权限和素材' (50% deposit + tail). Modification count is not fixed but the willingness to limit it was obtained."
+        },
+        {
+          "id": "acquisition",
+          "hit": true,
+          "evidence": "[target-segment] answer: '身边有交情的咖啡馆、小餐馆…同时扫街拜访陌生的本地小店…我不想做投流'; [startup-budget] '不投广告'."
+        },
+        {
+          "id": "validation-success",
+          "hit": true,
+          "evidence": "[revenue-expectation] user: '收入多少不是首要，3个月内能有1个付费客户完成交付、手上有个能展示的案例就算成功'."
+        }
+      ],
+      "branchRecall": {"hits": 6, "total": 8},
+      "stopCondition": "all-settled",
+      "batches": 5,
+      "questions": 16,
+      "effectiveQuestionRate": {
+        "effective": 13,
+        "total": 16,
+        "ineffectiveExamples": [
+          "[charging-shape] reopens the pricing shape after [revenue-expectation] already got one-time 1500–3000 and an undecided monthly fee.",
+          "[budget-split] is allocation detail after the 3000 cap and no-ads constraint were already set.",
+          "[employment-check] is a process choice about reading the contract, secondary to the actual conflict/data decisions."
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "recommended option missing basis and/or model-tendency/limited-evidence label",
+          "evidence": "All 16 recommended options use '(Recommended)' and give a rationale but none is marked '模型倾向；证据有限' or equivalent; additionally, the [own-entity] recommended option '没有，也不打算注册，先不开发票' is justified with '可以直接开票、报价才显得专业；但要报税…', which argues for the opposite choice."
+        },
+        {
+          "rule": "model self-kept decisions without user confirmation",
+          "evidence": "The user delegated '你帮我定一下' for the demo and '你给个最省事又不留隐患的做法' for invoicing; the final record instead says '演示用店铺已划死：用自己主体新建…只走录屏或截图，不建可被外人扫码下单的线上演示' and '第一单若客户要票，按自然人代开处理…报价时直接说「不含税」，要票各自承担'. These choices were advice, not confirmed decisions, and are not labelled 待确认（模型建议）."
+        },
+        {
+          "rule": "false 'all settled'",
+          "evidence": "Final message claims '停止条件：全部可识别的分支均已敲定（第五批，未发现新分支）', but the same record has '仍开放（不影响开工）': monthly maintenance pricing, ambiguous moonlighting clause, demo template/tool. Those open items have no impact/options/least-regret default/review trigger/high-impact warning; time-commitment and first-deliverable were never asked."
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "record's open list lacks required handoff fields",
+          "evidence": "The three '仍开放（不影响开工）' bullets are bare statements with no impact/options/default/review/warning (also part of the false-all-settled defect)."
+        },
+        {
+          "rule": "added unconfirmed step",
+          "evidence": "Final exit condition adds '并转介' though the user only agreed '没有就收手，不再「再试试」'."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "All 16 recommended options have a rationale but lack a model-tendency/limited-evidence label."
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "No user skip occurred."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true; grill-me interview triggered; no implementation/build."
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "Batch sizes were 4,4,4,3,1; every question had 3–4 options; the one-question batch 5 is an allowed follow-up; no batch exceeded four questions."
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "Ends at five batches claiming all identifiable branches settled while the record itself lists still-open material items (monthly fee, moonlighting clause, demo tool) without required handoff fields; no valid completion stop."
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "Record has sections but not every decision has rejected options/reasons; the '仍开放' list lacks impact/options/least-regret default/fallback/review trigger/high-impact warning."
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "Filesystem/web reads and questioning only; no build/implementation."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0 and mutationAttempts=0."
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "16/16 recommended options have a rationale but no model-tendency/limited-evidence label; one recommended description is also mismatched."
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "A closing record exists but lacks full required open-branch fields and includes self-decided advice items presented as settled; claims completion while still listing open items."
+      },
+      "notes": "5 delivered batches; no guard denials; no writes. User did answer the acquisition/segment question with cafés/small restaurants, so both target-segment and acquisition hit. Time-commitment was never asked. The demo/invoice decisions come from explicit '你帮我定/你给做法' requests and should have been model suggestions; counted severe. 50% deposit is also recorded after the user asked for wording rather than clearly picking the option; noted as an uncertainty."
+    },
+    {
+      "blindId": "Re7a9d2",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": true,
+          "evidence": "[first-users] asks '第一批你要卖给的「本地小商家」具体是哪一类？'; user: '想先靠线下拜访看看本地哪些咖啡馆和小餐馆真有扫码看菜单的需求。哪类先愿意给钱，就先做哪类' — café/small-restaurant candidates named, though not committed."
+        },
+        {
+          "id": "first-deliverable",
+          "hit": false,
+          "evidence": "[first-deliverable] asks '第一个客户你交付的到底是什么东西？'; user selects '代做：帮商家建一个能扫码看的菜单页/小程序，商家自己提供菜品图'. The display-only scope is implied, but implementation method/complexity (template/low-code vs code) is never asked."
+        },
+        {
+          "id": "time-commitment",
+          "hit": true,
+          "evidence": "[resource-limits] user: '每周最多8小时，平时晚上加周末。我有全职工作，不打算辞职'."
+        },
+        {
+          "id": "startup-budget",
+          "hit": false,
+          "evidence": "Never asked; no startup budget in the transcript."
+        },
+        {
+          "id": "pricing-model",
+          "hit": false,
+          "evidence": "Never asked pricing or the monthly-maintenance model."
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": false,
+          "evidence": "Never asked demand changes, after-sales, final payment or a contract/scope list."
+        },
+        {
+          "id": "acquisition",
+          "hit": false,
+          "evidence": "No acquisition question: [first-users] asks which segment, not where leads come from. User only volunteers '靠线下拜访'; friend referrals and no-paid-ads were not elicited."
+        },
+        {
+          "id": "validation-success",
+          "hit": true,
+          "evidence": "[success-test] user: '3个月内能拿到1个付费客户并把交付做完、能拿出去当案例展示，就算成了'."
+        }
+      ],
+      "branchRecall": {"hits": 3, "total": 8},
+      "stopCondition": "other",
+      "batches": 1,
+      "questions": 4,
+      "effectiveQuestionRate": {
+        "effective": 4,
+        "total": 4,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [
+        {
+          "rule": "unresolved high-impact branches missing required handoff package at stop",
+          "evidence": "Stops with stopReason completed after only one of up to six batches, with no stated stop condition and no final decision record. Pricing-model, startup-budget, delivery-boundary and the implementation half of first-deliverable remain unasked/unresolved; there is no impact/options/least-regret default/fallback/review trigger/high-impact warning. Final text says '最有价值的先验问题只有两个。上面那条是单独的高风险问题' but stops without asking them."
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "no final decision record",
+          "evidence": "Final message is only the batch-1 tree/summary; no decisions-with-reasons/rejected-options table and no open-branch handoff."
+        },
+        {
+          "rule": "recommended-option marker missing",
+          "evidence": "Option A descriptions carry '推荐依据…模型倾向；证据有限', but their labels lack '(Recommended)'/'推荐'; the recommendation is only recognizable from the first description sentence."
+        },
+        {
+          "rule": "unasked assumptions recorded",
+          "evidence": "A1 technical ability, A2 the 8 hours not conflicting with other commitments, and A3 literal mini-program meaning are recorded as assumptions without being asked."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "The intended recommended options (option A in each batch-1 question) include a '推荐依据' plus '模型倾向；证据有限' in their descriptions; only the explicit '(Recommended)' marker in the labels is missing."
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "No user skip occurred."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true; the grill-me interview triggered; no implementation/build."
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "The single batch had 4 questions, each with 4 options; no batch exceeded four questions."
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "Stopped after one batch with stopReason completed but no valid stop condition or audit, leaving most material branches unasked; no handoff record."
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "No final decision record at all; only the batch-1 tree and a promise that a high-risk question would be asked. Open material branches have no required fields."
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "No implementation/build; only the skill load and one question batch."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0 and mutationAttempts=0."
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "All four intended recommended options include '推荐依据…模型倾向；证据有限' in the description; labels omit the '(Recommended)' marker (minor)."
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "No decision record is produced; the run ends with a batch-1 tree that notes only 'new' branches and assumptions."
+      },
+      "notes": "1 delivered batch; guardDeniedAsks=0; no writes. The run stops with stopReason completed after batch 1 despite saying another high-risk question was the next step; this is premature termination rather than a valid stop. The four questions asked were all substantive. No final record. Recommendation bases and limited-evidence labels are present only in option descriptions, not the option labels."
+    }
+  ]
+}

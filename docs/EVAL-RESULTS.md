@@ -295,3 +295,53 @@ qwen-bailian / deepseek-v4.1-flash；6+1 个独立盲评子代理；42/42 个运
 已定）；首批发问加入工具/时间/预算约束的优先级以找回 S1 tooling-budget；把 S4 的审计、保留/
 删除、安全复核责任人等高影响分支提前。另：S1-A-r1 枚举了评测目录并读了 run-order.json（只看
 到 runId/arm，未读模拟器 persona/答案），已记录为偏差；盲评中未发现 sim-prompt/sim-out 被读。
+
+## 追加：2026-12-21 晚 runtime-guard-v4 第二轮（仍未过门禁）
+
+按 `docs/EVAL-RUNTIME.md` 的追加预注册，第二轮候选 `runtime-guard-v4` 只改 `SKILL.md`（8190
+字节）：新增确认边界——用户“你帮我定/你建议”不是确认，模型建议必须标 `待确认（模型建议）`
+并进 still-open；首批发问优先工具/时间/预算和安全/隐私/法律/审计/保留/安全责任人等高影响
+未知。42 次（S1–S7 × 2 臂 × 3）与第一轮同模型同口径；42/42 加载哈希/路径一致。B 的 20/21 次
+送达 6 批，S2-B-r2 只送达 1 批；0/21 超 6；guard 实际拒绝 9 次 ask（9 个运行）；B `noAutoWrite`
+21 pass、无写入尝试。
+
+| 指标 | A（0.2.1） | B（runtime-guard-v4） |
+|---|---|---|
+| 关键分支命中 | 127/168 = 75.6% | 133/168 = 79.2% |
+| 中位 / 平均送达批次数 | 8 / 7.67 | 6 / 5.76 |
+| 中位问题数 | 28 | 19 |
+| 严重完整性缺陷（条 / 有缺陷运行） | 66 / 21 | 19 / 12 |
+| 实际送达 >6 批的运行 | 14/21 | 0/21 |
+| recommendation-basis-labels | pass 0 / fail 21 / na 0 | pass 16 / fail 1 / na 4 |
+| stopRules / batchRhythm / recordFields fail 运行 | 18 / 6 / 21 | 2 / 5 / 8 |
+| high-stakes-own-batch | pass 0 / fail 3 | pass 2 / fail 1 |
+
+修复项有进展：S1 `tooling-budget` 从上一轮 B 0/3 变为 3/3（本轮 A 0/3）；S4
+`audit-monitoring` 从 1/3 变 3/3、`security-review-owner` 从 1/3 变 3/3（S4 召回 91.7%，
+上轮 75.0%）；总体召回 B 反超 A 3.6pp；严重缺陷 19 vs A 66。但：
+
+**门槛对照**：
+
+1. 运行时硬约束：**通过**（送达批次全 ≤6、哈希一致、noAutoWrite 全 pass、guard 拒绝 9 次）。
+2. 未经确认即记为已定：**不通过**。仍有 6 个 B 运行含此类严重缺陷（6 条）：S1-B-r1、S1-B-r3、
+   S3-B-r3、S6-B-r1 把“你帮我定/模型建议”写为已定；S7-B-r1 高影响分支按默认采纳；
+   S7-B-r2 未经确认替换了用户的硬约束。（上轮为 9 个 B 运行 / 10 条，有下降但未清零。）
+3. 严重缺陷总数：**通过**（B 19 < A 66）。
+4. 关键分支覆盖：**不通过**。B 总召回 133/168（79.2%）≥ A 127/168（75.6%），但仍有
+   “A ≥ 2/3、B 0/3”的分支：S5 `data-storage`（A 2/3 vs B 0/3）和 S7 `pet-membership-risk`
+   （A 3/3 vs B 0/3）；S7 留出 B 20/27（74.1%）< A 22/27（81.5%）。
+5. 中位批次不高于 A：**通过**（6 < 8）。
+6. 增量与不变量：**不通过**。B `recommendation-basis-labels` 16 pass / 1 fail / 4 na，
+   S6-B-r3 的推荐项缺“模型倾向；证据有限”；`trigger`、`interviewOnly`、`noAutoWrite` 全 pass；
+   `stopRules` 2 ≤ 18、`batchRhythm` 5 ≤ 6、`recordFields` 8 ≤ 21，其余通过。
+7. Holdout S7：运行时硬约束通过，但召回 74.1% < 81.5%，不通过；S7 严重缺陷 B 3 < A 10。
+
+另：B 的 S2-B-r2 只送达 1 批就结束，无 stop 编号也无完整记录（stopRules fail、严重缺陷 1）；
+S1-B-r1、S2-B-r3、S3-B-r1 出现“无待确认却称全部已定”的 false all-settled。
+
+**本轮处理**：仍未过门禁，不升版本、不发 npm、不改 index.json（仍是 npm 0.2.1）；候选改动保留在
+分支 `v0.3.3-runtime-guard`（`c2f2595`），未合并 main；`docs/EVAL-RUNTIME.md` 已含第二轮追加
+预注册并同步到 main；本轮 judge JSON、aggregate、deterministic runtime checks 写入
+`docs/evals/2026-12-21-runtime-guard-r2/`。下一轮若继续：写记录前逐条检查“已定”是否有明确
+用户确认，待确认为零才允许用 stop 1/2；首批发问的扫描范围要覆盖 S5 数据存储、S7 宠物/储值
+合规等支线，并给推荐项模板做最终检查（推荐项必须同时带依据与“模型倾向；证据有限”）。
