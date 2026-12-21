@@ -53,3 +53,13 @@
 门槛由 `.eval-runs/runtime-guard-v3-20261221/` 下的 transcripts、blind bundles、judge JSON 与
 aggregate 输出核对。失败即不发布；证据（judge JSON、aggregate report、确定性核对、说明）写入
 仓库 `docs/evals/2026-12-21-runtime-guard/`，原始对话/盲评包留在本地 `.eval-runs/`。
+
+## 追加预注册：第二轮（2026-12-21 晚，runtime-guard-v4）
+
+第一轮（runtime-guard-v3）未过 §3 第 2、4 条后，用户批准再开一轮。本轮候选
+`runtime-guard-v4` 仅改 `skills/grill-me/SKILL.md`（≤8192 字节）：加入确认边界——只有用户
+明确选择/确认或证据才能记 `已定`，“你帮我定/你建议”视为模型建议（`待确认（模型建议）`，
+放进 still-open）；首批发问优先工具/时间/预算与安全/隐私/法律/审计/保留/安全责任人等
+高影响未知，并把高影响问题提前。运行时守卫与其余代码不变。A 仍为 npm 0.2.1，S1–S7 七场景
+× 2 臂 × 3 次 = 42 次，模型、盲评、隔离布局、加载哈希核对与 §2 确定性检查、§3 全部门槛
+均与第一轮相同（不改门槛）。本轮结果与证据写入 `.eval-runs/runtime-guard-v4-20261221/`。

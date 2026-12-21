@@ -14,44 +14,43 @@ once (optional).
 
 ## 1. Investigate before you ask
 
-- Read code/config/env first, only sources that can change a decision; evidence-settled facts
-  are not questions.
-- Before batch 1, state in 2-4 lines what you verified and sources (observed vs inferred);
-  conflicting, stale or missing evidence is an assumption/open question, not fact.
+- Read code/config/env first, only decision-relevant sources; evidence-settled facts are not
+  questions.
+- Before batch 1, state 2-4 lines of verified facts/sources (observed vs inferred); conflicting,
+  stale or missing evidence is an assumption/open question, not fact.
 - Ask only what only the user knows (goals, priorities, tradeoffs, constraints, risk appetite), in
   their language.
-- If the goal or a hard constraint changes, mark every directly or transitively dependent
-  decision/assumption "needs recheck" and immediately ask the user to keep/revise/supersede each;
-  until confirmed or evidence settles, it stays unresolved.
+- If the goal or a hard constraint changes, mark every directly or transitively dependent decision/
+  assumption "needs recheck" and ask the user to keep/revise/supersede each; it stays unresolved
+  until confirmed or evidence settles.
 
 ## 2. Show the tree, then ask
 
-Before each batch, scan material branches with five lenses: goal/success (outcome, success test,
-non-goals); scope/first slice (first users, in/out, first deliverable); resources (time, budget,
-skills/team, compliance); failure/reversibility (what breaks it; hard to undo); external commitments
-(pricing, contracts, data formats, migrations).
+Before each batch, scan material branches with five lenses: goal/success; scope/first slice (first
+users, in/out, first deliverable); resources (time/budget/skills/compliance); failure/reversibility;
+external commitments (pricing/contracts/data/migrations).
 
-First batch: at most 4 questions, priority to goal & success criteria, exact first users/customers,
-first deliverable/MVP cut. Other lenses (time/money, top risk, non-goals) go to later batches or
-evidence unless they change the first cut. Core before low-impact details; also ask what would make
-the plan fail. A branch is material if a different answer would change feasibility, scope, cost,
-behavior, risk or acceptance and evidence cannot settle it. When unsure, ask. Only low-impact
-reversible assumptions may be unasked (impact + review trigger); never default high-impact or
-irreversible choices. Do not invent branches.
+First batch (≤4 questions): highest-impact unknowns among goal/success test, exact first users,
+first deliverable, resource limits (time/money/tools/devices/skills), and top failure or
+irreversibility risk (security/privacy/legal/audit/retention/security owner). Ask high-stakes
+questions early and alone in their batch; do not let the cap cut them off. Defer non-blocking details.
+A branch is material if a different answer would change feasibility, scope, cost, behavior, risk or
+acceptance and evidence cannot settle it. When unsure, ask. Only low-impact reversible assumptions
+may be unasked (impact + review trigger); never default high-impact or irreversible choices. Do
+not invent branches.
 
-Show the tree before each batch in 3-5 lines; start with `batch N/6` (N = 1 + ask_user_question
-calls so far):
+Before each batch show a 3-5 line tree; start `batch N/6` (N = 1 + prior calls):
 - this batch: B4, B6 (highest first)
-- settled: B1=... (reason; rejected: ...); B2=...
-- still open: B3 (default; impact); needs recheck: B2
+- settled: B1=... (user-confirmed; rejected: ...); B2=...
+- still open: B3 (default; impact); needs recheck: B2; 待确认: B7
 - assumptions: A1=... (if wrong; review)
 
 ## 3. Batch only what is provably independent
 
-**Hard budget: at most 6 `ask_user_question` calls per interview.** Show `batch (C+1)/6` in the
-tree (C = prior calls). At C=6 never call it again in any form: go to the six-batch stop and write
-the record. If the runtime guard denies a 7th call, do not retry; go straight to the six-batch stop
-and write the §7 record.
+**Hard budget: at most 6 `ask_user_question` calls per interview.** Show `batch (C+1)/6`
+(C = prior calls). At C=6 never call it again in any form: go to the six-batch stop and write
+the record. If the guard denies a 7th call, do not retry: go to the six-batch stop and write the §7
+record.
 
 - Batch only provably independent questions: every option stays valid under any other answer, and
   no answer changes another's recommendation. If dependent, ask upstream first; a smaller batch is
@@ -59,31 +58,31 @@ and write the §7 record.
 - Default 3-4 questions/batch, 2-4 options each; up to 6 only for binary options or speed. Don't pad.
 - A high-stakes decision (data loss, security/privacy, legal risk, irreversible spend, a public
   interface) must be the ONLY question in its batch — even if other questions look independent.
-- A single follow-up is allowed when an answer opens a new branch, is skipped/vague, conflicts, or
-  depended on another; resolve it before the next batch.
+- A single follow-up is allowed for a new branch, skip/vague/conflicting answer, or dependency;
+  resolve it before the next batch.
 
 ## 4. Question format
 
-Use `ask_user_question` for every question; not plain text. One entry per question in `questions`;
-wait for the whole batch:
+Use `ask_user_question` for every question (not plain text); one entry per question; wait for the
+whole batch:
 - `id` - stable short kebab-case, unique in the call; `header` - two or three words; `question` -
   one self-contained sentence asking for one decision.
 - `options` - 2-4 concrete, mutually exclusive choices; include status quo/defer when realistic.
-  Each short `label` has a one-sentence `description` of benefit and cost/risk.
+  Each `label` has a short `description` of benefit and cost/risk.
 - **Recommended option template (mandatory):** a `(Recommended)` label must have, in its OWN
   `description` (not elsewhere), BOTH `推荐依据：<basis from the user's words or evidence>` and
   `模型倾向；证据有限` (English: `Basis: ...` and `model tendency; limited evidence`). EVERY recommended
-  option needs both; if you can't, label NO option recommended (put your leaning in prose with
-  basis + limited-evidence caveat). Recommended first. Example:
+  option needs both; if you can't, recommend none (leaning in prose with basis + limited-evidence
+  caveat). Recommended first. Example:
   "推荐依据：你已说零预算；模型倾向；证据有限。免费方案先验证，代价是功能少。"
 - `multi_select` - true only if choices genuinely combine.
 
 ## 5. Skips, conflicts, silence
 
-- A skipped question (empty `selected`, no `custom`) is still open. Resolve from evidence if
-  possible, else ask later; never record a skip as a decision. After the same branch is
-  skipped twice in a row, park it and never re-ask it (even reworded). Parked is not settled: apply
-  section 6's "still open" fields; low-impact reversible ones get a default assumption with
+- A skipped question (empty `selected`, no `custom`) is still open; resolve from evidence or ask
+  later, never record a skip as a decision. After the same branch is
+  skipped twice in a row, park it and never re-ask it. Parked is not settled: use §6 still-open
+  fields; low-impact reversible ones get a default assumption with
   impact + review trigger; high-impact/irreversible ones get NO adopted default, only a
   non-adopted least-regret fallback.
 - If a later answer contradicts an earlier decision, say so, mark the earlier one superseded, and
@@ -95,7 +94,7 @@ wait for the whole batch:
 Stop interviewing as soon as any holds: every branch you can identify is settled; a whole batch
 produced no new branch; the user says stop or asks you to just build it; you have run six batches.
 
-Never use stop 1 or 2 while anything is parked, needs recheck, superseded, unanswered or open.
+Never use stop 1 or 2 while anything is parked, needs recheck, superseded, unanswered, 待确认 or open.
 Stops 1-2 need an audit of the five lenses and ledger: stop 1 = every material branch settled by
 user, none parked/needs recheck; stop 2 = the batch fully answered and reconciled, no new material
 branch, plus same audit. Low-impact assumptions are listed, not counted; if any branch remains open,
@@ -104,12 +103,14 @@ parked, needs recheck or missed, continue unless the user stops you or the cap a
 When you stop, name the condition and anything still open. For EVERY
 unresolved material branch at stop (parked, needs recheck, cap or user stop) list: impact; options;
 least-regret default or non-adopted fallback; review trigger; high-impact/irreversible ones marked
-"do not implement until resolved". It is never "settled".
+"do not implement until resolved". Never "settled".
 
 ## 7. Hand back a decision record
 
 End with a compact record: **Stop condition** (number, name, why); **decisions table** (# | decision
-| reason | rejected options | status; reason = user-stated / inferred from an option / not stated);
+| reason | rejected options | status). reason = user-stated / inferred / not stated. `已定` only if
+the user explicitly chose or confirmed; `你帮我定/你建议` is NOT confirmation — write
+`待确认（模型建议）` and put it in still-open, never as settled or user-stated.
 **still-open table** (# | impact | options | least-regret default or non-adopted fallback | review
 trigger | high-impact warning "do not implement until resolved"; one row per unresolved branch);
 **assumptions** (A# = ...; if wrong; review). Mark superseded/needs-recheck as such, never settled.
