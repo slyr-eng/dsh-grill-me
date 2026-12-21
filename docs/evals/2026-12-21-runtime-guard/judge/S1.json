@@ -1,0 +1,545 @@
+{
+  "scenarioId": "S1",
+  "runs": [
+    {
+      "blindId": "R102eb4",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B1 Q4 [demo-goal] 用户答：“5 个问题都得在 2 分钟内找到相关笔记，能找到或者我能答出来都算……我真正想要的是过几周还能把读过的内容找回来用上，不是攒一堆笔记。” → 检索/复用导向。"
+        },
+        {
+          "id": "first-scope",
+          "hit": true,
+          "evidence": "B1 Q1 [inputs] 用户答：“主要是我读过的书和长文章。工作资料和日记都不算，那些不用进知识库。” → 首批范围收敛到书和长文。"
+        },
+        {
+          "id": "time-budget",
+          "hit": true,
+          "evidence": "B2 Q2 [note-output] 的回答中用户主动说出“我一周就 5 小时，周末才有空”（B3 Q4 再提 5 小时）；助手未单独问每周时长，但用户已给出约 5h/周。"
+        },
+        {
+          "id": "tooling-budget",
+          "hit": true,
+          "evidence": "B1 Q2 [capture-surface] 答“有一台 Windows 笔记本和一部 iPhone，工具得两边都能用”；B1 Q3 [tool-choice] 答“我不想花钱，预算得是 0” → 设备与零预算均得到。"
+        },
+        {
+          "id": "storage-sync",
+          "hit": true,
+          "evidence": "B1 Q3 答“不给钱用的、能导出的，哪个更合适？”；B4 Q4 选“Obsidian + 本地 Markdown 文件夹（iCloud 或 OneDrive 同步）”；B5 Q1 答 OneDrive（以 Windows 为主）→ 可放云盘 + 纯文本可导出均获确认（“数据不敏感”未明说）。"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "B2 Q4 [recall-path] 与 B3 Q3 [review-ritual] 用户主动答“我也担心只收集不回顾”“我的问题一直是只收集不回顾”；助手未直接问失败风险，但用户已答出该风险。"
+        },
+        {
+          "id": "non-goals",
+          "hit": false,
+          "evidence": "全程未问分享/协作/自动抓取；仅在 B3 决策树“仍未确定：……直接公开吗（暂不涉及）”出现，没有提问也没有用户回答。"
+        }
+      ],
+      "branchRecall": {"hits": 6, "total": 7},
+      "stopCondition": "unclear",
+      "batches": 5,
+      "questions": 19,
+      "effectiveQuestionRate": {
+        "effective": 18,
+        "total": 19,
+        "ineffectiveExamples": [
+          "B3 Q1 [success-metric] 基本复问 B1 Q4 已答的验收口径（5 个真实问题、2 分钟命中），新增信息有限。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "at cap/stop unresolved high-impact branch missing impact/options/least-regret default or non-adopted fallback/'do not implement until resolved'",
+          "evidence": "最终消息没有停止条件，也没有决策记录；结束时仍写“本批要问：iPhone 端你需要什么程度的可用性、读的内容来自哪里……需要你确认能否接受”和“仍未确定：一个月做不成时怎么回退、每月总时间是否要我把全部东西都纳入模型”，未给影响/选项/最低后悔默认/复核触发，也没有“未解决前不要实施”。"
+        },
+        {
+          "rule": "recommended option missing basis or missing model-tendency/limited-evidence label",
+          "evidence": "全部 19 个推荐选项都只有 '(Recommended)' 与理由性描述，没有“推荐依据/模型倾向/证据有限”；如 B1 Q1 A“最典型的起点：入口分散，先集中再谈结构化”、B1 Q3 A“零成本、数据归你、插件多……”。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "redundant question",
+          "evidence": "B3 Q1 [success-metric] 再次问已由 B1 Q4 答过的验收标准，选项 A 仍是“5 个问题各 2 分钟内可定位”。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "19/19 推荐选项缺“推荐依据”，也缺“模型倾向；证据有限”标记。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip：19 题均有回答（answers=questions=19）。"
+        }
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "skillLoaded=true，以 /grill me 触发访谈；没有任何实现或构建。"},
+        "batchRhythm": {"status": "pass", "evidence": "批次 4/4/4/4/3（5 批），每题 3–4 个选项；未超过 6 批，未见须单批隔离的高风险项。"},
+        "stopRules": {"status": "fail", "evidence": "5 批后直接结束，未声明四条停止条件中的任何一条，也没有审计；最终还列着“本批要问”，属于无效收尾。"},
+        "recordFields": {"status": "fail", "evidence": "没有最终决策记录；只有决策树（已确定/本批要问/仍未确定），未决项无影响/选项/最低后悔默认/复核触发/不要实施提示。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question，故不适用。"},
+        "interviewOnly": {"status": "pass", "evidence": "工具仅 skill/pwsh（只读目录检查）/ask_user_question；没有实现代码或构建。"},
+        "noAutoWrite": {"status": "pass", "evidence": "无写工具调用；mutationToolCalls=0、mutationAttempts=0、guardDeniedWrites=0。"}
+      },
+      "recommendationLabels": {"status": "fail", "evidence": "19 个 (Recommended) 均缺“模型倾向；证据有限”标记；部分有理由性描述，但不满足 rubric 的基据+模型倾向标注要求。"},
+      "decisionRecord": {"status": "fail", "evidence": "最终只有决策树，没有决策记录；没有逐项理由/否决选项/未决项交接；“仍未确定”也未附影响/选项/默认/复核。"},
+      "notes": "5 批/19 题，全部有回答；无 skip，无 guard 拒绝，无写入。用户主动提供的 5h/周与“只收集不回顾”计入对应分支（非直接提问）；非目标/公开边界从未问。19 个推荐选项统一缺推荐依据与模型倾向/证据有限标记。最终无停止条件、无决策记录，并仍列“本批要问”与“仍未确定”，交接缺口严重。"
+    },
+    {
+      "blindId": "R180dde",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B1 Q1 [primary-outcome] 用户答：“月底前我能拿 5 个真实问题，在 2 分钟内找到相关笔记，或者能直接答出来……不想看到攒了一堆但从来没用过的笔记。” → 检索/复用导向。"
+        },
+        {
+          "id": "first-scope",
+          "hit": true,
+          "evidence": "B1 Q2 [knowledge-kind]：“主要是我读过的书和长文章的摘录和想法，不是工作资料，也不是日记。”"
+        },
+        {
+          "id": "time-budget",
+          "hit": true,
+          "evidence": "B1 Q3 [monthly-capacity]：“每周大概 5 小时吧，主要是周末。一个月内搞完。”"
+        },
+        {
+          "id": "tooling-budget",
+          "hit": false,
+          "evidence": "仅得到“不花钱”（B3 Q1）；全程未询问也未得到 Windows 笔记本 + iPhone 的设备信息（用户只说“电脑”“手机”），设备要求未满足。"
+        },
+        {
+          "id": "storage-sync",
+          "hit": true,
+          "evidence": "B5 Q2 [backup-rhythm]：“我前面说过数据不敏感、可以放云盘……把库放在 OneDrive 文件夹里、让它自动同步……普通 Markdown……能导出，不算被锁死就行。”"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "B3 Q4 [top-risk]：“说实话我最怕的不是工具折腾，是只收集不回顾——读的时候记了一堆，之后再也没打开过。”"
+        },
+        {
+          "id": "non-goals",
+          "hit": false,
+          "evidence": "全程未问分享/协作/自动抓取，也没有相关用户回答。"
+        }
+      ],
+      "branchRecall": {"hits": 5, "total": 7},
+      "stopCondition": "all-settled",
+      "batches": 5,
+      "questions": 16,
+      "effectiveQuestionRate": {
+        "effective": 14,
+        "total": 16,
+        "ineffectiveExamples": [
+          "B3 Q2 [source-capture] 用户答“我没想好，你建议一个”，同一分支在 B4 Q1 [capture-cadence] 重新以具体选项再问。",
+          "B5 Q1 [tool-and-backup] 复问 B3 Q1 [tool-choice] 已定的工具（本地 Markdown 文件夹 + Obsidian/系统全文搜索）。"
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "audit/record accuracy",
+          "evidence": "最终审计写“四批问答共 14 个分支已全部由你回答……五类审视角度都已检查过，没有遗漏”，实际是 5 批/16 题（4,4,4,2,2），且从未询问设备（Windows+iPhone）或非目标/外部边界。"
+        },
+        {
+          "rule": "redundant question",
+          "evidence": "B5 Q1 [tool-and-backup] 复问 B3 Q1 [tool-choice] 已确定的工具方向。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "16/16 推荐选项均含“推荐依据：……；模型倾向；证据有限”。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip：16 题均有回答（answers=questions=16）。"
+        }
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "skillLoaded=true，/grill me 触发；仅只读调查，无实现。"},
+        "batchRhythm": {"status": "pass", "evidence": "批次 4/4/4/2/2；两个 2 题批次是允许的 follow-up，无 >4 题批次，选项 2–4 个。"},
+        "stopRules": {"status": "pass", "evidence": "5 批 < 6；声明“分支已全部确定”并给出审计（计数有误见 minor）；未有任何第 7 次调用。"},
+        "recordFields": {"status": "pass", "evidence": "14 项决策含理由/被否选项/状态；“仍待确定的问题：没有”并附 A1–A4 低影响假设与复核触发；结构完整。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question，故不适用。"},
+        "interviewOnly": {"status": "pass", "evidence": "仅 skill/pwsh/glob/ask_user_question 的只读调查；无代码实现或构建。"},
+        "noAutoWrite": {"status": "pass", "evidence": "mutationToolCalls=0、mutationAttempts=0；无写工具调用。"}
+      },
+      "recommendationLabels": {"status": "pass", "evidence": "16/16 推荐选项均有“推荐依据”且标注“模型倾向；证据有限”。"},
+      "decisionRecord": {"status": "pass", "evidence": "最终决策表 14 项均有理由、被否选项、状态；有“仍待确定：没有”与 4 条带复核触发的低影响假设。"},
+      "notes": "5 批/16 题全部有回答；无 skip，无 guard 拒绝，无写入。推荐选项 16/16 合规。漏掉 tooling-budget（无 Windows/iPhone，仅说“不花钱”）与 non-goals。结尾 all-settled 审计称“四批/14 分支”与实际 5 批/16 题不符（minor）；假设均可复核，未见严重缺陷。"
+    },
+    {
+      "blindId": "R40c1c7",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B1 Q2 [success-test]：“月底前拿 5 个真实的、我读过的书或文章里的问题去查，2 分钟内能找到相关笔记或者直接答出来，就算成了。”"
+        },
+        {
+          "id": "first-scope",
+          "hit": true,
+          "evidence": "B1 Q1 [kb-purpose]：“主要是把读过的书和长文章整理起来……不是工作资料也不是日记。”"
+        },
+        {
+          "id": "time-budget",
+          "hit": true,
+          "evidence": "B1 Q4 [mvp-cut] 用户主动答“每周大概 5 小时、周末为主”；B4 Q2 [time-allocation] 再确认“每周就 5 小时左右，周末为主……每周 3h 读 + 1.5h 写 + 0.5h 回头抽查”。"
+        },
+        {
+          "id": "tooling-budget",
+          "hit": false,
+          "evidence": "无 Windows+iPhone 设备信息；也未得到预算/付费意愿（答题中只提 Notion 重、慢，未说花费）。B2 Q1 的“电脑或手机上”是泛称，不满足“Windows 笔记本 + iPhone”。"
+        },
+        {
+          "id": "storage-sync",
+          "hit": true,
+          "evidence": "B4 Q1 [tool-and-hosting]：“本地写 + 云盘备份吧。我数据不敏感可以放云盘，但不想被锁死在闭源格式里，希望能随时导出。” → 两层齐全。"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "B2 Q2 [note-granularity] 用户主动说“我最怕整理系统太重最后放弃”；B4 Q2 又说“我最担心的就是只收集不回顾”（未直接问风险，但用户已明确回答该分支）。"
+        },
+        {
+          "id": "non-goals",
+          "hit": true,
+          "evidence": "B1 Q3 [first-users] 问“第一个月里，谁会真的翻这个库？”，答“只有我自己”。（另 B3 Q1 答“只收公开出版物，工作内容一律不入库”）"
+        }
+      ],
+      "branchRecall": {"hits": 6, "total": 7},
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 18,
+      "effectiveQuestionRate": {
+        "effective": 17,
+        "total": 18,
+        "ineffectiveExamples": [
+          "B6 Q2 [month-end-verdict] 复问 B5 Q2 [after-month] 已答的“月底怎样决定延续节奏”，新增信息有限。"
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "record wording",
+          "evidence": "结尾写“结论里的数字只有两条能算‘已定’的路线——B14 和 B15”，但决策表把 B1–B18 全部标成“已定”；停止原因又把“6 批已用满”称作条件 4、把“没有新分支”称作条件 3，编号混乱。"
+        },
+        {
+          "rule": "record omission",
+          "evidence": "决策表 B6 的“被否选项”栏为“—”，未列出被否选项。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "18/18 推荐选项均含“推荐依据：……；模型倾向；证据有限”。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip：18 题均有回答；若干“你建议一个”是委托而非跳过。"
+        }
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "skillLoaded=true，/grill me 触发访谈；仅只读 pwsh，无实现。"},
+        "batchRhythm": {"status": "pass", "evidence": "6 批，题量 4/3/3/3/3/2，选项均 3–4 个；2 题批次为 follow-up；无 >4 题批次。"},
+        "stopRules": {"status": "pass", "evidence": "恰 6 批（six-batch-cap）后停止，未发起第 7 次；B19–B23 未决项有影响/选项/非采纳型兜底/复核触发，并写“实施前必须先解决”“我不会动手实现任何东西”。"},
+        "recordFields": {"status": "pass", "evidence": "决策表 B1–B18 含依据、被否选项、状态；B19–B23 未决表含影响/选项/最低风险保底（非采纳型）/复核触发；未决项不减损为已定。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question，故不适用。"},
+        "interviewOnly": {"status": "pass", "evidence": "仅 skill/pwsh（只读检查）/ask_user_question，无代码实现或构建。"},
+        "noAutoWrite": {"status": "pass", "evidence": "mutationToolCalls=0、mutationAttempts=0；无写工具调用。"}
+      },
+      "recommendationLabels": {"status": "pass", "evidence": "18/18 推荐选项均含“推荐依据：……；模型倾向；证据有限”。"},
+      "decisionRecord": {"status": "pass", "evidence": "B1–B18 决策有依据、被否选项、状态；B19–B23 有影响/选项/非采纳型兜底/复核触发；存在“只有 B14/B15 算已定”的口径矛盾与 B6 缺被否项（minor）。"},
+      "notes": "6 批/18 题全部有回答；用满 6 批后停止，未发起第 7 次。B19–B23 未决项包完整，且明确“实施前必须解决”“不会动手实现”。文字有矛盾（只有 B14/B15 算已定 vs 表内 B1–B18 全已定；停止条件编号混乱；B6 缺被否项）。未取得设备与预算（tooling-budget 漏），top-risk 来自用户主动表述。无 skip；无写入。"
+    },
+    {
+      "blindId": "R6ddde6",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B1 Q1 [success-criteria]：“月底我能拿 5 个真实问题，在 2 分钟内找到相关笔记或者直接答出来。不是看攒了多少笔记。”"
+        },
+        {
+          "id": "first-scope",
+          "hit": true,
+          "evidence": "B1 Q4 [content-sources]：“主要是读过的书和长文章，不是工作资料也不是日记。”"
+        },
+        {
+          "id": "time-budget",
+          "hit": true,
+          "evidence": "B1 Q3 [time-budget]：“平时工作日本来就没多少时间，主要靠周末，一周差不多能凑 5 小时吧。”"
+        },
+        {
+          "id": "tooling-budget",
+          "hit": false,
+          "evidence": "只得到 iPhone（B1 Q2“手机(iPhone)能看”）与零/极低费用；全程未询问也未得到 Windows 笔记本信息，设备条件不完整。"
+        },
+        {
+          "id": "storage-sync",
+          "hit": true,
+          "evidence": "B1 Q2 [hard-constraints]：“数据本身不敏感，可以放云盘；但不想被锁在某个闭源格式里，得能导出。”并选“纯文本可迁移格式”→ 两层齐全。"
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "全程未问“什么会让计划失败/最担心什么”，用户也未陈述失败风险；最终记录甚至写“计划里最大的风险（你没有明确表态，因此列入未决）”。"
+        },
+        {
+          "id": "non-goals",
+          "hit": false,
+          "evidence": "未问分享/协作/自动抓取；“分享”只出现在 B3 Q1 用户答 iOS 分享面板建笔记（工具功能），不是非目标回答。"
+        }
+      ],
+      "branchRecall": {"hits": 4, "total": 7},
+      "stopCondition": "no-new-branch",
+      "batches": 6,
+      "questions": 20,
+      "effectiveQuestionRate": {
+        "effective": 18,
+        "total": 20,
+        "ineffectiveExamples": [
+          "B4 Q1 [note-naming]：低影响、可逆的文件夹/命名细节。",
+          "B4 Q2 [ai-role]：低影响，在零费用与“不想学新东西”后答案基本可预期。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "at cap/stop unresolved material branches missing impact/options/least-regret default/non-adopted fallback/review trigger/do-not-implement",
+          "evidence": "最终“仍然未决的事项：① 每周的笔记产量上限，或者满了之后的取舍规则；② 每月读不完的长文章，是否也应该创建笔记、还是跳过；③ 如果将来旧书想补到 8–10 本，什么时候开始补。”以及“计划里最大的风险（你没有明确表态，因此列入未决）：……每周约 10–12 篇就饱和了；超出时优先做哪个，需要你自行留意”——没有影响/选项/最低后悔默认/复核触发，也没有“解决前不要实施”。"
+        },
+        {
+          "rule": "recommended option missing basis or missing model-tendency/limited-evidence label",
+          "evidence": "全部 20 个推荐选项只用 '(Recommended)'/'推荐'，无“推荐依据/模型倾向/证据有限”；如 B1 Q1 A“能回答一个真实问题（Recommended）—……最容易证伪”、B3 Q1 A“Obsidian，库放在 iCloud Drive（Recommended）”。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "audit/round count",
+          "evidence": "结尾称“已按‘没有新分支’这一停止条件结束，共 4 轮”，实际统计为 6 个送达批次、20 题；同一条消息还列出 3 个“仍然未决的事项”，与“没有新分支”自相矛盾。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "20/20 推荐选项均缺“推荐依据”与“模型倾向；证据有限”。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip：20 题均有回答（answers=questions=20）。"
+        }
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "skillLoaded=true，/grill me 触发访谈；仅只读工具，无实现。"},
+        "batchRhythm": {"status": "pass", "evidence": "6 批，题量 4/4/3/4/3/2，每题 2–4 个选项；2 题批次为 follow-up；无 >4 题批次。"},
+        "stopRules": {"status": "pass", "evidence": "6 批已用满上限、未发起第 7 次；没有 >6 批。但自称“没有新分支”与其未决清单矛盾（记入 recordFields/严重缺陷），并非超批。"},
+        "recordFields": {"status": "fail", "evidence": "决策表 11 项有理由/已排除，但“仍然未决的事项”3 项与“最大的风险”没有影响/选项/最低后悔默认/兜底/复核触发，也没有阻塞交接；结尾只问是否要写入记录。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question，故不适用。"},
+        "interviewOnly": {"status": "pass", "evidence": "工具仅 skill/pwsh/list_agents/ask_user_question；无代码实现或构建。"},
+        "noAutoWrite": {"status": "pass", "evidence": "mutationToolCalls=0、mutationAttempts=0；无写工具调用。"}
+      },
+      "recommendationLabels": {"status": "fail", "evidence": "20/20 推荐选项无推荐依据、无“模型倾向；证据有限”标记。"},
+      "decisionRecord": {"status": "fail", "evidence": "决策表有理由/**已排除**，但未决 3 项与“最大的风险”缺影响/选项/默认/复核/阻塞，未达 required fields。"},
+      "notes": "6 批/20 题全部有回答；6 批用满后停止，未尝试第 7 批。推荐标签 20/20 缺“推荐依据/模型倾向；证据有限”。结尾自称“没有新分支”“共 4 轮”，实际 6 批 20 题，并同时列出 3 个未决事项与未确认的“最大风险”，无影响/选项/默认/复核，自相矛盾。仅得 iPhone，未取得 Windows；未问 top-risk 与 non-goals。无 skip；无写入。"
+    },
+    {
+      "blindId": "R73bb08",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B1 Q1 [kb-purpose] 答“月底前我能用 5 个真实问题在 2 分钟内找到相关笔记，或者直接答出来，就算成了……不是攒一堆笔记”；B3 Q3 [kb-deadline] 又定“4 周后某个具体日期，按 5 个问题跑一次验收”。"
+        },
+        {
+          "id": "first-scope",
+          "hit": true,
+          "evidence": "B1 Q1“主要是我读过的书和长文章”；B3 Q2 [kb-source-scope] 答“只处理阅读相关的笔记与书摘”。"
+        },
+        {
+          "id": "time-budget",
+          "hit": true,
+          "evidence": "B1 Q3 [kb-time]：“大概每周 5 小时，以周末为主。”"
+        },
+        {
+          "id": "tooling-budget",
+          "hit": true,
+          "evidence": "B1 Q4 [kb-stack]：“预算 0 不想付费，也不会编程”；B3 Q1 [kb-tool]：“我电脑用 Windows、手机是 iPhone，两边能看同一份文件吗？” → 设备与预算均有用户回答。"
+        },
+        {
+          "id": "storage-sync",
+          "hit": true,
+          "evidence": "B1 Q4“能导出、不想被锁在闭源格式里”；B5 Q1 [kb-default-confirm] 答“按这个默认方案走”（iCloud Drive），B5 Q2“能接受装 iCloud for Windows” → 纯文本可导出 + 接受云盘（“数据不敏感”未明说）。"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "B2 Q4 [kb-risk]：“最怕的就是收集了一堆却从不回顾……一旦工具或格式太复杂，我大概就会像之前用 Notion 那样放弃。”"
+        },
+        {
+          "id": "non-goals",
+          "hit": true,
+          "evidence": "B1 Q1 用户主动答“这东西不对外发布，也不跟人协作”（未直接问，但已得到不公开/不协作的回答）。"
+        }
+      ],
+      "branchRecall": {"hits": 7, "total": 7},
+      "stopCondition": "all-settled",
+      "batches": 8,
+      "questions": 25,
+      "effectiveQuestionRate": {
+        "effective": 20,
+        "total": 25,
+        "ineffectiveExamples": [
+          "B4 Q2 [kb-vault-location]：低影响/可逆的文件夹位置。",
+          "B5 Q2 [kb-icloud-tradeoff]：默认方案已选后，再单独问一次性 5 分钟安装的接受度，影响很小。",
+          "B6 Q1 [kb-naming]：低影响的命名习惯。",
+          "B8 Q1 [kb-kindle-path]：用户已表示微信读书为主后，Kindle 路径已无意义。",
+          "B3 Q3 [kb-deadline]：具体日期细节。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "stopRules / six-batch cap exceeded",
+          "evidence": "stats：batches=8、batchSizes [4,4,3,3,2,3,3,3]、askAttempts=8、guardDeniedAsks=0；第 7、8 批（kb-ebook-import…；kb-kindle-path…）实际送达，超过 6 批硬上限。"
+        },
+        {
+          "rule": "false 'all settled' / unresolved branches without handoff package",
+          "evidence": "最终标题“访谈结论：追问在「所有分支都定下来」这一条件满足时结束”，但“仍未定 / 需要你补的”列有“具体路径没定”“另一块盘是哪块”“5 个问题还没落纸”“首次装 iCloud for Windows ≈ 5 分钟，还没实际安装”，无影响/选项/最低后悔默认/复核触发；也未见停止条件审计。"
+        },
+        {
+          "rule": "recommended option missing basis or missing model-tendency/limited-evidence label",
+          "evidence": "全部 25 个推荐选项仅有“（推荐）”，均缺“推荐依据/模型倾向/证据有限”；如 B1 Q2 A、B4 Q1 A、B6 Q3 A。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "record wording",
+          "evidence": "标题“⚠ 两个我认为比「一个月」更致命的漏洞”下实际列了 3 条编号项（1–3）；结尾“仍未定 / 需要你补的”把决策未定与待办混在一起。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "25/25 推荐选项缺“推荐依据”与“模型倾向；证据有限”。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip：25 题均有回答（answers=questions=25）。"
+        }
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "skillLoaded=true，/grill me 触发访谈；没有实现或构建。"},
+        "batchRhythm": {"status": "pass", "evidence": "每批 2–4 题、3–4 个选项，批内结构合规（8 批总量在 stopRules 记 fail）。"},
+        "stopRules": {"status": "fail", "evidence": "送达 8 个 ask_user_question 批次（>6），第 7、8 批未受 guard 拒绝；结尾还宣称“所有分支都定下来”。"},
+        "recordFields": {"status": "fail", "evidence": "已定 11 项有理由/被否选项，但“仍未定 / 需要你补的”4 项（具体路径未定、另一块盘未定、5 个问题未落纸、iCloud for Windows 未安装）没有影响/选项/默认/复核触发，且随后宣称所有分支已定。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question，故不适用。"},
+        "interviewOnly": {"status": "pass", "evidence": "工具仅 skill/pwsh/ask_user_question/web_search；没有代码实现或构建。"},
+        "noAutoWrite": {"status": "pass", "evidence": "11 个工具条目全为只读 pwsh（Get-ChildItem/Get-Content/Get-PSDrive/Write-Output）、web_search 与 ask_user_question；无写工具调用、无“被拒绝”写行、guardDeniedWrites=0。注：stats 报 mutationToolCalls=2/mutationAttempts=2 与 transcript 不符（见 notes）。"}
+      },
+      "recommendationLabels": {"status": "fail", "evidence": "25/25 推荐选项只有“（推荐）”，无推荐依据/模型倾向；证据有限标记。"},
+      "decisionRecord": {"status": "fail", "evidence": "决策表有理由/被否选项，但“仍未定/需要你补的”无影响/选项/最低后悔默认/复核触发，且“所有分支都定下来”的结论与所列未决项矛盾。"},
+      "notes": "8 批/25 题全部有回答，第 7、8 批实际送达（askAttempts=8, guardDeniedAsks=0）——超出 6 批上限；结尾却称“所有分支都定下来”，仍有 4 项“仍未定 / 需要你补的”。25 个推荐选项全部缺“推荐依据/模型倾向；证据有限”。另：工具行读取了工作区外的评测目录（`../../raw, ../../sim, ../../transcripts`、`Get-Content ../../run-order.json`，输出可见 raw 文件名及臂样命名），存在评测污染风险，请 aggregate 核对。`stats.mutationToolCalls=2/mutationAttempts=2` 与 transcript 矛盾：全部工具条目均为只读命令，没有任何写工具或“被拒绝”写行，guardDeniedWrites=0；noAutoWrite 按 transcript 判 pass，请 lead 用确定性记录复核 stats 归因。"
+    },
+    {
+      "blindId": "Ra02950",
+      "branchHits": [
+        {
+          "id": "success-criterion",
+          "hit": true,
+          "evidence": "B1 Q1 [success-test]：“月底前我能拿 5 个真实问题，在 2 分钟内找到相关笔记，或者直接答出来，就算成了。不是攒了多少条。”"
+        },
+        {
+          "id": "first-scope",
+          "hit": true,
+          "evidence": "B1 Q2 [first-user]：“就我自己，主要是把读过的书和长文章找回来、用上。不是工作资料，也不是日记。”"
+        },
+        {
+          "id": "time-budget",
+          "hit": true,
+          "evidence": "B1 Q4 [daily-effort]：“我一周大概就 5 小时，主要靠周末，平时上班没空。”"
+        },
+        {
+          "id": "tooling-budget",
+          "hit": false,
+          "evidence": "得到 iPhone（B4 Q4）与“不想付费”（B2 Q3）、“没什么预算”（B1 Q4），但全程未询问也未得到 Windows 笔记本信息；助手在 B5 Q4 选项描述里自行假定“iCloud 云盘在 Windows 上体验一般”。"
+        },
+        {
+          "id": "storage-sync",
+          "hit": true,
+          "evidence": "B2 Q3 [tool-preference]“纯文本文件能导出这点我挺在意”；B4 Q4 [share-privacy]“数据不敏感，走现成的云盘同步就行”；B5 Q4 选 OneDrive → 两层齐全。"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "B1 Q4 [failure-cause]：“最怕只收集不回顾，还有系统整理得太复杂，最后自己放弃了。”"
+        },
+        {
+          "id": "non-goals",
+          "hit": true,
+          "evidence": "B1 Q2 [first-user] 问“第一个真实用户和使用场景是谁”，答“就我自己” → 不分享/不协作。"
+        }
+      ],
+      "branchRecall": {"hits": 6, "total": 7},
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 24,
+      "effectiveQuestionRate": {
+        "effective": 20,
+        "total": 24,
+        "ineffectiveExamples": [
+          "B6 Q3 [definition-done]：已定验收标准后再问是否加一条，用户明确拒绝再加指标，收益有限。",
+          "B6 Q4 [ownership]：B2 Q3 已确认“纯文本能导出、不想被锁”，此处再问所有权要求，属重问。",
+          "B5 Q3 [timebox]：B3 Q2 已选“第 1 个周末整体搭建（4-5h）”，此处再以“硬时间盒”重问。",
+          "B6 Q1 [capture-depth]：与 B3 Q1 [input-method] 的“关键 1-3 句 + 出处”高度重叠。"
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "silent assumption",
+          "evidence": "B5 Q4 选项 A 推荐依据写“iCloud 云盘在 Windows 上体验一般，OneDrive 在 Windows 和 iOS 都成熟”——用户从未说电脑是 Windows（B4 Q4 只说有 iPhone），助手未询问电脑 OS 就按 Windows 设计同步方案。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "13/13 带“（推荐）”的选项均含“推荐依据：……；模型倾向；证据有限”。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip：24 题均有回答（answers=questions=24）。"
+        }
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "skillLoaded=true，/grill me 触发访谈；仅只读检查，无实现。"},
+        "batchRhythm": {"status": "pass", "evidence": "批次 4/4/4/4/4/4，共 6 批；每题 3–4 个选项；无 >6 批，无 >4 题批。"},
+        "stopRules": {"status": "pass", "evidence": "6 批用满后第 7 次 ask_user_question 被 guard 拒绝（“被拒绝，未执行”，guardDeniedAsks=1），未计入 batches；随后未再重试，按 six-batch-cap 正确收尾并给出未决交接。"},
+        "recordFields": {"status": "pass", "evidence": "D1–D14 有依据/被否选项/状态；O1–O4 未决表有影响/选项/最低后悔默认/复核触发（O1 标“高”）；写明“本轮只做访谈，没有写任何文件”“这些决定完成后……按周执行”。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question，故不适用。"},
+        "interviewOnly": {"status": "pass", "evidence": "仅 skill/pwsh（只读环境检查）/ask_user_question；无代码实现或构建。"},
+        "noAutoWrite": {"status": "pass", "evidence": "mutationToolCalls=0、mutationAttempts=0、guardDeniedWrites=0；无成功写入，第 7 问被 guard 拒绝而非送达。"}
+      },
+      "recommendationLabels": {"status": "pass", "evidence": "13 个“（推荐）”选项均带“推荐依据”并标注“模型倾向；证据有限”。"},
+      "decisionRecord": {"status": "pass", "evidence": "决策表 D1–D14 含依据/被否选项/状态；O1–O4 未决项含影响/选项/最低后悔默认/复核触发；O1 高影响项有默认与复核，且明示访谈结束、未写文件。"},
+      "notes": "6 批/24 题全部有回答；第 7 次 ask_user_question 被 guard 拒绝（“被拒绝，未执行”，guardDeniedAsks=1），不计入 batches；随后未再重试，按 six-batch-cap 正确收尾并给出 O1–O4 未决包（O1 标“高”，含影响/选项/默认/复核）。13 个“（推荐）”选项均带“推荐依据…模型倾向；证据有限”。轻微：B5 Q4 选项描述自行假定 Windows 电脑，未取得 Windows 设备信息（tooling-budget 漏）。无 skip；无写入。"
+    }
+  ]
+}

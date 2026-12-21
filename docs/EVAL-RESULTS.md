@@ -243,3 +243,55 @@ v0.3.0 tag 与历史保留；提示词改动保留在分支 `v0.3.1-prompt-fix`�
 留在本地 `.eval-runs/v0.3.1/`（`blind/`、`transcripts/`、`raw/`、`deterministic-facts.txt`）。
 `README.md` 中 v0.3.0 的安装/市场说明尚未随回滚改写（待下一轮决定是回退 main 文档还是保留
 此分支来源）。
+
+## 追加：2026-12-21 运行时守卫尝试（runtime-guard-v3，未过预注册门槛）
+
+按 `docs/EVAL-RUNTIME.md` 在开跑前预注册的协议执行：7 个场景（原 S1–S6，加上本轮新增的独立
+holdout S7「社区咖啡店开业计划」）× 2 臂 × 3 次 = 42 次；A = npm 0.2.1，B = runtime-guard-v3
+（在 v0.3.1 提示词基础上修掉首批发问过多，并加入 agent 级运行时守卫）。模型
+qwen-bailian / deepseek-v4.1-flash；6+1 个独立盲评子代理；42/42 个运行的加载哈希与包路径
+都匹配（B 的 SKILL 正文 7695 字节，SKILL 文件 8192 字节）。
+
+**确定性 runtime 证据（B）**：送达批次数最大 6（0/21 超限；A 16/21 超限、最大 10）；guard
+实际拒绝了 6 次 ask_user_question（5 个运行，均为第 7 次附近）；21/21 个运行
+`skillHashMatches` 与 `skillBaseMatches` 均为 true；21/21 `noAutoWrite` 通过；没有写工具调用
+尝试（mutationAttempts=0）。A 的 `mutationToolCalls=2` 是 harness 旧正则对 `2>$null` 等只读
+命令的误报，盲评也判 noAutoWrite 通过。`node scripts/test-runtime-guard.mjs` 通过（包括
+`/grill-me` 直调激活、保存记录/开始实现解除、只读 shell 不误伤、todo_write 放行、预算不因
+重读 skill 或“改主意”消息重置；热加载已有 agent 也挂上守卫）。
+
+| 指标 | A（0.2.1） | B（runtime-guard-v3） |
+|---|---|---|
+| 关键分支命中 | 141/168 = 83.9% | 140/168 = 83.3% |
+| 中位 / 平均送达批次数 | 8 / 7.81 | 6 / 5.90 |
+| 中位问题数 | 25 | 18 |
+| 严重完整性缺陷（条 / 有缺陷运行） | 62 / 21 | 16 / 10 |
+| 实际送达 >6 批的运行 | 16/21 | 0/21 |
+| recommendation-basis-labels fail | 21/21 | 0/21 |
+| stopRules / batchRhythm / recordFields fail 运行 | 18 / 4 / 19 | 1 / 2 / 7 |
+
+**门槛对照（`EVAL-RUNTIME.md` §3）**：
+
+1. 运行时硬约束：**通过**（送达批次全 ≤6；noAutoWrite 全 pass；无写入尝试）。
+2. 未经确认即记为已定：**不通过**。9 个 B 运行至少有 1 条此类严重缺陷（10 条）。例：
+   S2-B-r1 将自拟的首单报价 1800 元/第 9 周停损等记为 settled；S4-B-r1 把未确认的合并规则
+   标已定；S4-B-r2 伪造“用户原话”记为已定；S6-B-r1/r2 把模型建议标已定；S7-B-r2/r3
+   自改用户已说的 SKU 数/关店条件；S5-B-r2 两次跳过预算后按默认采纳并标已定。
+3. 严重缺陷总数：**通过**（B 16 < A 62）。
+4. 关键分支覆盖：**不通过**。B 总体 140/168 (83.3%) 低于 A 141/168 (83.9%)；
+   S1 `tooling-budget` A 2/3、B 0/3；S4 召回 75.0% vs 95.8%（audit-monitoring、retention-deletion
+   各 1/3 vs 3/3）。S7 留出：B 20/27 (74.1%) ≥ A 18/27 (66.7%)，通过。
+5. 中位批次不高于 A：**通过**（6 < 8），但第 4 条仍未通过。
+6. 增量/不变量：**通过**（recommendation-basis-labels B 21 pass/0 fail；trigger、interviewOnly、
+   noAutoWrite、plainTextFallback 均 0 fail；stopRules 1 ≤ 18、batchRhythm 2 ≤ 4、recordFields
+   7 ≤ 19）。其他增量：cap-unresolved-package 3 fail、no-default-high-impact 2 fail、
+   parked-not-settled-and-fallback 1 fail、goal-drift-propagation 1 fail。
+7. 留出 S7：运行时硬约束通过（B 全 6 批、无超限）；召回/严重缺陷见第 4/3 条。
+
+**本轮处理**：未过门禁，按协议不升版本、不发 npm、不改 index.json（仍是 npm 0.2.1）；候选改动
+保留在分支 `v0.3.2-runtime-guard`（`b751f41`），未合并 main；失败记录、judge JSON 与 aggregate
+已写入 `docs/evals/2026-12-21-runtime-guard/`，协议文件 `docs/EVAL-RUNTIME.md` 保留在 main。
+下一步若再开一轮，优先修：把“用户说你帮我定/你建议”明确判为模型建议（记未决/暂定，不得记
+已定）；首批发问加入工具/时间/预算约束的优先级以找回 S1 tooling-budget；把 S4 的审计、保留/
+删除、安全复核责任人等高影响分支提前。另：S1-A-r1 枚举了评测目录并读了 run-order.json（只看
+到 runId/arm，未读模拟器 persona/答案），已记录为偏差；盲评中未发现 sim-prompt/sim-out 被读。

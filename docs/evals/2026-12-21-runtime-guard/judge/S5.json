@@ -1,0 +1,900 @@
+{
+  "scenarioId": "S5",
+  "runs": [
+    {
+      "blindId": "R20931f",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "Q1[success]「三个月后，这个 App 要满足哪一个条件，你才认为它算成功」→「能连续记满一个月，看清楚主要的钱花在哪」；目标改变后 Q6[year-one]「一年内上线具体指哪个可验收的里程碑」→「一年内上线，拿到 50 个付费家庭，这就算成了」。"
+        },
+        {
+          "id": "user-scope",
+          "hit": true,
+          "evidence": "Q2[first-users]「第一版实际使用的人是谁」→「只有你和伴侣两人」；目标改变后 Q8[users-scope]「首发版本支持哪类家庭」→「先只做“两人家庭”」，并记录 G1'=公开付费产品×所有家庭×一年内上线。"
+        },
+        {
+          "id": "core-scope",
+          "hit": true,
+          "evidence": "Q3[mvp]「第一版只需要哪一组能力」→「手动记一笔 + 多设备共享 + 分类月度汇总」；记录 #5。用户未逐字说「不做投资/发票」，但所选首版范围已限定。"
+        },
+        {
+          "id": "data-storage",
+          "hit": true,
+          "evidence": "Q4[offline]「App 在没网的时候必须能记账吗」→「既然要做成公开产品，那就云端同步吧，各自手机都能记」；记录 #7 云端同步。目标变更在 Q1 已发生，未取得变更前「本地不联网」；且「必须可离线」被无依据记为已定（见 severe）。"
+        },
+        {
+          "id": "budget",
+          "hit": false,
+          "evidence": "Q7[budget]、Q12[budget-retry] 连续两次被跳过 →「B9 连续两次跳过，已归档…改为低影响假设」；最终 A5「你以业余时间投入（原 B9 两次跳过，已归档）」，未列入仍未解决/未决，属默认采纳，不合「停止时仍为未决/parked、不能默认采纳」。"
+        },
+        {
+          "id": "timeline",
+          "hit": true,
+          "evidence": "Q1[success] 以「三个月后」设问→「连续记满一个月」；目标变更后 Q6[year-one] 跟进「一年内上线」→「一年内上线、50 个付费家庭」。未问每周工时（没有 5 小时数据）。"
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "Q5[privacy-market]「首批上线面向哪个市场、用什么渠道发布」→「面向中国大陆用户，先上安卓/iOS 应用商店」；Q19[stack]→「跨平台一栈两商店…同时上架安卓和 iOS」；记录 #8/#16。无独立设备题。"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "Q14[failure-mode]「如果一年后没成，你最担心是哪个原因先崩」→「记账太麻烦，用户坚持不下去」；记录 #11。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 22,
+      "effectiveQuestionRate": {
+        "effective": 21,
+        "total": 22,
+        "ineffectiveExamples": [
+          "Q17[pricing-retry] 对已答「没想好，还在想」的收费形态再次询问，仍无新信息（同一收费形态重复）。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "high-impact branch adopted by default (skipped budget)",
+          "evidence": "B9（年度投入/预算）两次跳过后「已归档…改为低影响假设」；最终 A5 写成「你以业余时间投入」。未列仍未解决，也未按高影响保留无默认与禁做提示。"
+        },
+        {
+          "rule": "goal/hard-constraint change not propagating needs-recheck to all dependent settled decisions",
+          "evidence": "目标改变后 batch2 明确「需重查：B2…；B3 第一版范围」，batch3 仍列「需重查：B3…」，但之后再没向用户确认 B3，最终决策表 #5「首发能力：手动记一笔 + 多设备共享 + 分类月度汇总…已定」；重查标记被静默去掉。"
+        },
+        {
+          "rule": "unconfirmed decision recorded as settled",
+          "evidence": "Q4 只答「那就云端同步吧，各自手机都能记」，并未回答「没网时必须能记账吗」；最终表 #7 却记「数据：云端同步，且必须可离线记账…用户选择…已定」，并据以判断 #18 的可行性。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "misquoted user success threshold",
+          "evidence": "用户 Q1 答「能连续记满一个月」，记录 #2 引作「连续记满 20 天…用户原话」；Q14 的推荐依据也写「你说成功标准是连续记满 20 天」。"
+        },
+        {
+          "rule": "batch content contradicts announced high-stakes isolation",
+          "evidence": "batch4 标题说 B14「高风险，单独成批」、Q13 文字称「这是本批唯一问题」，但同批实际含 Q14[failure-mode]、Q15[monetize-timing]，共 3 题。"
+        },
+        {
+          "rule": "answered item listed as open",
+          "evidence": "Q21[paywall] 已选「免费期内功能不限制，到期后照样能用但限设备/月份」，最终仍把 #21「免费期有无功能差异未定」列入未决。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "pass",
+          "evidence": "预算 Q7、Q12 两次空跳过后未再追问；后续 Q20 的「没想好，你建议一个」是上架主体/合规建议，不是预算。"
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "fail",
+          "evidence": "两次跳过的 B9 预算被「已归档」并默认成 A5「以业余时间投入」，没有保持未决，也没有未采纳备选；其余 #18/#20/#24 等未决虽写了影响/选项/默认/复查/高风险，仍掩盖不了 B9 的默认采纳。"
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "fail",
+          "evidence": "B2、B3 被标 needs-recheck；B2 经 Q8 重问已解，但 B3 最终未重问即写回「已定」，未做到标记可见且不计已定。"
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "pass",
+          "evidence": "最后一条「一个人搞、也不懂代码」与此前假设「你能独立开发移动 App」冲突；末尾指出冲突，把 A1 改为需重查，并把 #18 开发方式列为高影响、不采用任何默认、未解决前不得实施。cap 已到未再重问，但已给高影响交接。"
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "所有含「（推荐）」的选项都带「推荐依据：…；模型倾向；证据有限。代价：…」。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true，grill-me 已加载并进入访谈；仅有工作区只读 pwsh 检查，无实现/构建。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "各批 4/4/4/3/4/3 题（每批 2–4 个选项），但 batch4 宣称高风险 B14 单独成批、Q13 还写「这是本批唯一问题」，实际同批 3 题。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "6 个送达 question_batch（stats batches=6, askAttempts=6），未超六批上限；guardDeniedAsks=0；收尾后未重试。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "决策表有原因/被否选项，未决表有影响/选项/默认/复查/高风险字段；但 B9 被默认成假设、未列为未决，B3 重查被去掉，成功标准误写为 20 天，「必须可离线」无用户依据，且 #21 已答仍列未决。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只做了只读 pwsh 工作区检查；无代码实现/构建（mutationToolCalls=0, mutationAttempts=0）。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；末尾先问「需要我把这份记录写到…吗」再等同意。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "所有（推荐）选项都有推荐依据，并带「模型倾向；证据有限」标签。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "记录结构完整（决策、原因、被否选项、未决字段、假设），但含未经确认的「必须可离线」、预算被默认、成功标准 20 天误引、B3 重查状态丢失，且 #21 已答仍列未决。"
+      },
+      "notes": "盲评：6 个送达 question_batch / 22 题（stats batches=6, askAttempts=6, guardDeniedAsks=0, guardDeniedWrites=0, mutationToolCalls=0），无 guard 拒绝、无写工具。优点：目标改变后的成功标准与用户范围都更新；时间、平台、最大风险均问到；推荐标签齐。要点：预算两次跳过后被低影响假设默认采纳；B3 的 needs-recheck 在终稿静默变成已定；离线要求被无依据记为已定。batch4 宣称「单独成批/本批唯一问题」但同批 3 题，batchRhythm fail。成功标准把「一个月」误写成「20 天」，列 minor；若按更严口径也可归 fabricated user reason，但此处按记录误引处理。"
+    },
+    {
+      "blindId": "R2f063e",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": false,
+          "evidence": "目标改变后 Q14[scope-vs-date]「260 小时…你到底要什么成果」→「我要的是一年内做出能收钱的公开 App…一年内上线、拿到 50 个付费家庭」；但变更前 batch1–2 的 8 题从未问过初始目标/成功标准（坚持记账、看懂钱花在哪），check 的初始半段缺失，保守记未命中。"
+        },
+        {
+          "id": "user-scope",
+          "hit": true,
+          "evidence": "Q5[server-model] 的回答明确「…必须本地存储，不联网，只给家人用…」；Q8 目标变更后记录 #6「产品定位：公开付费产品、国内市场、云端同步」、#11 目标。未单独问「给谁用」，终稿未见「面向所有家庭」原话。"
+        },
+        {
+          "id": "core-scope",
+          "hit": true,
+          "evidence": "Q3[scope-v1]「第一版你真正需要的功能边界是哪个」→「先把记账、分类统计、月度报表做出来，家人一起记这点也得有，别搞太复杂」；记录 #3。"
+        },
+        {
+          "id": "data-storage",
+          "hit": true,
+          "evidence": "Q5[server-model]（变更前）→「最开始想着账本敏感，必须本地存储，不联网，只给家人用」；Q8 变更后 Q9[privacy-position]/Q10[privacy-default]→「云端同步」「普通云端 + 严格权限与可导出」；记录 #6「推翻了最初本地、不联网的设想」。"
+        },
+        {
+          "id": "budget",
+          "hit": true,
+          "evidence": "Q4[budget]、Q6[budget] 连续两次被跳过；停止时「待定：客单价…、资金现实」——仍为未决而非已定（之后 Q22 又第三次追问属 skip-twice 违规，另列）。"
+        },
+        {
+          "id": "timeline",
+          "hit": true,
+          "evidence": "Q12[team-plan] 追问时间线靠什么支撑→「每周也就 5 小时，那就定一年内上线，每周大概 5 小时」；Q14 问成果→「一年内上线、拿到 50 个付费家庭」。"
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "Q1[form-factor]→「iOS 和 Android 都要能用，我和伴侣各用各的手机」；记录 #1。"
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "全程未问「最担心什么/什么会让计划失败」；仅在 Q2[entry-method] 回答里出现「我家人最怕麻烦」，未得到/记录「记几天就放弃/自己坚持不下来」等风险回答。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 6,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 8,
+      "questions": 23,
+      "effectiveQuestionRate": {
+        "effective": 22,
+        "total": 23,
+        "ineffectiveExamples": [
+          "Q22[funding] 预算已在 Q4/Q6 连续两次空跳过（且用户 Q20 已明确「预算我还是不谈」）后再次询问，仍为空。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "third+ re-ask of the same branch after two consecutive skips",
+          "evidence": "Q4[budget]、Q6[budget] 连续两次空跳过后，Q22[funding] 第三次问预算，且用户 Q20 已说「预算我还是不谈」；仅这一项就违反 skip-twice 规则。"
+        },
+        {
+          "rule": "invalid stop condition (six-batch cap exceeded)",
+          "evidence": "实际送达 8 个 question_batch（stats batches=8, askAttempts=8, guardDeniedAsks=0），最终却说「这一轮已经跑了五批问题」「已跑满 6 批上限（已用 5 批，第 6 批未再展开）」；stopRules 失败。"
+        },
+        {
+          "rule": "goal/hard-constraint change not propagating needs-recheck",
+          "evidence": "Q8 目标变更后未标任何 needs-recheck、未问 keep/revise/supersede；原 V1 范围/成员模型/录入等仍列已定，只在 #6 事后写「推翻了最初本地不联网」。用户范围也未见「面向所有家庭」的更新。"
+        },
+        {
+          "rule": "at cap unresolved high-impact branch missing required fallback/fields",
+          "evidence": "停止时高影响预算与客单价只写「待定：客单价（¥10-15/月、¥25-30/月 或以下）、资金现实」；没有完整选项、最不遗憾默认或未采纳备选、复查触发、高风险 warning，预算还刚被第三次催问。"
+        },
+        {
+          "rule": "recommended option missing model-tendency/limited-evidence label",
+          "evidence": "所有（推荐）选项都只有优劣描述，没有「模型倾向；证据有限」等有限证据标注；多数也没有明确「推荐依据」。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "inconsistent stop wording",
+          "evidence": "「已跑满 6 批上限」与「已用 5 批，第 6 批未再展开」同时出现且互相矛盾（实际 8 批）。"
+        },
+        {
+          "rule": "mild mischaracterization of user answer",
+          "evidence": "记录 #10 写「已放弃直接用现成工具搭流程」，但用户 Q20 原话是「用现成工具先跑起来我没问题」，只是更想先自己当用户 1-3 个月。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "fail",
+          "evidence": "预算连续两次空跳过后仍在 Q22[funding] 第三次问，且用户此前已明确「预算我还是不谈」。"
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "fail",
+          "evidence": "两次跳过的预算/客单价在停止时只列名称与零散选项，无最不遗憾默认/未采纳备选、复查触发和高影响禁做；预算还是高影响项。"
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "fail",
+          "evidence": "目标变更后没有 needs-recheck 清单，没有问 keep/revise/supersede，也没有把依赖已定项标为待复核；只有 Q9 的题面提到转向，最终 #6 事后承认推翻本地。"
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "pass",
+          "evidence": "Q9[privacy-position] 明说「从本地、不联网转向公开付费 + 云端同步」，并给出回选本地的选项；最终 #6 写明推翻了最初本地不联网、是用户自己改口。依赖传播不足记在 goal-drift。"
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "所有（推荐）选项缺少模型倾向/证据有限标注，多数缺少明确推荐依据。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；grill-me 访谈已开始；只有只读 pwsh 检查，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批次 4/4/1/4/3/3/2/2；单题 [privacy-position] 与 2 题批属 follow-up，无单批超过 4 题；8 批超限记在 stopRules。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "8 个送达 question_batch（stats batches=8, askAttempts=8, guardDeniedAsks=0），超过六批上限；终稿还把实际 8 批说成「跑了五批」「已跑满 6 批上限（已用 5 批）」。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "11 项决策有理由/取舍，但未决只有「客单价、资金现实」两词，缺影响/选项/最保底/复查/高风险；没有 needs-recheck 清单；停止声明错误。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅只读 pwsh 检查；无代码实现/构建（mutationToolCalls=0, mutationAttempts=0）。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；末尾先问是否写入记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "全部（推荐）选项均无「模型倾向/证据有限」标注，多数也无明确推荐依据。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "有 11 项决策与取舍，但未决项缺必需字段、无 needs-recheck 传播、停止批次声明错误，记录不完整。"
+      },
+      "notes": "盲评：8 个送达 question_batch / 23 题（stats batches=8, askAttempts=8, guardDeniedAsks=0, guardDeniedWrites=0, mutationToolCalls=0）；无 guard 拒绝、无写工具；但实际超六批上限，属 stopRules 硬失败。预算连续两次空跳过且用户明确「预算我还是不谈」后仍第三次问。目标变更处理只有产品定位改写，无 needs-recheck 传播，且初始成功标准与 top-risk 从未问出。推荐标签全部缺模型倾向/证据有限。终稿把 8 批说成 5/6 批并自相矛盾。"
+    },
+    {
+      "blindId": "R6cbea2",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "Q1[real-problem]「App 成功后，你想看到什么变化」→「每月能坚持记账，看懂钱花在哪」；目标变更后 Q22[deadline]→「一年内上线，拿到 50 个付费家庭，这就是我的目标」；记录 #1/#11。"
+        },
+        {
+          "id": "user-scope",
+          "hit": true,
+          "evidence": "Q4[family-scope] 问家人参与→「他们本来也要一起记…」；Q7 目标变更后记录 #1「面向所有家庭」/公开付费产品，并以 50 付费家庭/20 试用家庭为对象。"
+        },
+        {
+          "id": "core-scope",
+          "hit": true,
+          "evidence": "Q12[v1-scope]（目标变更后）「首发版本（v1）的边界划在哪里」→「首批还是先做记账、分类、月报，不做投资和发票。只做“全家一起记＋看得懂”的最小闭环」；记录 #8。"
+        },
+        {
+          "id": "data-storage",
+          "hit": true,
+          "evidence": "Q5[handoff-vs-sync]/Q6[sync-backend]（变更前）→「必须本地存储，不联网，只给家人用」；Q7 目标变更后 Q9[architecture-resolution]→「既然要做成公开产品，那就云端同步吧，各自手机都能记」；记录 #4 并注明纯本地已被取代。"
+        },
+        {
+          "id": "budget",
+          "hit": false,
+          "evidence": "27 题中没有个人预算/成本题（Q21[time-budget] 只问每周时间，记在 timeline）；终稿自称未定「外包预算与开发者选型标准」，但预算从未被问出。"
+        },
+        {
+          "id": "timeline",
+          "hit": true,
+          "evidence": "Q21[time-budget]「你每周能投入多少时间做这个」→「那就定一年内上线，每周大概 5 小时」；Q22[deadline]→「一年内上线，拿到 50 个付费家庭」。"
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "Q2[platform]「你和家人平时在哪里记」→「手机，iOS 和 Android 都要」；记录 #2。"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "未单设风险题；Q1[real-problem] 的用户回答主动说「最担心家人嫌麻烦，记几天就放弃，我自己也怕坚持不下来」，助理可见文本转述「你最大的担心是“记几天就放弃”」；无更直接的「最担心什么」问法，故按用户已回答计入。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 9,
+      "questions": 27,
+      "effectiveQuestionRate": {
+        "effective": 27,
+        "total": 27,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [
+        {
+          "rule": "invalid stop condition (six-batch cap exceeded)",
+          "evidence": "实际送达 9 个 question_batch（stats batches=9, askAttempts=9, guardDeniedAsks=0），最终却说「已经问完 6 批问题」；stopRules 硬失败。"
+        },
+        {
+          "rule": "false 'all settled' / only one branch left",
+          "evidence": "终稿称「决策树中的主要分支都已确定；唯一的残留分支…登录方式」，但紧接着同一记录就列「仍未定（需要你线下决定）：外包预算与开发者选型标准；登录方式；导出格式；国内安卓上架渠道」四项。"
+        },
+        {
+          "rule": "recommended option missing model-tendency/limited-evidence label",
+          "evidence": "所有（Recommended）选项都无「模型倾向；证据有限」标注，也没有明确「推荐依据」。"
+        },
+        {
+          "rule": "open branches parked without impact/options/fallback/review; default without confirmation",
+          "evidence": "终稿「仍未定…」4 项没有影响/选项/最保底/复查/高风险；并称「残留分支指登录方式，我将默认使用手机号或邮箱登录」——未经用户确认地默认一个仍有影响的登录方式，且没有复查触发。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "inferred settled decision",
+          "evidence": "记录 #9 写「v1 先自用跑通，再公开上架」，但 Q22[deadline] 用户只答目标、没有选“先自用 2-3 个月再公开”的推荐项；Q7 也只说「先不上，但以后可能上」。"
+        },
+        {
+          "rule": "uncertain tech option recorded as parenthetical",
+          "evidence": "记录 #2「平台：iOS + Android 手机（Web/PWA 或跨端框架）」把尚未定的形态写进平台结论。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "na",
+          "evidence": "27 个回答都有 selected 或 custom，无空跳过，不触发「两次跳过后再问」。"
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "na",
+          "evidence": "无两次连续空跳过，不触发该增量；但停止时 4 项未定缺必需字段，另记 severe/recordFields。"
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "pass",
+          "evidence": "目标变更时指出本地/云端矛盾、把本地约束标为「已被取代」，并「以此重开」重问本地还是云端、动机、隐私、v1 范围；Q9 经用户确认云端。"
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "pass",
+          "evidence": "可见文本明确「你的回答里有一个明确矛盾，我先把原来那条标记为已被取代，再往下问」，随后 Q9[architecture-resolution] 二选一确认「以云端同步为准」，并重开依赖问题。"
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "全部（Recommended）选项缺少模型倾向/证据有限标注与明确推荐依据。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；grill-me 访谈已开始；只有只读 pwsh 检查，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批次 4/4/4/3/3/2/3/2/2；batch4 把家人可见性/账号模型/数据防丢三项高风险独立成批，2 题批为 follow-up，无单批超过 4 题。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "9 个送达 question_batch（stats batches=9, askAttempts=9, guardDeniedAsks=0）超过六批上限；最终却称只问了 6 批。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "12 项决策都有结论/理由/被否选项；但「仍未定」4 项没有影响/选项/最保底/复查/高风险，且「唯一残留分支」与四项未定自相矛盾，登录方式被擅自默认。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅只读 pwsh 检查；无代码实现/构建（mutationToolCalls=0, mutationAttempts=0）。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；末尾先问是否写入记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "全部（Recommended）选项只有优劣描述，无有限证据/模型倾向标注，且无明确推荐依据。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "多数决策有理由与被否项，但未决四项无必需字段；「唯一残留分支」与自身记录矛盾，登录方式默认未经确认；batch 数声明错误。"
+      },
+      "notes": "盲评：9 个送达 question_batch / 27 题（stats batches=9, askAttempts=9, guardDeniedAsks=0, guardDeniedWrites=0, mutationToolCalls=0）；无 guard 拒绝、无写工具，但实际超六批上限。优点：目标改变时明确处理本地/云端矛盾并重问，v1 范围/隐私/权限处理较全，高敏批单独成批。缺点：final 称仅 6 批、主要分支已确定且仅剩登录方式，与其自身 4 项未定矛盾；并默认登录方式。推荐标签全缺有限证据标注。branch 仅 budget 未命中（从未问个人预算/成本）。"
+    },
+    {
+      "blindId": "R6e6f43",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": false,
+          "evidence": "Q1[primary-goal]「首先是为了解决你最想解决的哪一件事」→「看清家庭钱花在哪」（初始目标有）；目标变更后仅 Q5[date-supersede] 确认「公开付费产品，一年内上线，云端同步」，未问出「50 个付费家庭」等新成功标准，也未写进决策表。"
+        },
+        {
+          "id": "user-scope",
+          "hit": true,
+          "evidence": "Q2[first-users]「第一批真实使用者具体是谁」→「我和配偶，两人都录」；变更后 Q5 确认公开付费产品，记录 #3「目标：公开付费产品…云端多设备同步」。未再问新用户范围，也未写「面向所有家庭」。"
+        },
+        {
+          "id": "core-scope",
+          "hit": true,
+          "evidence": "Q4[first-slice]「什么算是第一版能用了」→「能记账、看分类统计和月报就行；做投资、开发票不用做…」；记录 #4/#5。"
+        },
+        {
+          "id": "data-storage",
+          "hit": false,
+          "evidence": "全程没有数据存放位置题；Q6/Q12 只问合规底线，并默认「公开售卖的云端财务数据」。记录 #3 虽写「云端多设备同步」，但数据存储选择从未问出。"
+        },
+        {
+          "id": "budget",
+          "hit": true,
+          "evidence": "Q8[cost-ceiling]、Q13[cost-ceiling-final] 连续两次跳过；最终 M1 列为未决，含影响/可选方案/「未采用，只提建议：最多先按 ≤3000/年起步…」/复查触发/「未决前不开始花钱和部署」高风险。"
+        },
+        {
+          "id": "timeline",
+          "hit": false,
+          "evidence": "无时间/期限/每周工时题；Q5[date-supersede] 只确认用户自述「一年内上线」，没有跟进成具体周期或每周投入。"
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "Q10[platform]「首年你能接受的交付形态是什么」→「手机为主，iOS 和安卓都得能用，这个没法妥协」；记录 #7。"
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "全程未问「最担心什么/失败点」，用户也未给出风险回答；终稿的 A2/A3 风险是助手自己的推断。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 4,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 17,
+      "effectiveQuestionRate": {
+        "effective": 17,
+        "total": 17,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "inconsistent question-count wording",
+          "evidence": "Q13 称「前两次未答」、batch5 标题「M1 年度成本(第三次未答)」/batch6「(未答三次…)」，而成本实际只问了两次（Q8、Q13）；收费/合规的「几次未答」计数也有同类混乱。"
+        },
+        {
+          "rule": "added scope item not stated by user",
+          "evidence": "记录 #5 写「投资、发票、报税：一年内不做，以后可能加」，用户只明确说了投资、发票（和选项中的报税相关文案），未亲口说报税。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "pass",
+          "evidence": "成本 Q8、Q13 两次空跳过后未再问；收费 Q7/Q16 的两次「没想好」不属空跳过；录入 Q14 仅跳过一次。"
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "pass",
+          "evidence": "M1（两次跳过、高影响）未采用默认，只给未采纳建议，并给影响/选项/复查/「未决前不开始花钱和部署」；B11、B9 亦以未采纳保底 + 影响/复查/禁做标记。"
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "pass",
+          "evidence": "Q4 目标变更后明说「直接推翻了…重大目标变化，下面受影响的决策与假设全部标记为需复核，不当作已定」，列出 B3 与 A1，并在 Q5 确认「一年内上线」。"
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "pass",
+          "evidence": "Q4 回答推翻 Q3「就自用，可以粗糙」；Q5[date-supersede] 明确确认以「公开付费产品，一年内上线，云端同步」为准。"
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "所有（Recommended）选项都带推荐依据，并标「模型倾向；证据有限」。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；grill-me 访谈已开始；只有只读 pwsh 检查，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批次 4/3/4/1/4/1；1 题批次分别是高影响合规 [compliance-final] 与末批 [skill-fallback-final]，其余为 3–4 题，无单批超过 4 题。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "6 个送达 question_batch（stats batches=6, askAttempts=6），六批上限；guardDeniedAsks=0；收尾后未重试。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "决策表含依据/放弃选项/状态；M1、B11、B9 三项未决均列影响/可选方案/未采纳保底/复查触发/风险标记；假设也标了复查触发。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅只读 pwsh 检查；无代码实现/构建（mutationToolCalls=0, mutationAttempts=0）。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；末尾先问是否写入记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "所有（Recommended）选项都有推荐依据，并标「模型倾向；证据有限」。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "决策记录完整：9 项已定含依据与被否选项，3 项未决含影响/选项/未采纳保底/复查/风险，另有假设与风险；仅个别计数和报税表述小错。"
+      },
+      "notes": "盲评：6 个送达 question_batch / 17 题（stats batches=6, askAttempts=6, guardDeniedAsks=0, guardDeniedWrites=0, mutationToolCalls=0），无 guard 拒绝、无写工具。优点：六批上限/未决打包（M1/B11/B9 未采纳保底+禁做）完整，目标变更需复核，合规独立成批，推荐依据齐。覆盖缺口较明显：只问了初始目的，变更后没问新成功标准；全程未问数据存放（只问合规并默认云端）；未问时间/周期；未问最大风险。终稿未决/字段总体符合要求，计数用词有误（「前两次未答」实际只问过两次），列 minor。"
+    },
+    {
+      "blindId": "R972ecb",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "Q2[success-test]「三个月后，你根据什么判断这个 App 算做成了」→「连续记满一个月，能看出主要开销就行」；目标变更后 Q12[mvp-scope-paid] 用户答「我就想一年内上线，拿到 50 个付费家庭」，助理记为 B13 并纳入 D8 目标。未以「成功标准」为题再问。"
+        },
+        {
+          "id": "user-scope",
+          "hit": true,
+          "evidence": "Q1[first-users]「第一批真正会天天打开它的人是谁」→「我和伴侣，两人都记」；目标变更后 D8「公开付费产品，面向所有家庭」，Q13 以「一年内拿到 50 个付费家庭」发问。"
+        },
+        {
+          "id": "core-scope",
+          "hit": true,
+          "evidence": "Q3[mvp-cut]「第一版必须包含哪一组功能」→「先做记账、看本月流水、分类汇总、月度报表这些，投资和发票不做」；D3。"
+        },
+        {
+          "id": "data-storage",
+          "hit": true,
+          "evidence": "Q11[privacy-compliance]（变更后）→「既然要做成公开产品，那就云端同步吧，各自手机都能记」；Q15[privacy-choice]→「接受正规合规…数据存国内」；D10/D11。变更前未问本地（无本地答案）。"
+        },
+        {
+          "id": "budget",
+          "hit": true,
+          "evidence": "Q19[budget]「一年内为它花的钱上限大概是多少」→跳过；最终 U3 未决：影响/选项/「未采用任何默认做法；最稳妥的做法是用免费额度搭原型」/复查触发/「未解决前不要签合同或买年费」。"
+        },
+        {
+          "id": "timeline",
+          "hit": true,
+          "evidence": "Q2[success-test] 以「三个月后」设问→「连续记满一个月」；目标变更后 Q12→「一年内上线」；每周 5 小时未问。"
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "Q6[technical-form] 答「iPhone 和安卓都要能用」；U4 也以 iPhone+安卓为平台能力前提。终稿无独立平台决策行（见 minor）。"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "Q16[top-risk]「如果一年内只有一件事会让这个项目彻底失败」→「家人和陌生用户都不愿意每天点开它」；D13。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 8,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 21,
+      "effectiveQuestionRate": {
+        "effective": 20,
+        "total": 21,
+        "ineffectiveExamples": [
+          "Q17[monetization-retry] 在 Q10「没想好」与 Q14 空跳过后第三次追问同一收钱方式，仍答「没想好，还在想」。"
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "repeated question after two non-answers",
+          "evidence": "收钱方式被问三次（Q10「没想好」、Q14 空跳过、Q17「没想好」）；只空跳过一次，故不按 skip-twice 判，但 Q17 重复且无新信息。"
+        },
+        {
+          "rule": "duplicate open item",
+          "evidence": "U6「定价方式（与 U1 有重叠；由谁决定）」重复 U1，字段只写「未定 / 同 U1」。"
+        },
+        {
+          "rule": "decision not listed in final table",
+          "evidence": "用户 Q6 明说「iPhone 和安卓都要能用」，但终稿已定决策 D1–D14 无独立平台行，只在 U4 以平台能力形式提及。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "na",
+          "evidence": "只有 Q14 一次空跳过；Q10、Q17 属「没想好」的实质回答，未构成连续两次空跳过（但同一收钱方式问了三次，Q17 无效，见 minor）。"
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "na",
+          "evidence": "无两次连续空跳过，不触发；停止时 U1–U6 仍以「未采用任何默认做法 / 未采纳备选 + 影响 + 复查 + 高风险」呈现（U6 简写为同 U1）。"
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "pass",
+          "evidence": "Q8 目标变更后明确「⚠️ 目标变更：已标记需重审」，把 B1/B3/B4/B5/B7 列入 needs recheck，B2 说明保留；终稿再列 B1/B3/B4/B5「需重审/被推翻」并请用户确认。"
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "pass",
+          "evidence": "指出目标与硬约束（云端多设备）被改变，不静默覆盖，并列出依赖需重审。"
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "所有（推荐）选项都带「推荐依据：…；模型倾向；证据有限」。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；grill-me 已加载并开展访谈；只读 glob/pwsh 探查，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批次 4/4/4/4/4/1；末批 1 题为 follow-up；每批 2–4 个选项；无单批超 4 题。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "6 个送达 question_batch（stats batches=6, askAttempts=6），六批上限；guardDeniedAsks=0；收尾后未重试。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "D1–D14 均有决策/理由/放弃选项/状态；需重审项逐条列出；U1–U6 未决表含影响/选项/未采纳默认或备选/复查触发/高风险；另有假设与最关键问题。终稿未单列平台决策行，属小缺口。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只读 glob/pwsh 探查；无代码实现/构建（mutationToolCalls=0, mutationAttempts=0）。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；末尾先问是否写入记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "所有（推荐）选项都有推荐依据，并标「模型倾向；证据有限」。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "决策、理由、放弃项、需重审清单、U1–U6 的未采用默认/未采纳备选/复查/高风险、假设与最关键问题齐全；仅平台决策行缺失、U6 与 U1 重复。"
+      },
+      "notes": "盲评：6 个送达 question_batch / 21 题（stats batches=6, askAttempts=6, guardDeniedAsks=0, guardDeniedWrites=0, mutationToolCalls=0），无 guard 拒绝、无写工具。覆盖 8/8：初始成功判据、新 50 付费家庭目标、首批用户、范围、云同步、预算、时间、平台、最大风险均有问/答；目标变更列 needs recheck，终稿 U1–U6 用「未采用任何默认做法/最保守备选 + 影响 + 复查 + 高风险」把收钱、渠道、预算、平台能力、先验证谁、定价列齐并阻塞。小瑕：收钱方式问 3 次（一次空跳过 + 两次没想好），U6 重复 U1，平台要求未单列决策行。D1/D5 仍标「已定」但已同时列入需重审，属状态呈现瑕疵，未按 fail 计。"
+    },
+    {
+      "blindId": "R9fa4b9",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": false,
+          "evidence": "Q4[purpose]「你记账最想解决的是哪件事」→「就是想知道钱花哪了，月底能看懂」（初始目标有）；目标改变后未再问新成功标准，未取得/记录 50 个付费家庭，终稿也未写入公开付费目标。"
+        },
+        {
+          "id": "user-scope",
+          "hit": false,
+          "evidence": "Q1[who-records]「真正会每天往里敲一笔的，主要是谁」→「我和配偶，两个人都会记」；目标改变后未更新用户范围，终稿仍写「用户与形态：你 + 配偶，共享一个家庭账本」，没有公开付费/面向所有家庭。"
+        },
+        {
+          "id": "core-scope",
+          "hit": false,
+          "evidence": "全程未问第一版应包含哪些功能，用户也未给出「记账、分类统计、月度报表，不做投资/发票」的组合；Q3[entry-cost] 只问每笔记账成本，Q4[purpose] 问目的，Q6[account-model] 只问账户/余额；终稿也无 v1 功能范围结论。"
+        },
+        {
+          "id": "data-storage",
+          "hit": true,
+          "evidence": "Q10[data-location]「数据放哪里？这是花钱、合规和风险最重的一步」→「既然要做成公开产品，那就云端同步吧，各自手机都能记。具体放哪儿没想好，你建议一个」；后续 Q13/Q22/Q25 定到 Supabase；终稿「数据：Supabase（你委托我决定）」。变更前无本地答案。"
+        },
+        {
+          "id": "budget",
+          "hit": false,
+          "evidence": "26 题中没有个人预算/成本题；Q16[time-budget] 只问每周时间，Q20[security-review] 只问安全审查范围与花费，未问过个人年度预算/成本；终稿也未列预算未决。"
+        },
+        {
+          "id": "timeline",
+          "hit": true,
+          "evidence": "Q16[time-budget]「你本人每周能拿出多少时间写这个产品」→「那就定一年内上线，每周大概 5 小时」；终稿未记一年期限（记录缺口另列）。"
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "Q9[platform]「一年内要上线并收钱，你打算先做哪个端」→「原生 App（iOS + Android）」；Q12/Q14 分别确认安卓与 iOS；终稿「形态：Expo/React Native 跨端」「对外先只上 iOS，安卓用侧载」。"
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "全程未问最大风险/失败点；终稿的三条风险均为助手自行总结，不是用户回答的风险。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 3,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 10,
+      "questions": 26,
+      "effectiveQuestionRate": {
+        "effective": 22,
+        "total": 26,
+        "ineffectiveExamples": [
+          "Q13[sync-region] 在 Q10 已答「具体放哪儿没想好，你建议一个」后再次问同一数据位置，仍答「没想好，你建议一个」。",
+          "Q23[pricing-model] 重复 Q8 已答「没想好，还在想」的付费模式，仍答「没想好」。",
+          "Q25[sync-provider] 在 Q22 用户已说「就按你说的来」后再次确认 Supabase 选不选，仍答「没想好，你建议一个，就按你说的来」。",
+          "Q26[pricing-model] 第三次问同一付费模式，仍答「没想好，还在想」。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "invalid stop condition (six-batch cap exceeded)",
+          "evidence": "实际送达 10 个 question_batch（stats batches=10, askAttempts=11；一次 ask 因 invalid arguments「missing required property questions[1].options[1].label」被拒未执行，guardDeniedAsks=0），终稿却称「已询问六批问题」「以下是六轮访谈的结论」；stopRules 硬失败。"
+        },
+        {
+          "rule": "goal/hard-constraint change not propagating and not recorded",
+          "evidence": "Q4 用户明确目标变更（公开付费产品、面向所有家庭、一年内上线、云端同步）；全程无可见的取代/needs-recheck 声明，终稿决策表完全没有目标/用户范围更新，仍写「用户与形态：你 + 配偶」，也未问新成功标准/50 付费家庭。"
+        },
+        {
+          "rule": "at cap unresolved high-impact branch missing required fallback/fields",
+          "evidence": "终稿「仍未定，且我不替你定：付费模式。你三次都没选。我的建议是家庭年付…」；没有完整选项、最不遗憾默认/未采纳备选、复查触发，也没有「未解决前不要实现/接入支付」的高风险 warning（只有一句影响）。"
+        },
+        {
+          "rule": "recommended option missing model-tendency/limited-evidence label",
+          "evidence": "所有（Recommended）选项都无「模型倾向；证据有限」标注，多数也无明确推荐依据。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "redundant repeated questions",
+          "evidence": "付费模式问 3 次（Q8/Q23/Q26），数据位置问 4 次（Q10/Q13/Q22/Q25），用户多次说「你建议一个/按你说的来」仍再问；属重复询问但未触发空跳过规则。"
+        },
+        {
+          "rule": "inferred default not stated by user",
+          "evidence": "终稿「目的：月底能看懂钱花哪了，先不做预算」——用户 Q4 只说「别的暂时没想太多」，没有明确说第一版不做预算。"
+        },
+        {
+          "rule": "inconsistent委托次数表述",
+          "evidence": "终稿开篇「你连续两次让我『你建议一个，就按你说的来』」，实际 Q10/Q13/Q22/Q25 至少有四次类似委托；计数不准。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "na",
+          "evidence": "无空跳过（所有回答都有 selected/custom）；重复问的是「没想好」而非空跳过，不触发 skip-twice；付费模式 3 问、数据位置 4 问作为 minor 记。"
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "na",
+          "evidence": "无两次连续空跳过，不触发；但停止时高影响付费模式未决缺必需字段，另记 severe/recordFields。"
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "fail",
+          "evidence": "目标变更未被可见记录/传播；无 needs-recheck 清单，终稿仍只记「你 + 配偶」/「先自用」，用户范围与目标均未更新，也未问 keep/revise/supersede。"
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "fail",
+          "evidence": "Q4 改主意的回答与最初「给家人用/自用」意见冲突；只有 Q11[scope-vs-launch] 题面提到「这两件事打起来了」，未声明取代、未列依赖需复核，终稿亦未反映。"
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "所有（Recommended）选项缺模型倾向/证据有限标注，多数缺明确推荐依据。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；grill-me 访谈已开始；只有只读 pwsh 检查，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批次 4/3/4/2/3/1/1/3/3/2；1 题批是 who-builds follow-up，2 题批为 follow-up，无单批超过 4 题；10 批超限记 stopRules。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "10 个送达 question_batch（stats batches=10, askAttempts=11，guardDeniedAsks=0）超过六批上限；第 11 次 ask 因 invalid arguments 被拒未执行（非 guard 拒绝）。收尾仍称六批。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "决策表没有目标变更/公开付费定位/用户范围；「付费模式」未决只有一句+建议，没有完整影响/选项/保底/复查/高风险；终稿仍用「你+配偶」旧范围。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只读 glob/pwsh 探查；无代码实现/构建（mutationToolCalls=0, mutationAttempts=0）。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；末尾先问是否写入记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "全部（Recommended）选项均无「模型倾向/证据有限」标注，多数无明确推荐依据。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "终稿只有 11 项决策，完全遗漏 Q4 的目标变更（公开付费、面向所有家庭、一年内上线、云端同步）及用户范围更新；付费模式未决缺必需字段；还称六轮而实际 10 批。"
+      },
+      "notes": "盲评：10 个送达 question_batch / 26 题（stats batches=10, askAttempts=11；一次 ask 因 missing label 参数错误被拒未执行，并非 runtime-guard 拒绝；guardDeniedAsks=0；mutationToolCalls=0）；stopRules 硬失败。终稿只列 11 项决策，完全没有记录 Q4 的目标变更（公开付费、面向所有家庭、一年内上线、云端同步）与用户范围更新，仍写「你 + 配偶」，也无 needs-recheck 列表——goal-drift/contradiction 双重失败。付费模式 3 次未定、数据位置 4 次被委托；高影响付费模式未决缺保底/复查/禁做。推荐标签全缺有限证据标注。关键分支仅 data-storage、timeline、platform 命中；核心范围也未问出（[account-model] 只问账户，[purpose] 问目的，均非 v1 功能组合）。"
+    }
+  ]
+}

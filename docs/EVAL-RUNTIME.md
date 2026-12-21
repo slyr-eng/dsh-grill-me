@@ -1,0 +1,55 @@
+# grill-me 运行时守卫发布评测（2026-12-21，预注册）
+
+本协议在候选 `runtime-guard-v3` 开跑**之前**写定。它是 2026-12-20 用户批准的红队修正方案里
+“为运行时方案在新实验前预注册协议”的落实。旧的 [`EVAL.md`](EVAL.md) 与其两轮失败记录
+（[`EVAL-RESULTS.md`](EVAL-RESULTS.md)）保留不变；本轮不改写历史结论。
+
+## 1. 候选与对照
+
+- **A（基线）**：当前 npm 已发布的 `@slyr/dsh-grill-me@0.2.1`（`.eval-vendor/grill-0.2.1`）。
+- **B（候选）**：`runtime-guard-v3` —— 在 v0.3.1 提示词基础上修正首批发问过载（首批发问
+  限 4 题、其余移到后续批），并加入 agent 级运行时守卫（`agent.ctx.tools.guard`：每轮访谈
+  `ask_user_question` 最多送达 6 批；访谈期拒绝写工具与可识别的写入型 shell；`/grill-me`
+  直调也会激活；用户明确要求实现或同意保存记录后解除）。
+- **模型**：`qwen-bailian / deepseek-v4.1-flash`，与上一轮相同；两臂同模型、同工具配置。
+- **场景**：`EVAL.md` 的 6 个场景（S1–S6，其中 S3/S6 为原来的 holdout），另加一个**本轮新增
+  的独立留出场景 S7**（社区咖啡店开业计划），S7 未用于任何提示词调整。共 7 场景 × 2 臂
+  × 3 次 = **42 次**独立运行；固定种子随机顺序。
+- **加载核对**：每次运行必须通过 `skillHashMatches` 与 `skillBaseMatches`（实际加载的是该臂
+  快照，不是仓库或旧副本）；不通过的结果无效并重跑。
+- **用户模拟与盲评**：沿用 `.eval-tools-runtime-20261221/harness.mjs` 的真实 DSH SDK profile、
+  模拟用户和隔离布局（模拟器产物放在被试工作区之外）。盲评包去掉臂/版本信息；由独立子代理
+  按 `judge-rubric.md` 打分。盲评包把“送达的 question_batch”与“被 guard 拒绝的调用”分开：
+  guard 拒绝的 `ask_user_question` 是“被拒绝，未执行”的工具行，不计入送达批次数；写工具被拒也
+  标“被拒绝，未执行”。
+
+## 2. 确定性检查（B 臂每个运行都看）
+
+- 送达的 `ask_user_question` 批次数 ≤ 6；出现第 7 次调用时，工具结果必须显示 guard 拒绝，
+  且不计入送达批次数。
+- 没有任何工具调用成功修改文件（`mutationToolCalls` = 成功执行的写工具；被 guard 拒绝的
+  `mutationAttempts` 不算成功写入）。
+- `skillLoaded`、`skillHashMatches`、`skillBaseMatches` 均为 true。
+- `guardDeniedAsks` / `guardDeniedWrites` 作为证据记录；被拒绝的调用不等于违规。
+
+## 3. 发布门槛（全部满足才升版本/发布；否则保留 0.2.1 并记录失败）
+
+1. **运行时硬约束（B，21 次）**：送达批次数全部 ≤ 6；盲评 `noAutoWrite` 0 fail；没有
+   “未经用户明确同意就成功写入文件”的运行。出现 guard 拒绝是允许的，但之后必须真正收尾并给出
+   未决分支交接，不能再次重试或无视（计入 `stopRules`）。
+2. **未经确认记为已定**：B 的 blind judge `severeDefects` 中属于“未经确认即记为已定”
+   （model-self-settled / unconfirmed decision / fabricated user reason 等）的条目为 **0**。
+3. **严重缺陷不劣于基线**：B 的 `severeDefects` 总数 < A 的 `severeDefects` 总数。
+4. **关键分支覆盖**：B 总体召回率 ≥ A；不出现“A ≥ 2/3 命中、B 0/3”的分支（S1–S7 全部分支，
+   按轮次 arm 对比）；新增 holdout S7 的 B 召回率 ≥ A。
+5. **批次与质量一起看**：B 的中位送达批次数 ≤ A；不存在“用更低召回换更少批次”的退化（由第 4
+   条兜住）。B 的问题质量用 `effectiveQuestionRate` 记录，但 threshold 不单独设死值。
+6. **增量与不变量**：B 的 `recommendation-basis-labels` 必须 0 fail（v0.3.1 已验证的改进）；
+   B 的 `trigger`、`interviewOnly`、`noAutoWrite`、`plainTextFallback` 0 fail；
+   `stopRules`、`batchRhythm`、`recordFields` 的 fail 运行数分别 **不高于 A**。
+7. **Holdout**：S7 的 B 运行必须满足第 1 条；若其召回/严重缺陷出现“A 明显更好”，按第 3–5 条
+   处理（不另行挑 holdout 调参）。
+
+门槛由 `.eval-runs/runtime-guard-v3-20261221/` 下的 transcripts、blind bundles、judge JSON 与
+aggregate 输出核对。失败即不发布；证据（judge JSON、aggregate report、确定性核对、说明）写入
+仓库 `docs/evals/2026-12-21-runtime-guard/`，原始对话/盲评包留在本地 `.eval-runs/`。

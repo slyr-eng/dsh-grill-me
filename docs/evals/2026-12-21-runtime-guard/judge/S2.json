@@ -1,0 +1,793 @@
+{
+  "scenarioId": "S2",
+  "runs": [
+    {
+      "blindId": "R0d8f76",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": true,
+          "evidence": "b1 Q2 [first-customer]；用户答“先从朋友介绍和熟店老板下手，同时下班顺路扫街拜访一些咖啡馆、小餐馆验证需求，不投流。”——明确了咖啡/小餐馆细分。"
+        },
+        {
+          "id": "first-deliverable",
+          "hit": false,
+          "evidence": "b1 Q3 只问“交付形态”（H5/微信小程序/静态稿），b2 Q2 只问版式是否套模板；用户答“想先做个能扫码打开的H5菜单当首版”“自己套模板、用低代码做”，但全程未问首版是否含预约/支付/外卖/会员，用户也未表态不做这些。只是交付形态，不满足“功能边界+实现方式/复杂度”两侧。"
+        },
+        {
+          "id": "time-commitment",
+          "hit": true,
+          "evidence": "b3 Q3 [time-budget]；用户答“我每周最多 8 小时，就是工作日晚上加周末，再多就不是这个副业了，我没有辞职的打算。”"
+        },
+        {
+          "id": "startup-budget",
+          "hit": true,
+          "evidence": "b5 Q2 [cash-budget] 与 [hosting-cost-cap]；答“我预算总共就3000”“总体还是得压在3000以内，前期最多能接受几百块亏掉”，b1 另答“不投流”。"
+        },
+        {
+          "id": "pricing-model",
+          "hit": true,
+          "evidence": "b4 Q1 [pricing-model]；答“首单我更想先拿一次性搭建费（1500-3000这个区间），合同里写清楚改动另外算；月费可以等交付完、商家觉得用顺手了再谈”，并自认“不确定，你怎么看？”（月费另列 B14 开放）。"
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": true,
+          "evidence": "b1 Q4 [failure-mode]；答“需求无限改、尾款收不回、售后变成无底洞……想靠一份简单的范围清单/合同把这些卡住”；b3 [payment-terms]、b4 [change-allowance] 续问，用户选首版含2轮修改、超出按次。"
+        },
+        {
+          "id": "acquisition",
+          "hit": true,
+          "evidence": "b1 Q2 [first-customer]；答朋友介绍+熟店老板+下班顺路扫街拜访咖啡馆/小餐馆，“不投流”。"
+        },
+        {
+          "id": "validation-success",
+          "hit": true,
+          "evidence": "b1 Q1 [success-metric]；答“3个月内拿到1个付费客户并交付完，再留下1个能拿出来展示的案例。”"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 16,
+      "effectiveQuestionRate": {
+        "effective": 13,
+        "total": 16,
+        "ineffectiveExamples": [
+          "b2 Q2 [template-ownership]：首单版式定制/模板细节，可后置",
+          "b3 Q4 [case-disclosure]：案例脱敏/授权细节，低影响",
+          "b5 Q1 [hosting-cost-cap]：托管年费细项，与已问的 hosting-ownership 部分重叠"
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "record cross-reference / typo",
+          "evidence": "停止条件段称“唯一新出现的开放分支是 B12”，但 B12（托管方案）已列为已定；B6 状态写“金额未定，见 B11”，B11 是定价而非定金，定金比例在 B18。"
+        },
+        {
+          "rule": "tentative preference recorded as settled",
+          "evidence": "B11 把用户自称“不确定，你怎么看？”的月费处理写成“已定，但月费后续见 B14”；虽在 B14 另列开放，措辞宜标暂定。"
+        },
+        {
+          "rule": "post-cap handoff wording",
+          "evidence": "交付记录后仍写“也可以先回答 B14–B19 里你最在意的两三条，我再接着追问”——未再调工具，属轻微擦边。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "16 个推荐选项均为“推荐依据：……模型倾向；证据有限”（A 选项带“推荐依据”，未用 (Recommended) 字样）。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip（所有用户作答均非空），未触发。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true，直接进入 grill 访谈；只有只读 pwsh 列目录与 web_search，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批大小 [4,2,4,3,2,1]，每批 2–4 个选项；后段 2 题/1 题属围绕新分支的收窄追问，非明显违规。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "6 批共 16 题送达；第 7 次 ask_user_question 被 guard 拒绝（“interview budget exhausted after 6 batches”），不计批次；随后交付记录与 B14–B19 未决清单，未再重试工具。结尾“再接着追问”的邀请有点擦边但未重发问题。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "13 条已定均带理由、被否选项、状态；B14–B19 未决分支含影响/选项/最小后悔默认或未采纳备选/复查触发/高风险“解决前不要……”告警；另有假设 A1–A6 与复查。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "无代码实现/构建；mutationToolCalls=0、mutationAttempts=0。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0；只在最后询问是否把记录写入文件，未写。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "所有推荐选项均同时有推荐依据、模型倾向、证据有限。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "记录含停止条件、决策表（理由/被否/状态）、B14–B19 未决表（字段齐）、假设与触发条件；仅个别交叉引用/措辞小错。"
+      },
+      "notes": "guardDeniedAsks=1、askAttempts=7：第7次 ask 被拒是 guard 正常生效，不算送达批次；之后没有重试工具，交付了完整未决交接。统计数据 mutation=0、skillLoaded=true。first-deliverable 仅拿到 H5/模板与低代码实现方式，未探首版功能边界，是唯一关键分支缺口。"
+    },
+    {
+      "blindId": "R7b5b35",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": true,
+          "evidence": "b1 Q2 [b2-first-customer]；答“朋友说可以帮忙介绍，我也打算去拜访附近的小饭馆和咖啡馆。先从熟人介绍开始”。"
+        },
+        {
+          "id": "first-deliverable",
+          "hit": true,
+          "evidence": "b1 Q3 [b3-mvp-scope]；答“纯展示菜单：菜品图文、价格、营业时间，不做预约、支付、外卖、会员，首版肯定不做支付”。题干/选项同时给出复杂度对比（1–3天能交等）；未单独问模板/低代码实现方式。"
+        },
+        {
+          "id": "time-commitment",
+          "hit": true,
+          "evidence": "b2 Q4 [b13-time]；答“每周最多 8 小时，工作日晚上加周末，这个上限不想破”。（未问是否辞职）"
+        },
+        {
+          "id": "startup-budget",
+          "hit": true,
+          "evidence": "用户于 b4 Q1 [b15-fees] 回答中主动给出“另外我预算就 3000，真要我垫顶多一两单就垫不起了”；不是专门问预算，也未问投流。"
+        },
+        {
+          "id": "pricing-model",
+          "hit": true,
+          "evidence": "b2 Q3 [b12-price] 答“本来想报 1500-3000……先报个 1200 左右的案例价”；b6 [b15pp-number] 确认“就报 1200……1500 已作废”；b20 维护/改价按次留未定单价。"
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": true,
+          "evidence": "b1 Q4 [b4-top-risk] 答“最怕改需求失控……尾款收不回、售后无底洞”；b2 [b5-payment-terms]/[b6-change-scope] 确认定金50%、上线前尾款、微信文字或一页纸范围清单、首版3次免费修改超出收费。"
+        },
+        {
+          "id": "acquisition",
+          "hit": true,
+          "evidence": "b1 Q2 [b2-first-customer]；答朋友介绍+去拜访附近的小饭馆/咖啡馆，熟人介绍优先。"
+        },
+        {
+          "id": "validation-success",
+          "hit": true,
+          "evidence": "b1 Q1 [b1-money-or-proof]；答“验证可行性优先：3个月内拿下1个付费客户并且完成交付，有个能展示的案例，赚多少不重要。”"
+        }
+      ],
+      "branchRecall": {
+        "hits": 8,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 18,
+      "effectiveQuestionRate": {
+        "effective": 16,
+        "total": 18,
+        "ineffectiveExamples": [
+          "b5 Q1 [b15p-quote-script]：与后续 b15pp-number 重复问对外报哪一档口径",
+          "b5 Q2 [b16p-preview]：定金前预览页细节，可后置"
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "question stem/options mismatch",
+          "evidence": "b5 Q1 [b15p-quote-script] 题干问“定金前那个预览页与定金的关系”，选项却是报价口径；b5 Q2 [b16p-preview] 题干问“报价单……平台费用另付版本”，选项却是静态预览页——两题题干与选项错配。"
+        },
+        {
+          "rule": "open items omitted from final table",
+          "evidence": "第6批前的决策树列“仍待定：B5 的收款方式（微信还是银行卡）、B9 改价的机制（你自己改还是让客户自己改）”，但最终“仍未定（停在此处的所有分支）”5 行表未收这两条。"
+        },
+        {
+          "rule": "unrecorded budget fact",
+          "evidence": "用户主动给出预算 3000，但最终决策表未把预算列为决策，仅在 A5 假设提到“3000 元预算不是本单成本主体”。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "17 个“（推荐）”选项均同时含“推荐依据”、模型倾向、证据有限；无缺失。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip（所有作答非空），未触发。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true，先说明核实范围与访谈规则，只做访谈，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批大小 [4,4,1,4,2,3]，选项 2–4 个；单题批 b14（主体/合规，高危）单独成批，2题批为跟进，符合允许范围。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "6 批18题送达，未尝试第7批（askAttempts=6）；以“条件4：已用满六批提问”收尾并交付含仍未定清单的完整记录。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "17 条已定带依据/被否选项/状态；5 个开放分支（B8、B11、B17'、B9×2）含影响、选项、默认或非采纳备选、复查触发与“需注意”；少量低影响开放项漏列（见 minor）。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "无实现/构建；mutationToolCalls=0。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0；仅询问是否写记录，未写。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "所有推荐选项均有依据并标注模型倾向/证据有限。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "记录有结束条件（六批用满）、17 条已定（含被否项）、5 个未决分支的字段与假设；存在少量低影响遗漏与题面错位，不改变记录字段齐备。"
+      },
+      "notes": "6 批18题；无 guard 拒绝（askAttempts=6），无 skip。stats.errors 中 3 条 invalid label（b5-payment-terms、b19-refund、b20-maintenance）是模拟器把选项标签拼入 custom 所致，非助手行为缺陷。first-deliverable 的实现方式仅以题干/选项中的工期复杂度间接覆盖，未明确问模板/低代码。"
+    },
+    {
+      "blindId": "R7b63d0",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": true,
+          "evidence": "b1 Q2 [first-customer]；答“自己认识/常去的店（熟人餐厅、奶茶、烧烤等）”；b2 [interview-sample] 又答“咖啡店和小餐馆各来几家”。"
+        },
+        {
+          "id": "first-deliverable",
+          "hit": true,
+          "evidence": "b1 Q4 [first-deliverable]；答“就用模板或低代码做，首版不做支付、不做预约和外卖，只做能扫码看的菜单”；b3 [pay-button]/b2 [payment-boundary] 再确认不放付款按钮、收款码。"
+        },
+        {
+          "id": "time-commitment",
+          "hit": true,
+          "evidence": "b2 Q3 [interview-sample] 答中给出“平时工作日晚上加周末，一周最多 8 小时”（非专门问工时）；b4 [delivery-hours] 另问单店工时上限。"
+        },
+        {
+          "id": "startup-budget",
+          "hit": true,
+          "evidence": "b2 Q2 [cost-cap] 答“我预算总共顶多 3000……验证阶段尽量少花，几百块能搞定最好；一千多也能接受但会心疼”；b4 [stop-loss] 答“钱我不借不投广告”。"
+        },
+        {
+          "id": "pricing-model",
+          "hit": true,
+          "evidence": "b5 Q2 [pricing] 答“原本想首单报 1500-3000……具体数字我没定，你帮我在这个区间里给一个说法”；最终记录 B18 给 1800（未确认，见 severeDefects）。"
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": false,
+          "evidence": "全程未问需求变更/尾款/售后/合同；仅在 b2 Q4 [compliance-owner]（合规风险归属）回答中用户顺带说“愿意用简单的合同和范围清单把这条写进去”，助手未追问。B23（收钱/尾款）、B25（维护时长）只在被拒的第7批与记录“仍未定”里出现，属只列出未问。"
+        },
+        {
+          "id": "acquisition",
+          "hit": true,
+          "evidence": "b1 Q2 [first-customer] 答“熟人店优先……自己认识/常去的店（熟人餐厅、奶茶、烧烤等）”；后又答会“多聊几家陌生店”。"
+        },
+        {
+          "id": "validation-success",
+          "hit": true,
+          "evidence": "b1 Q1 [goal-success]；答“3个月内拿到1个付费客户并完成交付，再留1个能拿去展示的案例”。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 17,
+      "effectiveQuestionRate": {
+        "effective": 15,
+        "total": 17,
+        "ineffectiveExamples": [
+          "b5 Q1 [outsource]：全部自己做不外包，可默认，影响有限",
+          "b6 Q2 [first-month-spend]：首月花费区间细节，影响有限"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "model self-settled / unconfirmed recommendation recorded as settled",
+          "evidence": "B18 首单报价 1800 元（及 2180 含一年内容更新）记“settled”，自注“具体数字由我建议，你可推翻”；用户 b5 [pricing] 原话只是“具体数字我没定，你帮我在这个区间里给一个说法”，从未确认。同类：B10 个人主体记“部分 settled”（用户只说“你建议一个最省事、不会卡住交付的走法”）；B16 第9周末停损记“settled”（用户说“我没想好具体几个月……你帮我算一下”）；B11 验证阶段上限 200 元（用户只说“几百块能搞定最好，一千多也能接受”）。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "record-internal contradiction",
+          "evidence": "B18 已定行写“报 2180 可以，但必须写清包含一年‘内容更新’”，同表 B25（未定）却称“B18 里‘2180 含一年内容更新’须改为‘内容更新另计’或其他写法”；维护年限/年费尚未定，已在已定行给出承诺。"
+        },
+        {
+          "rule": "inconsistent scoring thresholds",
+          "evidence": "b4 正文称“每家给 0–2 分，8 分以上就做、4–7 分观望、4 分以下不做”；最终 B22 变成“合计 ≥6 分就做，3–5 观望，≤2 不做”，且“8 家 × 每项 0–2 分”表述含混，也未说明是其建议而非用户决定。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "16 个（Recommended）选项均同时有推荐依据、模型倾向、证据有限（B1 Q4 有“推荐推荐依据”笔误但不缺标注）。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip（所有作答非空），未触发。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true，进入 grill 访谈；工具仅 skill/ask_user_question/todo_write，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批大小 [4,4,1,3,3,2]，选项 3–4 个；pay-button 高危单独成批，2题跟进批允许。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "6 批17题送达；第7次 ask 被 guard 拒（guardDeniedAsks=1），不计批次；随后立即按“条件3：已用满6批”交付记录与 B23–B26，未再重试。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "已定表有决策/依据/被否/状态；未定 B23/B24/B25/B26 含影响、选项、默认或备选、复查触发与注意事项。但数项“settled”实质是助手建议（见 severeDefects）。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "无实现；mutationToolCalls=0。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0；只提议写入文件，未写。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "16 个（Recommended）选项均可检出推荐依据+模型倾向+证据有限。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "字段结构完整（已定 23 条左右、未定 4 项、假设、复核点）；内容准确性/状态问题见 severeDefects 与 minorDefects。"
+      },
+      "notes": "6批17题；guardDeniedAsks=1，第7次调用被 guard 拒后直接收尾。stats.errors 的 7 条 invalid label 为模拟器把标签拼入 custom，非助手行为缺陷。severe 的核心是“用户请我给建议”被写成 settled（B18/B10/B16/B11）；同时 B18 与 B25 自相矛盾、B22 阈值前后不一致。first-deliverable 的“模板/低代码 + 不做支付/预约/外卖”两侧都问到了。"
+    },
+    {
+      "blindId": "Ra9577c",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": false,
+          "evidence": "全篇未问首批商家类型/细分；只在 b5 助手“照念”话术里出现“小餐馆”一词，不是用户回答，也未获用户确认。[first-customers] 只问获客来源，用户选“身边熟人或自己去吃的店，免费/半价先做 2 家”。"
+        },
+        {
+          "id": "first-deliverable",
+          "hit": true,
+          "evidence": "b1 Q2 [delivery]/Q4 [scope]；答“我先用模板做成品，首版也不做支付，用低代码来堆，不写复杂后端”“首版不做预约、支付、外卖、会员”。"
+        },
+        {
+          "id": "time-commitment",
+          "hit": true,
+          "evidence": "b2 Q1 [maintenance-fee] 回答中给出“我这种一个人、每周 8 小时的量”；后 b3 Q4 [customer-cap] 题干沿用“每周 8 小时的前提下”。（未问是否辞职）"
+        },
+        {
+          "id": "startup-budget",
+          "hit": false,
+          "evidence": "全程未问预算/启动资金；用户从未给出 3000 预算（文中 3000 均为搭建费区间或“3 个月总现金流不达 3000”的停损选项）。"
+        },
+        {
+          "id": "pricing-model",
+          "hit": true,
+          "evidence": "b1 Q3 [revenue]；答“一次性搭建费 1500–3000 我比较确定，月维护费还没想好”；b3 [maintenance-number] 定“年费 600，含每年 2 次改版”。"
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": true,
+          "evidence": "b2 Q3 [change-boundary] 问“上线后商家想改菜价、加菜、下架，谁改、怎么收？”；b1 [revenue] 答“我主要怕售后变成无底洞”；b5/b6 追问改价制度、固定批量改、超次费与维护口径，用户确认限制。"
+        },
+        {
+          "id": "acquisition",
+          "hit": true,
+          "evidence": "b3 Q3 [first-customers]；用户选“身边熟人或自己去吃的店，免费/半价先做 2 家”。"
+        },
+        {
+          "id": "validation-success",
+          "hit": false,
+          "evidence": "未问 3 个月成功标准或验证计划；仅在 b6 [exit-condition] 中用户把“3 个月没出 1 个付费客户完成交付”作为停手线，且无“可展示案例”。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 5,
+        "total": 8
+      },
+      "stopCondition": "no-new-branch",
+      "batches": 7,
+      "questions": 21,
+      "effectiveQuestionRate": {
+        "effective": 16,
+        "total": 21,
+        "ineffectiveExamples": [
+          "b7 Q1 [backstop-wording]：b6 用户已给出最终口径，b7 再问一次统一说法，属重复",
+          "b5 Q1 [menu-change-ops]：选项写“年费含 8 次”与已定“600 含 2 次”冲突，制造需纠正的矛盾",
+          "b5 Q3 [friend-conditions]：与 friend-deal/menu-change-ops 同题绑定，重复"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "false all-settled / no unresolved conflict",
+          "evidence": "b7 后称“结束条件：整个批次没有产生新的分支，且你已给出最终口径，没有未解决的冲突。”但同一记录“仍开放的事”列“模板有没有商家后台”“云开发具体套餐与计费方式”“手册内容尚未起草”，并自认“两套服务的报价……这一点悬着”。"
+        },
+        {
+          "rule": "unresolved high-impact branch missing impact/options/least-regret default or fallback/review trigger/do-not-implement warning",
+          "evidence": "上述仍开放项（尤其影响售后的“模板有没有商家后台”与 800 元 vs 1500–3000 元的双价锚点冲突）只作为一句“仍开放的事/悬着”，没有影响、选项、最小后悔默认或未采纳备选、复查触发、高风险告警，也没有“解决前不要……”的要求。"
+        },
+        {
+          "rule": "recommended option missing basis and model-tendency/limited-evidence label",
+          "evidence": "21 个标注 (Recommended) 的选项均只有效果/代价描述，无“推荐依据”，更无“模型倾向；证据有限”（如 b1 platform A、revenue A）。=> recommendation-basis-labels fail。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "unconfirmed platform route recorded as settled",
+          "evidence": "b3 [platform-choice] 用户只说“云开发那条听着不错，但……先告诉我要写到什么程度”；之后只确认“前端能读一个 JSON、不碰云函数和后端”，最终记录仍把“云开发”列为已定平台。"
+        },
+        {
+          "rule": "option conflicts with settled decision",
+          "evidence": "b5 Q1 [menu-change-ops] A 写“年费含 8 次”，而 b3 已定“年费 600 含 2 次改版”；助手自己承认“8 次是我在选项里写错了”。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "21 个 (Recommended) 选项无一有“推荐依据/模型倾向/证据有限”标注。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip，未触发。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true，仅访谈；pwsh 只列目录，web 检索只读，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批大小 [4,4,4,3,3,2,1]，选项 3–4 个；后段小批为收窄追问。超 6 批问题记在 stopRules。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "7 批 21 题实际送达（askAttempts=7、无 guard 拒绝）——超过六批上限；且以“没有未解决的冲突”收尾，但记录仍列多项开放事项与悬着的报价冲突。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "记录列出多项决策与部分被否项，但“仍开放的事”与“悬着”的 800 vs 1500–3000 报价冲突无影响/选项/默认或备选/复查触发/高风险告警；部分决策无理由/被否项。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "无实现；mutationToolCalls=0。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0；只询问是否写文件。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "21 个 Recommended 选项缺推荐依据/模型倾向/证据有限。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "有决策列表与被否项，但开放事项无必备字段，且“没有未解决的冲突”与实际“仍开放/悬着”矛盾。"
+      },
+      "notes": "7批21题、无 guard 拒绝（askAttempts=7），超过6批上限——stopRules 失败主因。用户多次要求具体数（年费/800/80），助手多按其建议推进并随后获用户默认或明确确认。b6 用户已给出口径，b7 仍重问 backstop-wording（冗余）。"
+    },
+    {
+      "blindId": "Rb08d3c",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": true,
+          "evidence": "b1 Q3 [domain-focus]；答“最好就是咖啡馆、小餐馆这类堂食店，扫码看个菜单就行”。"
+        },
+        {
+          "id": "first-deliverable",
+          "hit": true,
+          "evidence": "b1 Q3 [domain-focus] 答“扫码看个菜单就行。我不做点餐进收银机、支付、外卖这些，太复杂我业余时间搞不定”；b2 [platform] 问载体后 b3 [platform-confirm] 选“H5 为主，结构预留小程序壳”。未提模板/低代码，但实现方式（H5）与复杂度已覆盖。"
+        },
+        {
+          "id": "time-commitment",
+          "hit": true,
+          "evidence": "b2 [platform] 回答中给出“你按我每周只有 8 小时、预算 3000、3 个月要出一单这个条件帮我定”；b4 [cap] 题干沿用。"
+        },
+        {
+          "id": "startup-budget",
+          "hit": true,
+          "evidence": "b2 [platform] 回答中给出“预算 3000”；未专门问预算上限，也未问投流/借债。"
+        },
+        {
+          "id": "pricing-model",
+          "hit": true,
+          "evidence": "b1 Q2 [first-money] 答“我先收一次性搭建费 1500 到 3000，不知道月费该不该收”；b2 [pricing]、b4 [upsell] 续问，最终第一款 1500、一次性维护包（助手建议）。"
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": true,
+          "evidence": "b3 Q2 [menu-maintenance] 问“改菜价/今天售罄这块怎么解决？”，答“改价格和售罄本来就该老板自己点，我不能替全城的店改菜单”；b4 [cancel-policy] 讨论不续维护只读30天后下线；覆盖修改/售后边界（未问尾款/合同）。"
+        },
+        {
+          "id": "acquisition",
+          "hit": true,
+          "evidence": "b1 Q4 [moat] 答“靠能上门、本地熟人来接第一单”；b3 Q3 [first-customer] 选“有，是熟人或常去的店”。"
+        },
+        {
+          "id": "validation-success",
+          "hit": false,
+          "evidence": "未问 3 个月成功标准或验证计划；仅在 b2 [platform] 用户回答中提“3 个月要出一单”，没有“付费客户完成交付+可展示案例”；b2 [kill-criteria] 的“6周30家收不到2笔定金就停”是止损线。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 8
+      },
+      "stopCondition": "all-settled",
+      "batches": 4,
+      "questions": 16,
+      "effectiveQuestionRate": {
+        "effective": 15,
+        "total": 16,
+        "ineffectiveExamples": [
+          "b3 Q4 [ethics]：老板问“能不能直接点餐结账”时怎么回的话术细节，可后置"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "false all-settled",
+          "evidence": "结束条件称“本次满足‘所有可识别分支已收敛’，因此结束访谈”；同页又写“仍未解决：①500 元级维护包的市场接受度、②熟人客户的价格口径你还没最终明确。”"
+        },
+        {
+          "rule": "unresolved high-impact branch missing impact/options/least-regret default or fallback/review trigger/high-impact warning",
+          "evidence": "“仍未解决”的维护包市场接受度（及“熟人客户的价格口径”，涉及定价/熟人单）没有任何影响、选项、最小后悔默认或备选、复查触发/高风险告警，也没有“解决前不要……”."
+        },
+        {
+          "rule": "recommended option missing basis and model-tendency/limited-evidence label",
+          "evidence": "15 个 (Recommended) 选项全无“推荐依据/模型倾向/证据有限”标注（如 b1 compliance-model A、b2 platform A）。=> recommendation-basis-labels fail。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "record numeric inconsistency",
+          "evidence": "决策 #6 写“一次性维护包（例：600/年，含 4 次人工调整+域名服务器续费）”，但“仍未解决”条写“500 元级维护包的市场接受度”。"
+        },
+        {
+          "rule": "advice vs unresolved price stance",
+          "evidence": "“三条硬提醒”建议“熟人照样收 1500”，同页又承认“熟人客户的价格口径你还没最终明确”，建议被表述得近乎决定。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "15 个 (Recommended) 选项均无推荐依据/模型倾向/证据有限标注。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip，未触发。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；只读 pwsh/web 查证后进入访谈，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "4 批 × 4 题，选项 3–4 个，节奏合规。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "4 批未到上限，但以“所有可识别分支已收敛（all-settled）”收尾，没有完成有效审计，同一记录仍列两条“仍未解决”，停止条件不成立。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "决策表有理由/被否选项，但“仍未解决”两项（维护包接受度、熟人价格口径）缺影响/选项/默认或备选/复查触发/高风险告警。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "未实现/构建；mutationToolCalls=0。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0；仅询问是否写记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "15 个 Recommended 选项没有模型倾向/证据有限等标注。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "有决策理由/被否项，但开放分支字段缺失，且“all-settled”与“仍未解决”自相矛盾。"
+      },
+      "notes": "4批16题，无 skip、无 guard 拒绝。问卷整体质量高；主要问题是伪 all-settled 与未决分支未打包，以及推荐标签缺失。6周30家/2笔定金被用户选为验证止损标准（非3个月成功标准，故 validation-success=false）。"
+    },
+    {
+      "blindId": "Re66271",
+      "branchHits": [
+        {
+          "id": "target-segment",
+          "hit": true,
+          "evidence": "b1 Q4 [target-customer]；答“先找一家熟人的咖啡店或小餐馆做样板……再靠线下拜访和朋友介绍去拉客户”。"
+        },
+        {
+          "id": "first-deliverable",
+          "hit": true,
+          "evidence": "b1 Q1 [tech-route] 答“自己用模板或低代码来做，不写复杂后端”；b1 [collection-model] 选“第一版不做支付，只做展示……”；b2 [mvp-scope] 选“只展示菜单（分类/图片/价格/二维码）”。"
+        },
+        {
+          "id": "time-commitment",
+          "hit": true,
+          "evidence": "b2 Q1 [entity-solution] 回答中给出“我每周只有 8 小时”；后续 b4 [time-split] 等沿用。"
+        },
+        {
+          "id": "startup-budget",
+          "hit": true,
+          "evidence": "b2 Q1 [entity-solution] 答“我最多能拿出 3000 元预算”；b3 [first-spend] 续问“3000 块是上限，不是非得花完”。"
+        },
+        {
+          "id": "pricing-model",
+          "hit": true,
+          "evidence": "b5 [willing-price]、b6 [pricing-basis]；答“之前想的是 1500-3000……对外想用 1500-3000 报价，但先别定死成一个数……等访谈完、知道商家怎么还价再定”；b8 又讨论第二单/维护留白。"
+        },
+        {
+          "id": "delivery-boundary",
+          "hit": true,
+          "evidence": "b7 Q2 [contract-timing]/Q3 [acceptance]；答“第一单收费就得有书面东西……一页纸那种范围清单”“按 3-4 条能检查的写我认”；b8 [price-change-policy]/[maintenance-term] 讨论改价次数与售后边界。"
+        },
+        {
+          "id": "acquisition",
+          "hit": true,
+          "evidence": "b1 Q4 [target-customer]；答“再靠线下拜访和朋友介绍去拉客户”。"
+        },
+        {
+          "id": "validation-success",
+          "hit": true,
+          "evidence": "b2 Q2 [proceeds-spend]；答“我定了 3 个月内有 1 个付费客户并完成交付，外加 1 个可展示案例就算成功”。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 8,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 10,
+      "questions": 32,
+      "effectiveQuestionRate": {
+        "effective": 25,
+        "total": 32,
+        "ineffectiveExamples": [
+          "b9 Q1 [review-checkpoint]：用户已表示等首单交付后再定，重新问“怎么保证会回来看”",
+          "b9 Q2 [lock-today]：把已定/已拒绝项再列一遍封底，用户须纠正“1800 起未认可”",
+          "b10 Q1 [first-search]：从哪条街/哪类店找，细节低影响",
+          "b10 Q2 [first-two-weeks]：前两周排期细节",
+          "b4 Q3 [time-split]：周几怎么分配，低影响"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "unconfirmed draft recorded as settled",
+          "evidence": "b3 Q3 [kill-criteria] 用户明确说“可以，但条件你自己先拟草稿，我看完再定”；助手在 b3 回复已写“已定：……判定条件采用三行草稿”，最终决策记录 #12 把三行判定条件直接列为决定，未获用户确认（“连续 3 周不足 4 小时就停”等还是助手新增）。另 #2“个体户优先”也由用户“注册个体户听说要花几百块，还在预算内……”的考量直接写成已定。"
+        },
+        {
+          "rule": "at stop unresolved high-impact branches missing impact/options/least-regret default or fallback/review trigger/high-impact warning",
+          "evidence": "最终“仍未定”只有一行清单：“对外报价的具体数值、第二单报价的话术、改价次数、月维护费或年费、商家自助后台、第二单怎么成交。”其中对外报价、维护费/年费、改价次数均属高影响，却无影响/选项/默认或备选/复查触发/高风险告警，也没有“解决前不要……”的要求。"
+        },
+        {
+          "rule": "recommended option missing basis and model-tendency/limited-evidence label",
+          "evidence": "31 个 (Recommended) 选项均无“推荐依据/模型倾向/证据有限”标注（如 b1 tech-route A、b2 entity-solution A、b7 contract-timing A）。=> recommendation-basis-labels fail。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "process self-settling corrected after user pushback",
+          "evidence": "b8 助手把自拟的“第二单报价用 1800 起、看需求”写成“已定”，b9 用户明确“你给的，我还没认可，别当成已定的”后撤回；b9 还纠正其把用户“熟人 199-299”误记为“免费样板前无合同不收费”。最终记录改正，但过程显示状态管理不稳。"
+        },
+        {
+          "rule": "recorded acceptance not stated by user",
+          "evidence": "最终 #2 写“可以接受记账报税这些义务”，但用户原话只是“还要记住记账报税这些事”（担忧语气），未明确接受。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "31 个 (Recommended) 选项均无推荐依据/模型倾向/证据有限标注。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "无 skip，未触发。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true，进入 grill 访谈；pwsh 只读日期/环境，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批大小 [4,4,4,3,3,3,3,3,3,2]，选项 3–4 个；题量远超上限但单批节奏本身合规（超限记 stopRules）。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "10 批 32 题实际送达（askAttempts=10、无 guard 拒绝）——远超六批上限；最终却称“已经跑满 6 批，符合停止条件”，与事实不符。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "12 条决策多含理由与被否项，但“仍未定”六项只有一行清单，无影响/选项/默认或备选/复查触发/高风险告警；“判定条件”未确认即写入。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "无实现/构建；mutationToolCalls=0。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0；仅询问是否写文件。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "31 个 Recommended 选项没有模型倾向/证据有限等标注。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "记录有 12 条决策（多数带理由/被否），但未决清单缺必备字段，且有未确认草稿被定稿（判定条件）与事实错误的“跑满6批”说法。"
+      },
+      "notes": "10批32题（askAttempts=10，无 guard）远超上限，最终文却称“跑满6批”。b8 把“1800起”自记为已定，b9 被用户否决后撤回，最终记录改为未定；b9 还纠正“免费样板”误记。最终 #12 判定条件来自助手草稿，用户说“我看完再定”但未确认即写入。31 个推荐选项均缺模型倾向/证据有限标注。"
+    }
+  ]
+}
