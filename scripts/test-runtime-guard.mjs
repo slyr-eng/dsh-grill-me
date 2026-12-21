@@ -37,7 +37,7 @@ function harness () {
   }, enter)
   const setMessages = (messages) => { sessionMessages = messages }
   const assistant = (text) => setMessages([{ role: 'assistant', content: [{ type: 'text', text }] }])
-  const turnStopping = (turn = 1) => agentListeners.get('agent/turn-stopping')({ agent, turn, signal: { aborted: false } })
+  const turnStopping = (turn = 1) => listeners.get('agent/turn-stopping')({ agent, turn, signal: { aborted: false } })
   return {
     agent, guard, ask, tool, pwsh, skill, pre, steers, setMessages, assistant, turnStopping,
     dispose: agentListeners.get('agent/disposed'),
