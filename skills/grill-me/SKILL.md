@@ -66,8 +66,8 @@ record.
 Use `ask_user_question` for every question (not plain text); one entry per question; wait for the
 whole batch:
 - `id` - unique kebab-case; `header` - 2-3 words; `question` - one self-contained decision sentence.
-- `options` - 2-4 concrete, mutually exclusive choices; include status quo/defer when realistic.
-  Each `label` has a short `description` of benefit and cost/risk.
+- `options` - 2-4 concrete, mutually exclusive choices (status quo/defer allowed). Each option
+  MUST have both a short `label` and a `description` of benefit and cost/risk.
 - **Recommended option template (mandatory):** a `(Recommended)` label must have, in its OWN
   `description` (not elsewhere), BOTH `推荐依据：<basis from the user's words or evidence>` and
   `模型倾向；证据有限` (English: `Basis: ...` and `model tendency; limited evidence`). EVERY recommended
