@@ -9,6 +9,8 @@ function harness () {
   const listeners = new Map()
   const agentListeners = new Map()
   const guards = []
+  const steers = []
+  let sessionMessages = []
   const ctx = {
     on (event, handler) { listeners.set(event, handler) },
     skills: { registerProvider () {} },
@@ -19,6 +21,8 @@ function harness () {
       on (event, handler) { agentListeners.set(event, handler) },
       tools: { guard (handler) { guards.push(handler) } },
     },
+    steer (message) { steers.push(message) },
+    session: { deriveMessages () { return sessionMessages } },
   }
   listeners.get('agent/created')({ agent })
   const guard = guards[0]
@@ -31,7 +35,13 @@ function harness () {
     agent,
     messages: [{ source: { kind: sourceKind }, content: [{ type: 'text', text }] }],
   }, enter)
-  return { agent, guard, ask, tool, pwsh, skill, pre, dispose: agentListeners.get('agent/disposed') }
+  const setMessages = (messages) => { sessionMessages = messages }
+  const assistant = (text) => setMessages([{ role: 'assistant', content: [{ type: 'text', text }] }])
+  const turnStopping = (turn = 1) => agentListeners.get('agent/turn-stopping')({ agent, turn, signal: { aborted: false } })
+  return {
+    agent, guard, ask, tool, pwsh, skill, pre, steers, setMessages, assistant, turnStopping,
+    dispose: agentListeners.get('agent/disposed'),
+  }
 }
 
 function startInterview (h) {
@@ -163,6 +173,119 @@ function startInterview (h) {
   apply(ctx)
   assert.equal(guards.length, 1, 'hot load must attach to an existing agent')
   assert.equal(typeof agentListeners.get('agent/pre-step'), 'function')
+}
+
+// Recommended options must carry both the basis and the limited-evidence caveat; a rejection does not consume budget.
+{
+  const h = harness()
+  startInterview(h)
+  const format = (description) => h.tool('ask_user_question', {
+    questions: [{ id: 'q1', header: '选择', question: '选哪个？', options: [
+      { label: '甲 (Recommended)', description },
+      { label: '乙', description: '另一个选择。' },
+    ] }],
+  })
+  assert.match(h.guard(format('推荐依据：你说过预算有限。代价是功能少。')), /question format rejected/)
+  assert.match(h.guard(format('推荐依据：你说过预算有限；模型倾向。代价是功能少。')), /question format rejected/)
+  assert.equal(h.guard(format('推荐依据：你说过预算有限；模型倾向；证据有限。代价是功能少。')), undefined)
+  assert.equal(h.guard(format('推薦依據：你说过预算有限；模型傾向；證據有限。代价是功能少。')), undefined)
+  assert.equal(h.guard(h.tool('ask_user_question', {
+    questions: [{ id: 'q2', header: '选择', question: '选哪个？', options: [
+      { label: '甲', description: '推荐依据：你说过预算有限；模型倾向；证据有限。' },
+      { label: '乙', description: '另一个选择。' },
+    ] }],
+  })), undefined)
+  // Only successful calls consumed budget: three allowed so far, three more fit.
+  for (let i = 1; i <= 3; i += 1) assert.equal(h.guard(h.ask(`ok${i}`)), undefined)
+  assert.match(h.guard(h.ask('over')), /budget exhausted/)
+}
+
+// Turn-stopping validates the final record and steers the same turn to rewrite it.
+{
+  const valid = '**停止条件**：第 6 项，六批上限。\n| B1 | 目标 | 用户确认 | 降目标 | 已定 |\n| B2 | 风险 | 用户确认 | 忽略 | 已定 |'
+  const unconfirmed = '**停止条件**：第 6 项，六批上限。\n| B1 | 目标 | 你帮我定 | 降目标 | 已定 |\n| B2 | 风险 | 用户确认 | 忽略 | 已定 |'
+  const allSettled = '**停止条件**：第 1 项，所有分支都已确定。\n| B1 | 目标 | 用户确认 | 已定 |\n| B2 | 风险 | 待确认（模型建议） |'
+  const delegatedRow = '**停止条件**：第 6 项，六批上限。\n| B1 | 目标 | 由你授权决定 | 已定 |'
+  const draftRow = '**停止条件**：第 6 项，六批上限。\n| B1 | 目标 | 用户确认 | 已定（规则草案，需你最终盖章） |'
+
+  const h = harness()
+  startInterview(h)
+  h.assistant(valid)
+  await h.turnStopping()
+  assert.equal(h.steers.length, 0, 'a valid record must not be steered')
+
+  for (const bad of [unconfirmed, allSettled, delegatedRow, draftRow]) {
+    const x = harness()
+    startInterview(x)
+    x.assistant(bad)
+    await x.turnStopping()
+    assert.equal(x.steers.length, 1, `must steer for ${bad.slice(0, 30)}`)
+    assert.match(x.steers[0].content[0].text, /grill-me runtime record check/)
+  }
+
+  const h2 = harness()
+  startInterview(h2)
+  h2.assistant('我先列一下想法，下一批再问你。')
+  await h2.turnStopping()
+  assert.equal(h2.steers.length, 1)
+  assert.match(h2.steers[0].content[0].text, /No complete decision record/)
+
+  // Same-turn retries are bounded; a corrected record ends the check.
+  const h3 = harness()
+  startInterview(h3)
+  h3.assistant(unconfirmed)
+  await h3.turnStopping()
+  await h3.turnStopping()
+  await h3.turnStopping()
+  assert.equal(h3.steers.length, 2)
+
+  const h4 = harness()
+  startInterview(h4)
+  h4.assistant(unconfirmed)
+  await h4.turnStopping()
+  h4.assistant(valid)
+  await h4.turnStopping()
+  assert.equal(h4.steers.length, 1, 'a corrected record must pass without another steer')
+}
+
+// Delegated choices trigger a confirmation audit; a plain valid record is still re-issued once.
+{
+  const h = harness()
+  startInterview(h)
+  h.setMessages([
+    { role: 'user', source: { kind: 'user' }, content: [{ type: 'text', text: '预算这件事你帮我定吧。' }] },
+    { role: 'assistant', content: [{ type: 'text', text: '**停止条件**：第 6 项，六批上限。\n| B1 | 预算 | 你帮我定 | 已定 |' }] },
+  ])
+  await h.turnStopping()
+  assert.equal(h.steers.length, 1)
+  assert.match(h.steers[0].content[0].text, /delegated at least one choice/)
+}
+
+// Answers returned through ask_user_question (tool results, not user-role messages) are scanned too.
+{
+  const h = harness()
+  startInterview(h)
+  h.setMessages([
+    { role: 'assistant', content: [{ type: 'tool-call', id: 'ask-1', name: 'ask_user_question', arguments: '{}' }] },
+    { role: 'tool', toolCallId: 'ask-1', content: [{ type: 'text', text: JSON.stringify({ answers: [{ id: 'q', selected: [], custom: '你建议一个最省事的方案' }] }) }] },
+    { role: 'assistant', content: [{ type: 'text', text: '**停止条件**：第 6 项，六批上限。\n| B1 | 方案 | 用户确认 | 已定 |' }] },
+  ])
+  await h.turnStopping()
+  assert.equal(h.steers.length, 1, 'delegation inside a tool result must trigger the audit')
+  assert.match(h.steers[0].content[0].text, /delegated at least one choice/)
+}
+
+// A goal/hard-constraint change also triggers the audit even without an explicit delegation phrase.
+{
+  const h = harness()
+  startInterview(h)
+  h.setMessages([
+    { role: 'user', source: { kind: 'user' }, content: [{ type: 'text', text: '我改主意了，要把它做成付费产品，原来的成功标准可能得重算。' }] },
+    { role: 'assistant', content: [{ type: 'text', text: '**停止条件**：第 6 项，六批上限。\n| B1 | 目标 | 用户确认 | 已定 |' }] },
+  ])
+  await h.turnStopping()
+  assert.equal(h.steers.length, 1)
+  assert.match(h.steers[0].content[0].text, /goal or hard constraint/)
 }
 
 console.log('runtime guard adversarial tests: ok')

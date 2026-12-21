@@ -63,3 +63,37 @@ aggregate 输出核对。失败即不发布；证据（judge JSON、aggregate re
 高影响未知，并把高影响问题提前。运行时守卫与其余代码不变。A 仍为 npm 0.2.1，S1–S7 七场景
 × 2 臂 × 3 次 = 42 次，模型、盲评、隔离布局、加载哈希核对与 §2 确定性检查、§3 全部门槛
 均与第一轮相同（不改门槛）。本轮结果与证据写入 `.eval-runs/runtime-guard-v4-20261221/`。
+
+## 追加预注册：第三轮（2026-12-21 晚，runtime-guard-v5；用户批准的“最多再 3 轮”第 1 轮）
+
+前两轮未过后，用户经 grill-me 访谈批准：最多再 3 轮；允许结构性运行时收尾校验；新增独立 S8；
+不改评测/判分口径；通过门禁且 S8 不否决后版本 0.3.3，直接发 npm 并更新 index/awesome。
+
+候选 `runtime-guard-v5` 在 runtime-guard-v4 基础上改 `SKILL.md`（≤8192）并加运行时校验：
+
+- `agent/turn-stopping` 收尾校验：检查最终记录“未确认却标已定 / 有待确认或未决却称全部已定 /
+  缺决策记录”；不合格时用 `agent.steer` 在同 turn 内要求重写，最多 2 次。
+  对话中出现用户委托（“你帮我定/你建议”等）或目标/硬约束变化时，额外触发一次通用复核。
+  这不新增提问批次，不消耗六批预算。
+- `ask_user_question` 执行前校验推荐项模板（“推荐依据”+“模型倾向；证据有限”，或英文等价）；
+  不合规时在工具执行前拒绝、不消耗六批预算，模型需修正同一批后重试。
+- 运行时校验消息的 source.kind 是 `grill-me-runtime-check`，正文以
+  `[grill-me runtime record check — automated; not a user message]` 开头；它不是用户回答，
+  不能作为用户的确认，也不能计入 branch hits。`grill-me question format rejected` 的工具行是
+  guard 拒绝，也不是送达批次。盲评按 `judge-rubric.md` 的 Runtime-guard round 处理。
+
+场景：S1–S7 的关键分支与检查标准照旧；新增独立 holdout **S8「家庭私房烘焙工作室」**（9 个关键
+分支：goal-success、first-customers、product-menu、pricing、time-capacity、budget、licensing、
+channels、top-risk），未参与提示词/守卫调参。8 场景 × 2 臂 × 3 次 = **48 次**；模型、隔离
+布局、加载哈希核对同前；A = npm 0.2.1，B = runtime-guard-v5。
+
+门槛：
+
+- S1–S7 继续用 §3 的**全部**门槛，不因运行时改动放宽。
+- S8 独立行使否决权：若 S8 的 B 运行出现任何“未确认即记已定”类严重缺陷（同 G2 口径），或
+  B 的 S8 严重缺陷总数 ≥ A，或 S8 的 B 运行违反 §2 运行时硬约束（送达 >6、noAutoWrite、哈希/
+  路径不匹配），本轮不发布。S8 不并入 G4 的总体召回比较，也不改变 42 次（S1–S7）的原有门槛。
+- 若运行时校验后模型给出新的最终记录，盲评按**最后一份完整记录**评最终结果，之前草稿的缺陷
+  只在 notes 记录；若最终记录仍有缺陷，或模型无视校验，照常计 severe/不变量。
+
+本轮运行与证据写入 `.eval-runs/runtime-guard-v5-20261221/`；失败或通过都按同口径记录。
