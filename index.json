@@ -2,7 +2,7 @@
   "format": 1,
   "title": {
     "en": "grill-me",
-    "zh": "grill-me"
+    "zh": "拷问我"
   },
   "metadata": {
     "categories": {
@@ -19,7 +19,7 @@
       "name": "@slyr/dsh-grill-me",
       "title": {
         "en": "Grill me",
-        "zh": "Grill me"
+        "zh": "拷问我"
       },
       "description": {
         "en": "Interview your plan or design until every branch of the decision tree is settled. Shows the tree, asks the next 3-4 independent decisions as one batch, looks up what the codebase can answer instead of asking, stops on an explicit condition, and hands back a decision record you can save.",
@@ -35,6 +35,7 @@
         "category": "skill",
         "keywords": [
           "grill-me",
+          "拷问我",
           "skill",
           "design-review",
           "decision-tree"

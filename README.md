@@ -1,4 +1,6 @@
-# grill-me（DeepSeek Harness 版）
+# 拷问我（grill-me · DeepSeek Harness 版）
+
+> 中文正式名用「拷问我」；`grill-me` 是技能 id、包名和英文触发词，直译时请用「拷问我」。
 
 <p align="center">
   <a href="https://www.dsh.so/artifact/dsh-grill-me-slyr-eng/?ref=badge"><img height="20" src="https://cdn.dsh.so/badge/dsh-grill-me-slyr-eng.svg" alt="dsh.so risk: low"></a>
@@ -11,8 +13,8 @@
 > 扫描为自动分析，不构成安全保证。
 
 这是一个给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用的插件包，里面装着
-`grill-me` 这个技能。你说一句 **“grill me”**，它就会反过来追问你：把你的方案、设计一层层问清楚，
-直到你们对这件事的理解完全一致。
+「拷问我」（`grill-me`）这个技能。你说一句 **“拷问我”**（也可以说英文 **“grill me”**），它就会反过来
+追问你：把你的方案、设计一层层问清楚，直到你们对这件事的理解完全一致。
 
 **它和“一次只问一个问题”的做法有什么不一样：** 它先把决策树摆出来给你看，
 再一口气问 3–4 个互不影响的问题；只有某个回答带出新分支、被跳过或互相矛盾时，
@@ -53,11 +55,11 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 ```
 
 在 **Plugins → Discover** 里添加这个索引地址（需要先在“实验性插件”里启用**自定义插件索引**），
-就能看到 `Grill me` 并一键安装。v0.3.0 的索引钉的是精确 Git commit（仓库直发），所以装到的
+就能看到 `拷问我` 并一键安装。v0.3.0 的索引钉的是精确 Git commit（仓库直发），所以装到的
 就是打过 tag 的那一版；npm 上最新仍是 v0.2.1，等 0.3.0 发布后再把索引切回 npm 源。仓库直发
 索引需要本机的 git 能访问 GitHub。
 
-装完后会热加载生效；建议再开一个新会话，让技能目录重建一次。**Plugins** 里应该能看到 `Grill me`
+装完后会热加载生效；建议再开一个新会话，让技能目录重建一次。**Plugins** 里应该能看到 `拷问我`
 这一行（插件 id `grill-me`）。
 
 > 从 GitHub 安装走的是 `git+https`，需要这台机器的 git 能访问 GitHub。如果报
@@ -68,7 +70,7 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 
 ## 使用
 
-三种触发方式：让它去压测一个方案、给设计挑毛病；直接说 **“grill me”**；或者显式输入
+三种触发方式：让它去压测一个方案、给设计挑毛病；直接说 **“拷问我”**（或英文 **“grill me”**）；或者显式输入
 **`/grill-me`**——这个技能既能被模型调用，也能被你自己调用。
 
 一轮大概是这样：
