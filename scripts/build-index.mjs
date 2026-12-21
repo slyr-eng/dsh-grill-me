@@ -51,14 +51,14 @@ if (useNpm) {
 
 const index = {
   format: 1,
-  title: { en: 'grill-me', zh: 'grill-me' },
+  title: { en: 'grill-me', zh: '拷问我' },
   metadata: {
     categories: { [CATEGORY]: { title: { en: 'Skill', zh: '技能' } } },
   },
   plugins: [
     {
       name: pkg.name,
-      title: { en: 'Grill me', zh: 'Grill me' },
+      title: { en: 'Grill me', zh: '拷问我' },
       description: {
         en: 'Interview your plan or design until every branch of the decision tree is settled. Shows the tree, asks the next 3-4 independent decisions as one batch, looks up what the codebase can answer instead of asking, stops on an explicit condition, and hands back a decision record you can save.',
         zh: '围绕你的方案或设计逐层追问，直到决策树每个分支都定下来。先亮决策树，一次问 3–4 个彼此独立的待定事项，能自己查的不问，满足明确的停止条件就收尾，并输出一份可落盘的决策记录。',
@@ -67,7 +67,7 @@ const index = {
       author: '糖醋里脊',
       homepage: `${REPO_URL}#readme`,
       repository: { url: REPO_URL },
-      metadata: { category: CATEGORY, keywords: ['grill-me', 'skill', 'design-review', 'decision-tree'] },
+      metadata: { category: CATEGORY, keywords: ['grill-me', '拷问我', 'skill', 'design-review', 'decision-tree'] },
       versions: [
         {
           version: pkg.version,
