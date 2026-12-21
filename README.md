@@ -68,6 +68,20 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 
 ## 使用
 
+加载 `grill-me`（模型调用 `skill` 工具，或你输入 `/grill-me`）后，插件会为当前 agent 开启
+受控访谈状态：
+
+- `ask_user_question` 每轮访谈最多执行六批，第七批会在工具执行前被拒绝，并提示按未决分支
+  收尾；同一 `callId` 的重试不重复计数。
+- 访谈期间会拒绝文件写入、编辑、补丁工具，以及可识别的写入型 shell 命令；只读调查仍可使用，
+  `todo_write` 等计划工具不受影响。
+- 你明确说要开始实现、开始写代码，或同意把决策记录存成文件后，写入限制解除；新的
+  “grill me” / `/grill-me` 请求会开始一轮新访谈并重置预算；重新读取技能不会重置预算。
+- agent 释放后状态随之清除，其他会话不受影响。
+
+这些是工具调用层面的兜底：弹窗不可用时的纯文本回退不在六批计数内。提示词里的规则
+（3–4 题一批、停止条件等）仍然生效。
+
 三种触发方式：让它去压测一个方案、给设计挑毛病；直接说 **“grill me”**；或者显式输入
 **`/grill-me`**——这个技能既能被模型调用，也能被你自己调用。
 
@@ -124,7 +138,8 @@ https://raw.githubusercontent.com/slyr-eng/dsh-grill-me/main/index.json
 ### 维护者：发布与索引
 
 ```sh
-node scripts/verify.mjs        # 本地自检，CI 也跑这个
+npm run verify                 # 清单/索引自检 + 运行时守卫对抗测试，CI 也跑这个
+npm run test:runtime-guard     # 只跑守卫对抗测试
 ```
 
 **仓库直发（v0.3.0 当前方式，不发布 npm）**：提交代码并打 tag（例如 `v0.3.0`），用代码提交的完整

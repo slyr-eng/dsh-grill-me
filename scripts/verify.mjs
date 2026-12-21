@@ -65,6 +65,8 @@ if (/!!js/.test(patch)) fail('cordis.patch.yml: must not carry evaluated express
 
 // --- skill frontmatter ------------------------------------------------------
 const skill = read('skills/grill-me/SKILL.md')
+const skillBytes = Buffer.byteLength(skill.replace(/\r\n/g, '\n'), 'utf8')
+if (skillBytes > 8192) fail(`SKILL.md: ${skillBytes} UTF-8 bytes exceeds the 8192-byte budget`)
 const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(skill)?.[1]
 if (frontmatter === undefined) fail('SKILL.md: missing YAML frontmatter')
 else {

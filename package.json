@@ -31,7 +31,8 @@
   },
   "icon": "icon.svg",
   "scripts": {
-    "verify": "node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs && node scripts/test-runtime-guard.mjs",
+    "test:runtime-guard": "node scripts/test-runtime-guard.mjs",
     "build:index": "node scripts/build-index.mjs"
   },
   "files": [
