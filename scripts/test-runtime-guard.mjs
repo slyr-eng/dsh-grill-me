@@ -264,7 +264,7 @@ function startInterview (h) {
   ])
   await h.turnStopping()
   assert.equal(h.steers.length, 1)
-  assert.match(h.steers[0].content[0].text, /These user answers delegated a choice/)
+  assert.match(h.steers[0].content[0].text, /These user answer excerpts delegate a choice/)
   assert.match(h.steers[0].content[0].text, /Do NOT downgrade/)
 }
 
@@ -279,7 +279,7 @@ function startInterview (h) {
   ])
   await h.turnStopping()
   assert.equal(h.steers.length, 1, 'delegation inside a tool result must trigger the audit')
-  assert.match(h.steers[0].content[0].text, /These user answers delegated a choice/)
+  assert.match(h.steers[0].content[0].text, /These user answer excerpts delegate a choice/)
 }
 
 // A goal/hard-constraint change also triggers the audit even without an explicit delegation phrase.

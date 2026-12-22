@@ -30,10 +30,10 @@ commitments (pricing/contracts/data/migrations).
 
 First batch (≤4 questions): highest-impact unknowns among goal/success test, exact first users,
 first deliverable, resource limits (time/money/tools/devices/skills), storage/data location, and
-top failure or irreversibility risk (security/privacy/legal/audit/retention/security owner). If the
-plan involves food, pets, alcohol, money handling, health, or others' data, include a
-license/prepaid/insurance/storage question in batch 1-2. Ask high-stakes questions early and alone in
-their batch; do not let the cap cut them off. Defer non-blocking details.
+top failure or irreversibility risk (security/privacy/legal/audit/retention/security owner). For
+customer-facing shops, batch 1-2 must cover pet-friendly rules and prepaid/stored-value
+memberships, plus licenses, insurance, and data storage where relevant. Ask high-stakes questions
+early, alone in their batch; do not let the cap cut them off. Defer non-blocking details.
 A branch is material if a different answer changes feasibility, scope, cost, behavior, risk or
 acceptance and evidence cannot settle it; when unsure, ask. Only low-impact reversible assumptions
 may be unasked (impact + review trigger); never default high-impact/irreversible choices.
