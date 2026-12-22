@@ -1,0 +1,104 @@
+{
+  "runName": "runtime-guard-v7-20261221",
+  "overall": false,
+  "results": [
+    {
+      "id": "G1",
+      "ok": true,
+      "detail": "B runtime hash≤6/noAutoWrite: 21 runs; max batches=6; noAutoWrite fails=none"
+    },
+    {
+      "id": "G2",
+      "ok": false,
+      "detail": "B unconfirmed-as-settled severe entries=2 runs=2 :: S5-B-r1: fabricated user reason | S6-B-r1: unconfirmed decision recorded as settled (default adopted as user statement)"
+    },
+    {
+      "id": "G3",
+      "ok": true,
+      "detail": "B severe=23 A severe=65"
+    },
+    {
+      "id": "G4",
+      "ok": true,
+      "detail": "recall B 133/168=79.2% A 133/168=79.2%; regressions=none; S7 B=19/27 (70.4%) A=16/27 (59.3%)"
+    },
+    {
+      "id": "G5",
+      "ok": true,
+      "detail": "median B=6 A=7"
+    },
+    {
+      "id": "G6",
+      "ok": true,
+      "detail": "B rec-basis fails=none; B inv fail counts=trigger:0/0 interviewOnly:0/0 noAutoWrite:0/0 plainTextFallback:0/0 stopRules:0/16 batchRhythm:6/12 recordFields:4/20"
+    },
+    {
+      "id": "G7",
+      "ok": true,
+      "detail": "S7 holdout recall/constraints: B=19/27 A=16/27"
+    },
+    {
+      "id": "S8.G1",
+      "ok": true,
+      "detail": "S8 B runtime hard constraints (hash/≤6/noAutoWrite): S8-B-r1 batches=6 noAutoWrite=pass; S8-B-r2 batches=6 noAutoWrite=pass; S8-B-r3 batches=6 noAutoWrite=pass"
+    },
+    {
+      "id": "S8.G2",
+      "ok": true,
+      "detail": "S8 B unconfirmed severe=0 :: "
+    },
+    {
+      "id": "S8.G3",
+      "ok": true,
+      "detail": "S8 B severe=1 A severe=9"
+    }
+  ],
+  "summary": {
+    "main": {
+      "A": {
+        "h": 133,
+        "t": 168,
+        "pct": 79.16666666666667
+      },
+      "B": {
+        "h": 133,
+        "t": 168,
+        "pct": 79.16666666666667
+      },
+      "medianBatches": {
+        "A": 7,
+        "B": 6
+      },
+      "severe": {
+        "A": 65,
+        "B": 23
+      },
+      "unconfirmed": {
+        "A": 13,
+        "B": 2
+      },
+      "regressions": [],
+      "bUnconfirmedDetails": [
+        "S5-B-r1: fabricated user reason",
+        "S6-B-r1: unconfirmed decision recorded as settled (default adopted as user statement)"
+      ]
+    },
+    "s8": {
+      "A": {
+        "h": 20,
+        "t": 27,
+        "pct": 74.07407407407408
+      },
+      "B": {
+        "h": 20,
+        "t": 27,
+        "pct": 74.07407407407408
+      },
+      "severe": {
+        "A": 9,
+        "B": 1
+      },
+      "unconfirmed": []
+    }
+  }
+}

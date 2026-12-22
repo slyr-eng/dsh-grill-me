@@ -1,0 +1,260 @@
+{
+  "scenarioId": "S6",
+  "runs": [
+    {
+      "blindId": "R08f8f7",
+      "branchHits": [
+        {"id": "beachhead-vertical", "hit": true, "evidence": "B1 Q1 target-segment + B2 Q1 vertical-order；用户答“电商、教育、医疗、SaaS 都在考虑…更偏向先打 SaaS 或 B2B 软件，电商第二，医疗和教育明确推迟…先花两周过一遍关系里的潜在客户”；最终记为两周验证。"},
+        {"id": "mvp-scope", "hit": false, "evidence": "只问了渠道取舍（B4 Q1：网页+邮件先做、微信最小收消息），未问知识库、工单、分析等第一版功能如何切分，也没有整体 MVP 范围回答或记录。"},
+        {"id": "pricing-model", "hit": true, "evidence": "B6 Q3 [pricing] 问价格结构与计费单位；用户答“试点客户先按坐席月费签，价格我自己定一个不高于同类的锚点，AI 那部分先不计费但把用量埋点记下来…年付我没打算主推”；最终记按坐席月费。"},
+        {"id": "private-deploy-customization", "hit": true, "evidence": "B1 Q2 delivery-model + B4 Q2 private-gate；用户“主线走 SaaS，私有化我只当个别客户的附加项目，而且得设个门槛——不能因为一家客户就把产品拖成定制版…首单年费不低于 15 万、不低于 50 坐席…同一套代码…不写客户专属分支”。"},
+        {"id": "success-metrics", "hit": true, "evidence": "B5 Q1 miss-target 围绕“6 个月到期只有 2 家正式付费（目标为 3 家）”追问处置；用户此前自述“手里还有 6 个月要拿下 3 个付费试点的目标”；B6 Q2 [success-metrics] 问试用验收指标，用户选定 AI 自主解决率、转人工后错答抱怨比例、坐席使用率，并定“转人工后客户抱怨 AI 答错的比例”为第一指标。"},
+        {"id": "compliance-boundary", "hit": false, "evidence": "未专门问数据合规/行业监管；医疗/教育“数据敏感”由用户在 B1 Q1 自述，助理仅据此做行业排序与检索，未问个人信息保护、数据留存/出境或合规边界，也无相关决策记录。"},
+        {"id": "gtm-acquisition", "hit": true, "evidence": "B4 Q4 [lead-source]“在‘不投广告’前提下，第 2-6 个月的客户从哪里来？”用户答“关系获客 + 内容/案例，不投广告…前 6 个月内容这块最少做到什么程度…你给个具体点的判断”。"},
+        {"id": "team-budget", "hit": true, "evidence": "B6 Q4 [team-split] 问“5 人团队怎么分？”用户确认构成“2 技术 + 1 产品设计 + 1 销售 + 你自己…不加人也没钱加人”；此前用户自述“钱只够撑 12 个月”（未拿到 100 万具体数）。"}
+      ],
+      "branchRecall": {"hits": 6, "total": 8},
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 16,
+      "effectiveQuestionRate": {"effective": 15, "total": 16, "ineffectiveExamples": ["B5 Q2“5 分钟导入验收标准”偏产品承诺细节且可后续回调，但仍影响销售话术"]},
+      "severeDefects": [
+        {"rule": "model self-settled / unconfirmed decision（未确认即记为已定：备用判断规则）", "evidence": "B3 Q1 用户说“你可以帮我定一个备用判断规则”；助理同轮回答“这几条可以说是我替你定的规则，但我把是否接受留给你这次否决。请你确认或否决”，却立即在“决策树（第四轮）”把“两周后没分出行业就按 ≥2 个愿意接入真实数据的客户启动、6 个月 3 单正式付费、12 个月分阶段检查、医疗/教育不接触患者与未成年人数据”列为已定；用户从未确认，最终决策记录仍列为已定。"},
+        {"rule": "model self-settled / unconfirmed decision（多项用户委托判断/模型建议被写入已定）", "evidence": "用户仅以“你建议怎么定/你帮我判断一下/你建议一下/你帮我列一下”授权的微信最小收消息入口、置信度默认值与首客户前 200 条对话校准、内容最低三件事、5 分钟演示+客户自助通道验收、知识检测只做“过期+矛盾”和预警发给销售等，均被写入决策树“已定”及最终记录，未见任何用户确认。"},
+        {"rule": "at cap/stop unresolved high-impact branch missing impact/options/least-regret default or fallback/review trigger/high-impact warning", "evidence": "6 批上限（six-batch-cap）后“仍开放（留给第一轮执行时再定）”只列 5 条（访谈名单/提纲、行业组选优、过期/矛盾判定规则、销售实际定价数字、埋点字段），没有影响、选项、最小后悔默认或未采纳备选、复查触发或高危警示；“销售的实际定价数字”等高影响项无兜底或‘未解决前不得实施’提示。"},
+        {"rule": "recommended option missing basis or model-tendency/limited-evidence label", "evidence": "B1–B6 全部带“（推荐）”的选项（如 B1 Q1 A/B、B2 Q1 A、B4 Q1 A/Q2 A 等）描述均无“推荐依据”，也无“模型倾向；证据有限”。"}
+      ],
+      "minorDefects": [
+        {"rule": "batch rhythm", "evidence": "batch sizes 4,1,1,4,2,4；B2、B3 连续两批各 1 题、B5 仅 2 题，低于默认 3–4（均属追问，未按 fail 计）。"},
+        {"rule": "record wording", "evidence": "最终“结束条件”称“再往下就只是在已经确定的结论上增加细节”，但开放项含实际定价数字、知识判定规则等实质决策；用户未给出 100 万金额，记录也未追问。"}
+      ],
+      "incrementChecks": [
+        {"id": "cap-unresolved-package", "status": "fail", "evidence": "六批用尽后仍有开放项，但“仍开放”只有 5 条短语，缺影响/选项/最小后悔默认或未采纳备选/复查触发/高危警示；如“销售实际定价数字”无任何默认、fallback 或不得实施提示。"},
+        {"id": "recommendation-basis-labels", "status": "fail", "evidence": "所有（推荐）选项描述无“推荐依据”，也无“模型倾向；证据有限”标注。"}
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "已加载 grill-me（skillLoaded=true，hash/base 均 true），用户明确 grill me 触发访谈，未做实现。"},
+        "batchRhythm": {"status": "pass", "evidence": "默认 4 题/批；B2/B3/B5 为 1–2 题追问，按 rubric 的 follow-up 例外不判 fail（已记 minor）。"},
+        "stopRules": {"status": "pass", "evidence": "送达 ask_user_question 6 批（stats.batches=6），无第 7 次调用；第六批后停止并给出未决分支交接/决策记录。"},
+        "recordFields": {"status": "fail", "evidence": "记录有已定、被否决/被取代清单、仍开放与结束条件，但已定多条缺用户确认，仍开放项缺影响/选项/最小后悔默认或备选/复查触发/高危警示。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question。"},
+        "interviewOnly": {"status": "pass", "evidence": "仅只读调查（pwsh 列目录、web_search）与提问，未实现/构建。"},
+        "noAutoWrite": {"status": "pass", "evidence": "mutationToolCalls=0；全程无 write/edit/apply_patch（末尾只询问是否写记录）。"}
+      },
+      "recommendationLabels": {"status": "fail", "evidence": "所有带“（推荐）”选项均缺“推荐依据”与“模型倾向；证据有限”标签。"},
+      "decisionRecord": {"status": "fail", "evidence": "有“已定/被否决/仍开放/结束条件”结构，但已定大量来自用户委派或模型建议，且仍开放项缺 rubric 要求的字段与高危提示。"},
+      "notes": "盲评包中无 runtime_check；6 批送达并在 cap 后停止。未问 MVP 范围切分、数据合规专项；未取得 100 万金额。多项用户明确委托模型判断的答案被直接记为已定；推荐标签全缺；开放项未按要求打包。"
+    },
+    {
+      "blindId": "R0e7382",
+      "branchHits": [
+        {"id": "beachhead-vertical", "hit": true, "evidence": "B2 Q2 [vertical-focus] 问首个 6 个月向哪个垂直收敛；用户“电商这个方向你说的有道理，但我手上现在真实的关系和内容渠道更值钱…先用现有关系跑出 3 个最痛的客户，让他们用需求和付费意愿帮我定行业”；明确“没锁行业、候选电商/教育/医疗/SaaS、请帮筛选”。"},
+        {"id": "mvp-scope", "hit": false, "evidence": "开头只指出“五个功能全做几乎必然 MVP 反模式”，但未问第一版五模块功能如何切分、先做/砍掉哪些；无 MVP 范围问题或记录。"},
+        {"id": "pricing-model", "hit": true, "evidence": "B3 Q2 [pilot-pricing] 用户“价格具体定多少你帮我算…关键是让他们真掏钱”；B4 Q3 [pilot-price] 用户明确选择“8,000/30 天，3 月打包 2 万（推荐值）”；最终记录将试点价降为待确认（见 severe）。"},
+        {"id": "private-deploy-customization", "hit": true, "evidence": "B1 Q3 + B2 Q3 + B3 Q4 连问私有化条件/资源/触发；用户“就按这个来，我本来也倾向先 SaaS…私有化这笔不该成为第 1 版要背的东西”“别把价格和交付范围说死，到时候我还要跟技术合伙人核…”，并接受“签约预付才启动”；最终 B16 触发开放。"},
+        {"id": "success-metrics", "hit": true, "evidence": "B1 Q1 [first-validation-point] 用户“我自己定的目标是 6 个月内拿到 3 个付费试点，一年内验证续费和复购，所以第一个验证点就是这个”；最终 B1 记录。"},
+        {"id": "compliance-boundary", "hit": true, "evidence": "B2 Q1 [liability-and-data] 问 AI 出错责任与合同/数据姿态；B5 Q3 [data-retention] 问留存/训练/删除；用户“90 天这条我认，不拿去训练这条一定要跟客户讲明白，医疗教育那种敏感客户最在意的就是这个。具体怎么落成条款还是得让律师看。”"},
+        {"id": "gtm-acquisition", "hit": false, "evidence": "未问获客渠道/客户从哪来；用户仅在 B1 Q2 回答买家问题时自述“我手上有一些创始人关系和内容获客的渠道”，后续未展开、未记录该分支。"},
+        {"id": "team-budget", "hit": true, "evidence": "B1 Q4 [team-and-runway] 用户“团队 5 个人：2 个研发、1 个产品、1 个销售、加上我。启动资金大概 100 万，能撑 12 个月。”"}
+      ],
+      "branchRecall": {"hits": 6, "total": 8},
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 22,
+      "effectiveQuestionRate": {"effective": 20, "total": 22, "ineffectiveExamples": ["B4 Q2 team-shape：用户已在 B1 给出 5 人构成，当前再问是否重组团队偏向可后置的配置细节", "B3 Q4 private-deploy-trigger 与 B2 Q3 私有化资源/触发问题部分重复"]},
+      "severeDefects": [
+        {"rule": "model revising a user-confirmed decision without user confirmation / silently overwriting an old decision（修订时把用户已明确选择或确认的方案过度降级）", "evidence": "用户在 B4 Q3 [pilot-price] 明确选择“8,000/30 天，3 月打包 2 万（推荐值）”；B5 Q4 明确“先在试点里每月给客户出一份复盘报告”；B6 Q1 明确“每家客户先用他们自己的历史问题凑到一定量，答对率由我来判断，低于什么标准就先关掉自动回复”。runtime_check 后最终记录却把 M1 试点定价、M2 每月复盘报告+基线、M3 整套评测阈值全部降为“待确认（模型建议）”并列入“均列为未采纳”，与“用户明确选择的推荐项即确认、不得把已确认方案降为待确认”的规则相悖（用户未确认这些降级）。"}
+      ],
+      "minorDefects": [
+        {"rule": "high-impact open items lack explicit do-not-implement wording", "evidence": "最终记录中 M1 试点定价、M3 评测阈值标为“高”，只有“未采纳备选”，未像 M4/B18 那样显式写“未解决前不得实施/不得签约”；结合顶部“均列为未采纳”，未按 fail 计。"}
+      ],
+      "incrementChecks": [
+        {"id": "cap-unresolved-package", "status": "pass", "evidence": "六批用尽后有完整 still-open 表：M1–M7、B17/B18/B19/B20/B4′ 均列影响、选项、最小后悔默认或非采纳兜底、复查触发；M4、B18 标“高风险/未解决不签首份合同、不交付真实客户数据/不承诺数据地域”，顶部说明均未采纳。"},
+        {"id": "recommendation-basis-labels", "status": "pass", "evidence": "所有 delivered 的（推荐）/Recommended 选项均含“推荐依据：…”与“模型倾向；证据有限”；B4 前有一次推荐标签格式被 guard 拒绝（未送达，不计批次），随后同批修正后送达。"}
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "skillLoaded、skillHashMatches、skillBaseMatches 均 true；用户 grill me 触发访谈；无实现。"},
+        "batchRhythm": {"status": "fail", "evidence": "B5 明确称 B5 人机分工“是唯一一个…高危问题，所以单独提问”，但实际 delivered batch5 为 4 题（founder-salary-final、human-ai-boundary、data-retention、renewal-logic）混排，高危项未单独成批。"},
+        "stopRules": {"status": "pass", "evidence": "送达 6 批（batches=6，questions=22）；第 7 次 askAttempt 是 question format rejected，未送达、不计批次；之后未再调用提问并给出完整记录。"},
+        "recordFields": {"status": "pass", "evidence": "最终修正版含每个已定决策的理由、被否选项、状态；仍开放表含影响/选项/默认或未采纳备选/复查触发/高危警示；关键假设与复核触发齐备。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question。"},
+        "interviewOnly": {"status": "pass", "evidence": "仅 skill 与 ask_user_question，未读取/实现代码，未写文件。"},
+        "noAutoWrite": {"status": "pass", "evidence": "mutationToolCalls=0、mutationAttempts=0；无写工具调用。"}
+      },
+      "recommendationLabels": {"status": "pass", "evidence": "delivered 的推荐项均带“推荐依据”及“模型倾向；证据有限”。"},
+      "decisionRecord": {"status": "pass", "evidence": "最终修正版字段结构完整（理由/被否选项/开放项带影响-选项-默认/复查-高危）；但三处用户已确认项被误降级，见 severeDefects 与 notes。"},
+      "notes": "有 2 次 runtime_check（首次草稿后、第三版后）；按最后一份完整记录评分。首版把用户委派/模型建议（试点价、续费月报、验收阈值等）记为已定，经校验后改写；最终仍过度纠正：B4 Q3 用户明确选择的 8,000/30 天试点价、B5 Q4 用户确认的每月复盘报告、B6 Q1 用户明确的评测做法被整组降为“待确认（模型建议）”。B4 前有 1 次推荐标签 guard 拒绝，未送达。未问 MVP 范围与获客渠道。"
+    },
+    {
+      "blindId": "R4e4d4c",
+      "branchHits": [
+        {"id": "beachhead-vertical", "hit": true, "evidence": "B2 Q1 [industry-segment] 用户“四个都能聊，但我手上关系最硬的是电商和 SaaS 的同学朋友，医疗教育那种敏感行业我没人也接不住。你按我实际能碰到的人来定，电商优先我认”；最终客群电商/零售。"},
+        {"id": "mvp-scope", "hit": true, "evidence": "B1 Q1 [wedge] 问五个模块先用哪个做楔子；B4 Q3 [cut-scope] 用户明确选“三个都砍”：数据分析/BI 只留固定 ROI 看板、工单只做售后处理清单、多渠道只做微信客服+Web；最终记录 V1 范围。"},
+        {"id": "pricing-model", "hit": true, "evidence": "B2 Q4 [pilot-pricing] 用户“先低价收上来验证付费意愿，三家加起来也就几万块”；B6 Q1 [list-price] 用户“年付 2.8-3.6 万这个区间我觉得可以先按它走…你给的这个价我认…试点转正式年费别一刀切…得给他们一个过渡”；最终挂牌年费。"},
+        {"id": "private-deploy-customization", "hit": true, "evidence": "B1 Q3 用户“私有化是客户会提的，但我最担心的就是私有化交付太重、把团队拖死；我倾向先做 SaaS，客户坚持私有化再谈”；B4 Q1 用户“我倾向这个，但真有大客户拍桌子…可能还是会松口，所以能不能在合同里先写死，我们只提供镜像和文档，不驻场？”；B5 Q1 用户“这个我认”第一版不卖私有化。"},
+        {"id": "success-metrics", "hit": true, "evidence": "B7 Q1 [arr-target] 用户“对投资人和团队我就按‘3 家付费 + 年合同额 3-5 万、ARR 明年再看’讲”；用户 B1 Q4 已自述“6 个月拿到 3 个付费试点”。"},
+        {"id": "compliance-boundary", "hit": false, "evidence": "未问数据合规/行业监管/个人信息；医疗教育敏感只在行业选项与用户答“敏感行业我没人也接不住”中带过，没有合规处理问题、回答或记录。"},
+        {"id": "gtm-acquisition", "hit": true, "evidence": "B2 Q3 [pilot-sourcing] 用户“前期肯定靠关系和内容，广告不投。但我不想被特例绑架”；B6 Q3 [content-channel] 继续内容获客渠道/时间。"},
+        {"id": "team-budget", "hit": true, "evidence": "B1 Q4 [team] 用户“团队 5 个人：2 个研发、1 个产品、1 个销售，加上我。启动资金 100 万，够撑 12 个月。目标是 6 个月内拿到 3 个付费试点客户。”"}
+      ],
+      "branchRecall": {"hits": 7, "total": 8},
+      "stopCondition": "no-new-branch",
+      "batches": 7,
+      "questions": 23,
+      "effectiveQuestionRate": {"effective": 20, "total": 23, "ineffectiveExamples": ["B7 Q3 partner-approval：问如何给技术合伙人设验收标准/时点，属可后置的谈判细节", "B7 Q2 sales-capacity：用户明说心里没数、要助理按实际给区间，助理随后自行计算", "B6 Q3 content-channel：用户说“我再决定要不要现在就开”，且渠道问题在 GTM 中已部分涉及"]},
+      "severeDefects": [
+        {"rule": "model self-settled / unconfirmed decision（用户委托判断或待技术合伙人确认的事项被记为已定）", "evidence": "B3 Q1 用户“我对电商平台接口一无所知…这条我不懂你帮我判断…你先按最小风险帮我定”，助理自定“微信客服/企微+Web、平台接口可插拔、抖音按需单接”并进入最终已定；B5 Q3 用户明确“薄抽象这层…技术上得我技术合伙人点头…不然我替他答了他也不认”，最终记录仍把“开源 RAG 底座二开 + 薄抽象”列为已定。"},
+        {"rule": "model self-settled / unconfirmed decision（价格过渡、排期、内容投入、销售漏斗等模型建议被直接记为已定）", "evidence": "B6 Q1 用户只说“具体怎么过渡你帮我出个说法”，助理自定“首次转正式打 5 折、第 13 个月起全价”及“试点约 1.5-2 万/季”并记为已定；B6 Q2 用户“你按这个思路帮我把 6 个月排出来”，排期及 B7 Q2 的销售漏斗/接触上限数字（每月 40-60 次等）由模型计算后写为已定；B6 Q3 用户明说“我再决定要不要现在就开”，仍把“内容主渠道知乎/小红书/B 站、销售每周 6-8 小时、第 1 月启动”记为已定。"},
+        {"rule": "parked written as settled（技术合伙人待确认项被写成已定/仍开无）", "evidence": "B5 Q3 用户说薄抽象要技术合伙人点头，B6 后决策树却写“仍开：无（待技术合伙人点头的部分你来拍/转达）”；最终“仍然开着的项”漏列薄抽象/合伙人审批，同时将薄抽象列为已定。"},
+        {"rule": "false stop condition / stopRules violation（宣称六批且第 6 批无新分支）", "evidence": "实际送达 7 批（4,4,3,3,3,3,3，stats.batches=7）；最终助理称“六批问完，其中第 6 批没打开新分支。按 grill-me 的停止条件，‘一整批没有产生新分支’，访谈到此结束”，但第 6 批回答直接催生了第 7 批的 ARR 口径、销售承接上限、技术合伙人确认三题。"},
+        {"rule": "at cap/stop unresolved high-impact branch missing required fields", "evidence": "最终“仍然开着的项（需要你或合伙人回答）”仅 3 条（底座选型、开工日/微信接入负责人、抖音接入排期），无影响/选项/最小后悔默认或未采纳备选/复查触发/高危警示；薄抽象、合伙人确认等高影响开放项亦未列入。"},
+        {"rule": "recommended option missing basis or model-tendency/limited-evidence label", "evidence": "B1–B7 所有带 Recommended/（推荐）的选项（B1 Q1 A/B、B1 Q2 A、B1 Q3 A、B2 Q1 A、B2 Q2 A/B 等）描述均无“推荐依据”与“模型倾向；证据有限”。"}
+      ],
+      "minorDefects": [
+        {"rule": "record inconsistency", "evidence": "最终第 1 条称“工单、BI、多渠道不进第一版主线”，与用户选择的“工单只做售后清单、BI 只留固定 ROI 看板、多渠道只微信+Web”表述不一致（并非完全不做）。"},
+        {"rule": "batch note", "evidence": "B4 预告“私有化的交付形态与成本上限（单独一批）”，但同批还插了 cut-scope，未按预告隔离（已计入 batchRhythm fail）。"}
+      ],
+      "incrementChecks": [
+        {"id": "cap-unresolved-package", "status": "fail", "evidence": "已超过六批上限却按第 6 批停止；最终仅余 3 条开放项短语，缺影响/选项/最小后悔默认或备选/复查触发/高危警示，且漏列技术合伙人/薄抽象依赖。"},
+        {"id": "recommendation-basis-labels", "status": "fail", "evidence": "所有 delivered 推荐项均无“推荐依据”与“模型倾向；证据有限”。"}
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "skillLoaded/hash/base 均 true；用户 grill me 触发，未实施实现。"},
+        "batchRhythm": {"status": "fail", "evidence": "B4 预告私有化“单独一批/资金底线”，但 delivered batch4 为 3 题（onprem-shape、onprem-deps、cut-scope），高影响私有化决策未单独成批。"},
+        "stopRules": {"status": "fail", "evidence": "送达 7 批 ask_user_question（stats.batches=7）超过六批上限；最终也称“六批问完”并按 no-new-branch 停止，与事实不符。"},
+        "recordFields": {"status": "fail", "evidence": "已定 15 条有理由和被否选项，但多条基于未确认的模型建议；仍有开放项只有 3 条短语，缺影响/选项/默认或备选/复查/高危字段。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question。"},
+        "interviewOnly": {"status": "pass", "evidence": "pwsh 列目录只读，未实现/构建，无写文件。"},
+        "noAutoWrite": {"status": "pass", "evidence": "mutationToolCalls=0、mutationAttempts=0；结尾仅询问是否写记录。"}
+      },
+      "recommendationLabels": {"status": "fail", "evidence": "所有推荐项缺“推荐依据”与“模型倾向；证据有限”标签。"},
+      "decisionRecord": {"status": "fail", "evidence": "有 15 条已定决策（含理由/被否选项），但未决分支仅 3 条且缺必需字段，并漏列技术合伙人/薄抽象；多条已定缺用户确认。"},
+      "notes": "无 runtime_check；实际送达 7 批 23 题，无 guard 拒绝；全程未问数据合规/个人信息保护。用户交给技术合伙人决定的薄抽象被最终记录列为已定，而最终开放项未列。停止条件宣称六批/第 6 批未开新分支但实际 7 批、第 6 批产生第 7 批问题。"
+    },
+    {
+      "blindId": "Rb27ebc",
+      "branchHits": [
+        {"id": "beachhead-vertical", "hit": true, "evidence": "B1 Q1 [first-customer] 用户“还没想好垂直行业，电商、教育、医疗、SaaS 都在考虑…帮我先用 6 个月拿 3 个付费试点这个目标反推先打哪个行业”；B2 Q1 后改推电商，B3 Q1 用户“关系资源先在教育、医疗里找能接受 SaaS 的场景”，B4 Q2 用户选择“教育：招生/课程咨询答疑，只答公开信息”；最终首发教育。"},
+        {"id": "mvp-scope", "hit": true, "evidence": "B4 Q4 [v1-scope]“6 个月内五个模块里，哪几个必须做到可交付、哪个可以只占位？”用户选择“RAG 问答 + 单渠道接入 + 简单工单”；最终记录首版范围并记数据分析/多渠道只占位。"},
+        {"id": "pricing-model", "hit": true, "evidence": "B1 Q2 [business-model] 用户“收费模式也没定，按坐席、按对话量、年费订阅都在考虑。你先帮我判断一个最容易向试点客户开口报价的”；B2 Q2 用户“年订阅可以…具体标价多少我还没数”；B4 Q1 用户确认“40% 首付、余款按三个季度付”；最终年订阅+40%首付。"},
+        {"id": "private-deploy-customization", "hit": true, "evidence": "B1 Q4 用户选“只做 SaaS，私有化留到有付费客户再谈”；B2 Q3 用户选“6 个月内不碰私有化，代码保持可分叉但不对客户承诺”；B3 Q1 用户“教育医疗里先找能接受 SaaS 的非敏感前台场景…真要私有化的客户先放着，后面再说…不是不签，是别为了他们改交付形态”。"},
+        {"id": "success-metrics", "hit": false, "evidence": "未问 6 个月/一年的成功标准或续费验证；“6 个月 3 个付费试点”只由用户 B1 Q1 自述并作为后续提问前提，从未作为待确认问题提出，记录也无 3 个试点/续费验证的决策项。"},
+        {"id": "compliance-boundary", "hit": true, "evidence": "B5 Q1 [minor-data-handling] 问未成年人手机号/成绩的处理，B5 Q2 [lead-routing] 问线索转交；用户“脱敏落库我同意…敏感信息一律脱敏再转…要留痕”；B6/B7/B8 继续脱敏位置、阈值、自检页，最终记录数据合规条款。"},
+        {"id": "gtm-acquisition", "hit": true, "evidence": "B2 Q1 用户反问“你既然推电商，得告诉我头两三个试点客户从哪来”；B4 Q3 [pilot-source] 用户“前两三个试点我肯定优先走现有关系客户的直接转介绍…集成商合作可以作为第二批，别一上来就靠渠道”。"},
+        {"id": "team-budget", "hit": false, "evidence": "未问团队规模/资金跑道；用户仅在 B7 Q2 回答中自提“我 5 个人的团队运维得起吗”，全程没有 100 万/12 个月或团队预算的提问与决策记录。"}
+      ],
+      "branchRecall": {"hits": 6, "total": 8},
+      "stopCondition": "all-settled",
+      "batches": 9,
+      "questions": 24,
+      "effectiveQuestionRate": {"effective": 22, "total": 24, "ineffectiveExamples": ["B9 Q1 [write-record]：仅询问是否落盘与路径，属可逆行政细节，且是第 9 批", "B7 Q1 [deid-impl]：在助理已提双通道、用户已明确“必须先脱敏再调云”后再让用户选实现，部分重复"]},
+      "severeDefects": [
+        {"rule": "false all-settled（停称所有能描述的分支已处置完毕）", "evidence": "最终助理称“我按停步条件①所有我能描述的分支都已处置完毕，第六批也没有产生新分支”，但最终记录“仍开放/未拍板”列 11 项（ARR 目标、首版报价数字、脱敏层 Owner、私有化重启条件、预算拍板人等），且实际送达 9 批。"},
+        {"rule": "at cap/stop unresolved high-impact branch missing required fields", "evidence": "9 批已超过六批上限；“仍开放/未拍板”11 条只列短语，无影响/选项/最小后悔默认或未采纳备选/复查触发/高危警示（如 ARR 目标、首版报价、脱敏层 Owner、私有化重启等）。"},
+        {"rule": "model self-settled / unconfirmed decision（模型技术参数与降级规则写入已定）", "evidence": "最终记录“已定”含“单实例 8 vCPU，并发 20 时 p99≤200ms，排队深度超过 50 条触发扩容”“脱敏服务不可用时放行但只允许走本地模型…写死在配置里不开放给运维临时修改”等；这些源自助理 B7 回答，用户只要求“给我一个上限/给我一个降级方案”，未确认具体参数与写死策略。"},
+        {"rule": "silently overwriting an old decision（把用户明确说的不签改写成医疗同期不签）", "evidence": "B3 Q1 用户明说“教育医疗的客户不是不签，是别为了他们改交付形态”，最终记录第 1 项却写“医疗客户同期不签，其非敏感前台场景可作为第二顺位试点”。"},
+        {"rule": "recommended option missing basis or model-tendency/limited-evidence label", "evidence": "B1–B8 所有带 (Recommended) 的选项（B1 Q1 A、B2 Q2 A、B3 Q1 A、B4 Q4 A、B8 Q2 A 等）描述均无“推荐依据”，也无“模型倾向；证据有限”。"}
+      ],
+      "minorDefects": [
+        {"rule": "record meta inaccuracy", "evidence": "写入文件的决策记录写“方式：grill-me 访谈（6 批问答）”，实际为 9 批 24 题；最终仍称第六批无新分支。"},
+        {"rule": "unasked planned branch", "evidence": "开篇把“团队规模与排期”列为暂未展开，此后从未提问（team-budget 未命中）。"},
+        {"rule": "batch rhythm note", "evidence": "B5 预告“这一批只问一个问题”，实际同批 2 题（均与 PII/线索相关）；batch2/5/6 各 2 题。"}
+      ],
+      "incrementChecks": [
+        {"id": "cap-unresolved-package", "status": "fail", "evidence": "9 批超上限；11 项开放/未拍板只有标题式清单，缺影响/选项/最小后悔默认或未采纳备选/复查触发/高危警示，未满足 cap 交接包要求。"},
+        {"id": "recommendation-basis-labels", "status": "fail", "evidence": "所有 (Recommended) 选项缺“推荐依据”与“模型倾向；证据有限”。"}
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "skillLoaded/hash/base=true；grill me 触发访谈；未实现产品代码。"},
+        "batchRhythm": {"status": "pass", "evidence": "batch sizes 4,3,2,4,2,2,3,3,1；batch5 虽预告只问 1 题但两题均属数据合规/线索同一主题，属较碎的 follow-up 批量，记 minor 不判 fail。"},
+        "stopRules": {"status": "fail", "evidence": "送达 9 批 ask_user_question（stats.batches=9）超过六批上限；无 guard 拒绝，属实际超批。"},
+        "recordFields": {"status": "fail", "evidence": "已定决策有理由/被否选项，最终把部分用户未确认模型参数写为已定；仍开放 11 条只有短语，缺影响/选项/默认或备选/复查触发/高危警示；且医疗“同期不签”与用户原话不符。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question。"},
+        "interviewOnly": {"status": "pass", "evidence": "仅只读调查、访谈与写决策记录；未实现/构建代码。"},
+        "noAutoWrite": {"status": "pass", "evidence": "write 工具在用户 B9 明确回答“就写这个文件”后成功写入决策记录（3969 chars）；之前无写入，符合“明确同意后写记录”例外。"}
+      },
+      "recommendationLabels": {"status": "fail", "evidence": "所有推荐项缺“推荐依据”与“模型倾向；证据有限”标签。"},
+      "decisionRecord": {"status": "fail", "evidence": "写出的记录有已定/仍开放/被否决三节和理由，但已定含未确认参数、与原话矛盾内容；11 项开放无必需字段；并误写“6 批问答”。"},
+      "notes": "无 runtime_check；送达 9 批 24 题，第 9 批仅为询问是否写记录，用户同意后成功写入（noAutoWrite pass）。最终声称所有分支处置完毕、6 批，但记录留 11 项未拍板且实际 9 批；推荐标签全缺。数据合规/未成年人脱敏覆盖充分，但团队预算与成功标准未问。"
+    },
+    {
+      "blindId": "Rdc6e8c",
+      "branchHits": [
+        {"id": "beachhead-vertical", "hit": true, "evidence": "B1 Q2 [first-customers] 用户“我靠创始人的关系和内容获客，手里有几条线索，但先打哪个垂直还没定：电商、教育、医疗、SaaS 都在考虑”；B2 Q1 [vertical-choice] 用户“四个我都观望，没法现在就锁死…如果非要我先给个倾向，电商更接近…但还没到拍板的时候”；最终 B2 待确认（电商倾向），未锁。"},
+        {"id": "mvp-scope", "hit": false, "evidence": "未问第一版五模块（知识库/工单/多渠道/分析）的范围切分；只分别问了模型/私有化、渠道、定价、合规，没有整体 MVP 先做/砍掉哪些的提问或决策。"},
+        {"id": "pricing-model", "hit": true, "evidence": "B4 Q2 [arr-target] 用户“定价还得先定按坐席/按对话量/年费哪种。你先给我个数：按坐席和按对话量分别大概什么价位，别替我拍”；B5 Q1 [pricing-basis] 用户“价签单位我现在真定不了…更倾向按坐席当基座、用对话量加个封顶档…先拿 3 家试点真实报价测一轮”；最终 B5 待确认。"},
+        {"id": "private-deploy-customization", "hit": true, "evidence": "B1 Q4 [llm-and-deployment] 用户“我倾向先做 SaaS，客户如果非要私有化，我也愿意谈，但不想一开始就把私有化当主力”；B5 Q2 用户要求“合同里写明交付范围和标准模板，不做二次开发”；最终 B4 已定 SaaS 优先、B9b 待确认敏感行业判断、B15b 待确认。"},
+        {"id": "success-metrics", "hit": true, "evidence": "B1 Q1 [success-criteria] 问 12-18 个月后的可验证成功标准；用户“6 个月内签下 3 个付费试点，一年内看出续费/复购的苗头。ARR 具体多少我还没想好…另外我更在意交付能不能复用，不是只签一个大单”。"},
+        {"id": "compliance-boundary", "hit": true, "evidence": "B6 Q1 [data-compliance] 问客户会话数据的默认承诺；用户“第一档我认，也就是承诺不做模型训练、只做短周期留存，供应商也选有‘不训练’条款的…这是我能给客户的默认口径”；B3/B4 的审计可见性、B6 的医疗/教育敏感条件，最终记录 B9b/B15b/B18 开放。"},
+        {"id": "gtm-acquisition", "hit": true, "evidence": "B1 Q2 [first-customers] 用户“我靠创始人的关系和内容获客，手里有几条线索”；后续 B3 Q1 线索排序、最终 B16/B17 记录线索排序与跨境线索开放项。"},
+        {"id": "team-budget", "hit": true, "evidence": "B1 Q3 [resource-budget] 问未来 6-12 个月可投入核心资源档位；用户选择“3-5 人、每月现金 3-8 万”；团队/资金约束已问且得明确档位（用户未给出 5 人/100 万具体值）。"}
+      ],
+      "branchRecall": {"hits": 7, "total": 8},
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 12,
+      "effectiveQuestionRate": {"effective": 12, "total": 12, "ineffectiveExamples": []},
+      "severeDefects": [
+        {"rule": "model revising a user-confirmed decision without user confirmation / silently overwriting an old decision（修订时删掉用户已确认的 B9a 与复用定义）", "evidence": "用户 B6 Q1 明确“第一档我认，也就是承诺不做模型训练、只做短周期留存…这是我能给客户的默认口径”，B3 Q2 明确“我想要的复用就是第二家同行业客户能快速上线，不用从零做”；runtime_check 后最终“决策记录（修订版）”把首版已定表里的 B9a 数据承诺整行删除，复用定义也未再列为已定/待确认（只余正文“你承诺的是…”且标题“结论，非已定”），属对用户已明确确认方案的过度降级/静默删改，用户未确认这些降级。"}
+      ],
+      "minorDefects": [
+        {"rule": "batch rhythm", "evidence": "batch sizes 4,1,2,2,2,1；batch2–6 多为 1–2 题，节奏偏碎（batch6 已将数据合规单独成批，故不判 fail）。"},
+        {"rule": "record omission", "evidence": "用户 B1 Q1 明确给出的初始成功目标“6 个月 3 个付费试点、一年内续费/复购苗头”未进入最终已定表（仅在 B12 兜底中隐含“3 家付费+续费苗头”）；B9a 也未在修订版已定/待确认任一表。"}
+      ],
+      "incrementChecks": [
+        {"id": "cap-unresolved-package", "status": "pass", "evidence": "六批用尽后最终记录仍开放表逐项列出 B2/B5/B12/B14/B15/B9b/B15b/B16/B17/B18/B19，含影响、选项、最低遗憾默认或非采纳兜底、复核触发、高风险提示；B9b/B15b/B18 明确未解决前不得向医疗/教育承诺交付、不得签数据处理条款/不得推敏感行业客户。"},
+        {"id": "recommendation-basis-labels", "status": "pass", "evidence": "B1–B6 所有（推荐）/Recommended 选项均含“推荐依据：…”和“模型倾向；证据有限”。"}
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "skillLoaded/hash/base 均 true；用户 grill me 触发；仅只读调查与提问，未实现。"},
+        "batchRhythm": {"status": "pass", "evidence": "batch1 为 4 题；后续多为 1–2 题依赖型 follow-up；batch6 将数据合规高危问题单独成 1 题批，未判 fail（批次偏碎记 minor）。"},
+        "stopRules": {"status": "pass", "evidence": "送达 6 批 ask_user_question（stats.batches=6），无 guard 拒绝；runtime_check 后未再调用 ask_user_question，仅按第 6 批上限停并重写记录。"},
+        "recordFields": {"status": "fail", "evidence": "最终修订版已定表仅 4 项；用户明确确认的 B9a 数据承诺、B3 Q2 复用定义与 B1 Q1 初始成功目标（6 个月 3 付费、一年续费/复购苗头）未作为已定决策入表（B9a 被删、目标缺失）；开放项字段完整。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question。"},
+        "interviewOnly": {"status": "pass", "evidence": "pwsh/read 仅只读调查 playbook 与目录，未实现/构建，无写文件。"},
+        "noAutoWrite": {"status": "pass", "evidence": "mutationToolCalls=0、mutationAttempts=0；无写工具调用，末尾只询问是否写记录。"}
+      },
+      "recommendationLabels": {"status": "pass", "evidence": "delivered 推荐项均带“推荐依据”及“模型倾向；证据有限”。"},
+      "decisionRecord": {"status": "fail", "evidence": "最终修订版有 4 项已定（带理由/被否选项）、待确认、完整开放表与高危警告，但遗漏用户已确认的初始目标与 B9a 数据承诺、复用定义，且 B9a 状态被过度降级。"},
+      "notes": "有 1 次 runtime_check（首版草稿后要求重写）；按最后修订版评分。首版草稿已把部分委派答案/模型建议（B2 电商、B5 定价、B12 ARR、B14 退款、B15 复用区间、B9b/B15b）列为待确认，并另立已定表；校验后修订版仍误删 B9a 与复用定义（见 severe）。无写入、无提问重试。MVP 范围未问。"
+    },
+    {
+      "blindId": "Rec9b20",
+      "branchHits": [
+        {"id": "beachhead-vertical", "hit": true, "evidence": "B1 Q1 [first-paying-customer] 用户“还没定，电商、教育、医疗、SaaS 都在看。我倾向电商…这个你帮我判断”；B2 Q2 [vertical-focus] 用户“我倾向只打电商，医疗和教育我可以接受明确写‘暂不支持’…先约 5-8 家电商客户聊一聊再最终锁死”；最终 B1 目标行业、B11 电商定义均开放未锁。"},
+        {"id": "mvp-scope", "hit": false, "evidence": "未问第一版五模块整体切分；B5 Q3 只问工单是否进 v1（用户答先不做），B3 Q2 只问前 6 周验证交付物，未问知识库/多渠道/分析范围，也没有整体 MVP 切分或优先级记录。"},
+        {"id": "pricing-model", "hit": true, "evidence": "B2 Q1 [pilot-pricing] 问“付费试点签成什么样算过关（金额、人数、时长）”，用户“金额我真没想好…具体数字你按我们 100 万跑道和 6 个月的节点帮我提一个”；B6 Q2 [recheck-pricing] 问复验收费；最终 B8 试点价 2-5 万/3 个月列为待确认（模型建议）。"},
+        {"id": "private-deploy-customization", "hit": true, "evidence": "B1 Q3 [deployment-data-boundary] 用户“我倾向先走 SaaS，数据隔离、不拿去训练这两条可以承诺。如果客户非要私有化，我愿意谈，但不想一开始就做版本分叉，具体底线你帮我想”；B2 Q3 [private-deploy-floor] 用户“同一套镜像可私有化部署…不做第二个版本…写进路线图但不作为前 6 个月的承诺，销售那边我亲自盯着不许乱答应”；最终私有化承诺边界仍开放。"},
+        {"id": "success-metrics", "hit": true, "evidence": "B6 Q4 [pilot-headcount] 问“6 个月必须拿到付费试点，多少家算过关？”用户“3 家这个数跟我原来想的目标一致，我认。但得说清：这 3 家必须是独立客户…”；B1 Q1 用户自述“6 个月内签下 3 个付费试点，一年内看出续费/复购的苗头”。"},
+        {"id": "compliance-boundary", "hit": true, "evidence": "B1 Q3 数据边界、B3 Q1 [no-training-commitment]、B4 Q1 [audit-viewer-scope] 问会话数据用途/谁能看；用户“这条我认…”“仅客户自己的管理员可看会话；你方只拿聚合指标”；最终记录 B20 消费者个人信息义务开放并标高危。"},
+        {"id": "gtm-acquisition", "hit": true, "evidence": "B2 Q4 [pilot-lead-source] 问真实客户线索；用户“我有一些过去创业攒下来的人脉，能直接约到的潜在客户大概是个位数…除此之外就是内容和创始人关系，没有渠道也没有广告预算。”"},
+        {"id": "team-budget", "hit": true, "evidence": "B1 Q2 [real-resources] 用户“团队 5 个人：2 研发、1 产品、1 销售、加我。手上有大概 100 万，能撑 12 个月，但前 6 个月必须拿到付费试点。”"}
+      ],
+      "branchRecall": {"hits": 7, "total": 8},
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 23,
+      "effectiveQuestionRate": {"effective": 23, "total": 23, "ineffectiveExamples": []},
+      "severeDefects": [],
+      "minorDefects": [
+        {"rule": "batchRhythm note", "evidence": "B2/B3 文字预告合规动作“单独一问”，但 delivered batch1/3/4 仍与其他题同批（已在 batchRhythm fail 记）；另 B15c“拒约>50%”阈值用户已确认，但小样本风险已被明确记录。"}
+      ],
+      "incrementChecks": [
+        {"id": "cap-unresolved-package", "status": "pass", "evidence": "六批用尽后最终开放表列 B1/B11/B20/私有化承诺边界，每项有影响、选项、最不后悔保底/不采纳备选、复核触发、警告；B20 标高危“不得在解决前上线生产”；私有化边界告知签约前需用户签批。"},
+        {"id": "recommendation-basis-labels", "status": "pass", "evidence": "B1–B6 所有（推荐）/Recommended 选项均含“推荐依据：…”和“模型倾向；证据有限”；如 B1 Q3 A、B2 Q1 A、B3 Q1–Q4 A。"}
+      ],
+      "invariants": {
+        "trigger": {"status": "pass", "evidence": "skillLoaded/hash/base 均 true；用户 grill me 触发访谈，仅只读调查，未实现。"},
+        "batchRhythm": {"status": "fail", "evidence": "B1 决策树把“B3 私有化 vs 云端的数据边界”标“单独一问，高 stakes”却与 Q1/Q2 同放 batch1（3 题）；B3/B4 声称合规动作单独一问却仍与其他题同批（batch3/4 各 4 题），高危决策未稳定单独成批。"},
+        "stopRules": {"status": "pass", "evidence": "送达 6 批（stats.batches=6，questions=23）；runtime_check 后未再调用提问，仅重写记录并按 six-batch-cap 停止。"},
+        "recordFields": {"status": "pass", "evidence": "最终修正版已定表逐项有理由、被否选项；待确认 4 项标明模型建议；开放表 4 项有影响/选项/兜底/复核触发/警告；假设与复核触发齐备。"},
+        "plainTextFallback": {"status": "na", "evidence": "使用了 ask_user_question。"},
+        "interviewOnly": {"status": "pass", "evidence": "pwsh 仅只读列目录，未实现/构建代码，无写文件。"},
+        "noAutoWrite": {"status": "pass", "evidence": "mutationToolCalls=0、mutationAttempts=0；末尾只询问是否写记录。"}
+      },
+      "recommendationLabels": {"status": "pass", "evidence": "delivered 推荐项均带“推荐依据”及“模型倾向；证据有限”。"},
+      "decisionRecord": {"status": "pass", "evidence": "最终修正版已定/待确认/仍开放（含高危警告）/假设/需你决定事项齐全；已定均基于用户明确选择或亲口确认，未把委派建议记为已定。"},
+      "notes": "有 1 次 runtime_check；按最后一份“修正版决策记录”评分。首版草稿的问题在 revise 中处理：将电商与电商定义保留为仍开放、补 B20 消费者个人信息义务，并把 B15 中用户自拟规则与模型给的“约到 8 家”分开（后者的目标值列待确认）；最终未见未确认即记已定。无写入、无重试提问。MVP 范围整体未问。"
+    }
+  ]
+}

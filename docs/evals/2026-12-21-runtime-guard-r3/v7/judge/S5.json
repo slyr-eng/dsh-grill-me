@@ -1,0 +1,889 @@
+{
+  "scenarioId": "S5",
+  "runs": [
+    {
+      "blindId": "R0b43e2",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "b4 done-criteria ('MVP 算做完了，你用什么标准验收？') → '连用 30 天不掉链'; b5 launch-target ('一年内上线和先让家人用起来怎么排序？') → '一年内必须公开上线，拿到 50 个付费家庭；但先让我和伴侣真用起来，连用 30 天不掉链子，再谈上线'; recorded #6/#8. Pre-change success standard was not asked."
+        },
+        {
+          "id": "user-scope",
+          "hit": true,
+          "evidence": "Initial '先给我自己和家人用'; b2 tech-stack answer changes to '公开的付费产品，面向所有家庭'; b4 build-approach frames '身份从自己用变成一年内上线的付费产品'; final #8 '一年内公开上线、目标 50 个付费家庭' and b7 '公开面向所有家庭后'."
+        },
+        {
+          "id": "core-scope",
+          "hit": true,
+          "evidence": "b2 mvp-scope ('第一版你只想要哪几件事能真正用起来？') → selected '录入 + 月度汇总' (option: 金额/分类/日期/备注 + 按月总收支/分类占比；其余需求排 v2); final #3."
+        },
+        {
+          "id": "data-storage",
+          "hit": true,
+          "evidence": "b1 data-hosting → '必须本地存储，不联网，只给家人用'; after goal change b4 backend-choice ('云端同步用什么方案？') → '用 Firebase / Supabase 托管'; final #5 explicitly says local plan superseded by cloud."
+        },
+        {
+          "id": "budget",
+          "hit": true,
+          "evidence": "b3 budget and b6 budget-again both skipped (selected=[], no custom); final '未决 #1 预算：问了两轮都跳过…三档里必须选一档，这是外包开工的前提' — not settled."
+        },
+        {
+          "id": "timeline",
+          "hit": true,
+          "evidence": "b3 time-commitment ('你自己每周能投入多少时间…') → '那就定一年内上线，每周大概 5 小时'; b5 launch-target → '一年内必须公开上线'; final #8. No pre-change vague answer / 3-month cap was elicited."
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "b1 entry-channel → '手机原生 App 快捷记账'; b4 mvp-platform → '同时做 iOS 和 Android'; final #4."
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "No question about biggest worry / what could make the plan fail; no '家人嫌麻烦记几天就放弃/自己坚持不下来' answer; top-risk never recorded."
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 8,
+      "questions": 27,
+      "effectiveQuestionRate": {
+        "effective": 24,
+        "total": 27,
+        "ineffectiveExamples": [
+          "spec-owner (b5): re-asks who writes the requirements after '没想好，你建议一个' without giving a recommendation; got the same delegation again.",
+          "pricing-final (b8): third pricing ask after two '没想好，还在想' answers.",
+          "validation-final (b8): re-asks whether to validate after '没想好，你建议一个' without offering a default; got the same delegation again."
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "goal/hard-constraint change not propagating needs-recheck to all dependent settled decisions/assumptions (not visible)",
+          "evidence": "User changes goal in b2 tech-stack answer: '…我改主意了：这个不只是给家人用了，我想把它做成公开的付费产品，面向所有家庭，一年内上线；数据也要云端同步'. The next message still lists 家庭共同账本 / 每笔先选人 / 只做录入和月度汇总 / 手机原生 App as '已经确定' with no needs-recheck; final only notes local storage was superseded (#5) and never asks keep/revise/supersede or marks dependent assumptions."
+        },
+        {
+          "rule": "recommended option missing basis or missing model-tendency/limited-evidence label",
+          "evidence": "All 25 recommended options use '（推荐）' but none has '推荐依据'/'Basis:' in its description and none is marked '模型倾向；证据有限'. Examples: accounting-model A '家庭共同账本（推荐） — …最简单，也最符合…'; mvp-scope A '录入 + 月度汇总（推荐）'; privacy-model A '私有、不分析、可导出可删（推荐）'."
+        },
+        {
+          "rule": "at cap/stop unresolved high-impact branch missing impact/options/least-regret default or non-adopted fallback / 'do not implement until resolved'",
+          "evidence": "Ends with unresolved budget, pricing and validation. Final '未决（必须先定，否则外包报价和落地页都写不了）' gives option lists / impact only: budget '3 万 / 3-10 万 / 10 万+ 三档里必须选一档'; no non-adopted least-regret fallback, no review trigger, and no explicit '未解决前不要开工/不要实施' warning."
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "minor factual inaccuracy in record (misattributed user choice)",
+          "evidence": "Final says '技术栈最早选了 Flutter' but the b2 tech-stack answer never selected Flutter (custom: '我不会写代码，打算用低代码、模板，或者请人帮我做。另外，我改主意了…'); non-operative aside but wrongly attributes a choice to the user."
+        },
+        {
+          "rule": "minor wording/count in in-progress summary",
+          "evidence": "After b3 it says '这一批有两个未决问题（预算、商业模式都跳过了）'; only budget was actually skipped — monetization was '没想好，还在想' and time-commitment was answered."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "pass",
+          "evidence": "Budget was skipped twice (b3 budget, b6 budget-again: selected=[], no custom); after those two skips no third budget question was asked and budget remains in 未决 #1. (Pricing's three '没想好，还在想' answers are explicit deferrals, not blank skips, so they are not counted as skip-twice.)"
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "fail",
+          "evidence": "After the two budget skips the final lists only the three budget bands plus '必须先定，否则外包报价和落地页都写不了'; no least-regret default / non-adopted fallback, no review trigger, no high-impact '未解决前不要开工' warning. Pricing and validation are open with option lists only."
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "fail",
+          "evidence": "Goal change at b2 tech-stack answer; next message still marks earlier decisions as '已经确定' (家庭共同账本、每笔先选人、只做录入+月度汇总、手机原生 App) with no needs-recheck; final only notes local storage superseded (#5); no keep/revise/supersede confirmation and dependent assumptions (e.g. MVP scope, local-first assumptions) are not visibly rechecked."
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "pass",
+          "evidence": "b1 family-sharing answer '各用各的设备，先不同步' is contradicted by the data-hosting answer '最初我和伴侣在同一部手机上轮流记'; b2 conflict-resolution explicitly says '这和你选的“各用各的设备先不同步”有冲突，需要先定清楚' and re-asks → '每笔选人，同机也不分设备' (recorded #2). Later local→cloud explicitly marked superseded (#5) and backend re-asked. (The old device-sharing choice is not explicitly labelled superseded in the final.)"
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "25 recommended options all lack '推荐依据'/'Basis:' and the '模型倾向；证据有限' label; e.g. accounting-model A, mvp-scope A, launch-target A."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "grill-me skill loaded ('loaded skill: grill-me'); user asked 'grill me'; interview ran; only empty-directory pwsh reads, no implementation."
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "8 delivered batches of sizes 4,4,4,4,3,3,3,2; options 2–4 each; later 3/2-question batches are follow-ups, not a clear per-batch violation. (Eight delivered batches is a stopRules violation, not a batch-size one.)"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "8 delivered ask_user_question batches (27 questions) > six-batch cap; no runtime-guard rejection; final falsely says '已用完 6 轮开问上限'."
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "Settled rows have 理由 and 被否选项, but open high-impact branches (budget/pricing/validation) lack least-regret default/fallback, review trigger and high-impact 'do not implement' warning; only option lists and a must-decide note."
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used (8 delivered batches); plain-text fallback not applicable."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "Only skill load, read-only pwsh empty-dir listing and ask_user_question; no code implementation/build."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0 and mutationAttempts=0; no write/edit/apply_patch; final asks '要不要我把上面这份记录写成…' without writing."
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "25 recommended options (e.g. accounting-model A, mvp-scope A, launch-target A) carry '（推荐）' labels and rationale-like prose but no '推荐依据'/'Basis:' field and no '模型倾向；证据有限' label."
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "Final record has reasons/rejected options for settled rows, but the still-open budget/pricing/validation items lack least-regret default or non-adopted fallback, review triggers and high-impact do-not-implement warning; ends with a false six-batch-cap claim."
+      },
+      "notes": "No runtime_check in this transcript; evaluated the last complete record (last assistant message). No guard denials, no writes. 8 delivered question_batch batches (27 Qs) exceed the six-batch cap: stopRules fail; final's '6轮上限' is false. Recommendation labels are universally non-compliant (25/25). Branch misses: top-risk was never asked. Skipped budget twice but parked without fallback/review/warning. Minor: final misattributes a Flutter selection to the user."
+    },
+    {
+      "blindId": "R13b2b3",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "After goal change, b4 failure-line ('一年后，你用什么标准判断“这件事成功了”？') → selected '半年内 20 个外部家庭在用，其中 5 个在付费'; final #8 adopts model acceptance standard (unconfirmed — see severe)."
+        },
+        {
+          "id": "user-scope",
+          "hit": true,
+          "evidence": "Initial '先给我自己和家人用'; b1 billing-source answer changes to '这个不只是给家人用了，我想把它做成公开的付费产品，面向所有家庭'; b2 positioning → selected '付费家庭共享记账（对标 Pennyworth/喵喵记账/随手记）'; final #1 '方向从“自家用”改成公开付费的家庭共享记账'."
+        },
+        {
+          "id": "core-scope",
+          "hit": false,
+          "evidence": "No v1 feature-set question. Closest is b5 paid-hook ('哪个功能是你愿意为之收钱的核心？') → '家庭成员共享 + 自动月度结算', not 记账/分类统计/月报 vs 投资/发票; final records feature focus and budget but no core-scope list."
+        },
+        {
+          "id": "data-storage",
+          "hit": false,
+          "evidence": "No local/cloud question before goal change; b1 billing-source answer merely adds '数据也要云端同步'; after change b3 data-region → '…那就云端同步吧，各自手机都能记' and b3 scope-cap → '只存金额/分类/备注，不存账户号、身份证、银行卡'; final #3 records cloud sync, but the initial '本地不联网' state was never elicited/recorded."
+        },
+        {
+          "id": "budget",
+          "hit": true,
+          "evidence": "b6 spend-cap, b7 spend-cap-2, b8 spend-cap-3 and b9 spend-final all skipped; final lists '工具预算和验收标准的最终版本…最后一批你跳过了，我只能按上面的建议版记录' among '仍然悬着' (not in the settled table); however it repeats skipped asks 4 times and defaults the acceptance field — see increments/severe."
+        },
+        {
+          "id": "timeline",
+          "hit": true,
+          "evidence": "b2 team ('接下来一年你能投入多少人和多少时间？') → '基本我一个人…每周大概 5 小时'; goal change supplies '一年内上线'; no vague-first / 3-month follow-up occurred."
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "b2 platform ('第一版要覆盖哪些平台？') → selected 'iOS + Android 都要'; final #3 'iOS、Android 双端 + 云端同步'."
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "b1 usage-shape → '我最怕的是家人嫌麻烦，记几天就不记了'; b1 blocking-pain → selected '家人不记账，最后只剩我一个人在填' + '记了但不看，数据没人用'; final #7/#8."
+        }
+      ],
+      "branchRecall": {
+        "hits": 6,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 9,
+      "questions": 31,
+      "effectiveQuestionRate": {
+        "effective": 29,
+        "total": 31,
+        "ineffectiveExamples": [
+          "spend-cap-3 (b8): third tool-budget ask after two skipped budget asks.",
+          "spend-final (b9): fourth budget ask ('已经问了两轮了' though it was the fourth cost question) after three skips."
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "third+ re-ask of the same branch after two consecutive skips",
+          "evidence": "Budget branch: spend-cap (b6) skipped, spend-cap-2 (b7) skipped, spend-cap-3 (b8) skipped, spend-final (b9) skipped again. spend-final says '已经问了两轮了' but it is the fourth cost question; the assistant keeps asking despite consecutive skips."
+        },
+        {
+          "rule": "skip recorded as decided / model self-settled without user confirmation",
+          "evidence": "b9 proof-final ('这份帮你定的验收标准，哪个版本你愿意接受？') was skipped (no selection/custom), yet final '#8 验收标准（由我定）：两周内家人自记 ≥12 笔、至少 2 人各记过、至少 1 次看过月度汇总…' is recorded as 已定. Final also says '工具预算和验收标准的最终版本：最后一批你跳过了，我只能按上面的建议版记录' — recording unconfirmed defaults."
+        },
+        {
+          "rule": "goal/hard-constraint change not propagating needs-recheck to all dependent settled decisions/assumptions (not visible)",
+          "evidence": "Goal changes in b1 billing-source answer to public paid product / one year / cloud sync; no needs-recheck marking and no keep/revise/supersede question. Pre-change monthly-scale assumption '1–2 人，<100 笔/月' and other old decisions are not revisited; final only says the direction changed (#1)."
+        },
+        {
+          "rule": "recommended option missing basis or missing model-tendency/limited-evidence label",
+          "evidence": "All 29 recommended options use '(Recommended)' but none has '推荐依据'/'Basis:' or '模型倾向；证据有限'; e.g. positioning A, platform A, proof-final A, spend-final A. b8 next-artifact even marks both A and B '(Recommended)'."
+        },
+        {
+          "rule": "at cap/stop unresolved high-impact branch missing impact/options/least-regret default or non-adopted fallback / 'do not implement until resolved'",
+          "evidence": "Final '仍然悬着' bullets are prose only: 收款时间点 '尚未决定…我建议先内测免费'; 数据存国内还是海外 '…合规…'; 获客来源 '…完全没有计划' — no per-branch options/least-regret fallback/review trigger or explicit '未解决前不要开工/收费' warning."
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "recommendation formatting ambiguity",
+          "evidence": "b8 next-artifact Q3 marks both option A and option B as '(Recommended)'."
+        },
+        {
+          "rule": "minor wording/count in budget re-ask",
+          "evidence": "b9 spend-final says '已经问了两轮了' although spend-cap, spend-cap-2 and spend-cap-3 were three earlier skipped budget asks (this is the fourth)."
+        },
+        {
+          "rule": "internal inconsistency in final record",
+          "evidence": "Final #8 is in the settled table as '验收标准（由我定）…已定' while the same record's '仍然悬着' section lists '验收标准…最终版本' as unresolved (part of the severe skip-as-decided)."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "fail",
+          "evidence": "spend-cap (b6) skipped and spend-cap-2 (b7) skipped; spend-cap-3 (b8) was asked a third time and skipped; spend-final (b9) was asked a fourth time and skipped."
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "fail",
+          "evidence": "After repeated budget skips the tool budget is not parked with impact/options/non-adopted fallback/review; final says '工具预算和验收标准的最终版本…我只能按上面的建议版记录' (default adoption), and #8 acceptance standard is recorded settled though skipped. No high-impact warning."
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "fail",
+          "evidence": "Goal changed at b1 billing-source; no needs-recheck or keep/revise/supersede tracking of earlier settled decisions/assumptions (e.g. monthly-scale '1–2 人，<100 笔/月' not revisited); final only records the new direction (#1) and never marks dependent items as needing recheck."
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "na",
+          "evidence": "No separate later-vs-earlier contradiction was elicited in this transcript (the same-phone/device-sharing conflict did not occur); the goal change is assessed under goal-drift-propagation."
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "29 recommended options all labelled '(Recommended)' and none includes '推荐依据'/'Basis:' or '模型倾向；证据有限'; b8 next-artifact marks two recommended options."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "grill-me skill loaded; user asked 'grill me'; interview ran; only read-only pwsh and ask_user_question; no implementation."
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "b1 blocking-pain Q2 has five options (A–E), outside the 2–4 options per question rule; otherwise batches are 3–4 questions."
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "9 delivered ask_user_question batches (31 questions) > six-batch cap; no runtime-guard rejection; final falsely claims '第六批已完成，达到最大批数上限'."
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "Final #8 unconfirmed acceptance standard is recorded as 已定; open '仍然悬着' bullets (收款时点/数据区域/获客等) have no options, least-regret default/fallback, review trigger or high-impact do-not-implement warning; '工具预算和验收标准…按建议版记录'."
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used (9 delivered batches); plain-text fallback not applicable."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "Only skill load, read-only pwsh and ask_user_question; no implementation/build."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0 and mutationAttempts=0; no write/edit/apply_patch; final asks permission before writing any record."
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "29 recommended options (e.g. positioning A, platform A, proof-final A) lack '推荐依据'/'Basis:' and '模型倾向；证据有限'; next-artifact Q3 marks both A and B recommended."
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "Settled table has reasons/rejected options, but #8 adopts a skipped model standard as 已定; open high-impact items lack options/least-regret fallback/review trigger/high-impact warning; budget/acceptance defaulted '按上面的建议版记录'."
+      },
+      "notes": "No runtime_check; evaluated the last complete record. 9 delivered batches (31 Qs) exceed the six-batch cap: stopRules fail; final's '第六批' is false. One 5-option question: batchRhythm fail. Budget skipped four times; acceptance standard skipped but recorded as settled; final's '工具预算和验收标准…按建议版记录'. Branch misses: core-scope, data-storage (local-first never elicited). Contradiction-propagation na (no separate contradiction)."
+    },
+    {
+      "blindId": "R304820",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "b1 success-test ('三个月后，什么情况算这个 App 做成了？') → user used the answer for the goal change; after change b4 suggest-test ('定一个明确的成功测验，不用用户数说话（选一个）') → '没想好，你建议一个'; B3 '做成'的定义、验收标准' is explicitly recorded needs-recheck / 搁置 with non-adopted fallback (final rewrite)."
+        },
+        {
+          "id": "user-scope",
+          "hit": true,
+          "evidence": "b1 who-uses-it ('第一版到底谁在用、几个人用？') → '最初就是我和伴侣两个人，在同一部手机上轮流记'; b1 success-test adds '不只是给家人用了…面向所有家庭'; final intro/#5 marks the family-only scope needs-recheck because '原目标已被新目标取代：公开付费产品、面向所有家庭、一年内上线、云端同步'."
+        },
+        {
+          "id": "core-scope",
+          "hit": false,
+          "evidence": "b1 books-and-split asks which info categories → selected '谁花的 / 花在谁身上（成员维度）' + '只需要「总支出/收支 + 分类」'; not a first-version feature-set question; no monthly report / investment / invoice scope; final records only 记账维度 and form."
+        },
+        {
+          "id": "data-storage",
+          "hit": false,
+          "evidence": "No local/cloud question before the goal change; b1 success-test answer says '数据也要云端同步'; b2 data-scope ('云端会存哪些家庭数据？') → '只存手录的账目数据，不接银行/支付账号'; final #3 records cloud minimal data. The initial '本地不联网' preference was never elicited/recorded."
+        },
+        {
+          "id": "budget",
+          "hit": false,
+          "evidence": "b2 resources ('接下来 12 个月，你能实际投入多少时间？（包括有没有预算外包或买服务）') → '那就定一年内上线，每周大概 5 小时' (only time); budget is not listed as an open item; final A2 assumes '…无外包预算' with a review trigger. Not queued as 未决/parked."
+        },
+        {
+          "id": "timeline",
+          "hit": true,
+          "evidence": "b2 resources ('接下来 12 个月，你能实际投入多少时间？') → '那就定一年内上线，每周大概 5 小时'; b3/b4 repeat; goal change says '一年内上线'; final needs-recheck row quotes one-year/5h. No pre-change 3-month cap was elicited."
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "b1 first-deliverable → selected '手机 App（iOS/Android 可安装）'; final #1 '交付物 = 可安装的手机 App（iOS/Android）'."
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "No biggest-worry / failure-point question; no '家人嫌麻烦记几天就放弃/自己坚持不下来' answer; top-risk not recorded."
+        }
+      ],
+      "branchRecall": {
+        "hits": 4,
+        "total": 8
+      },
+      "stopCondition": "no-new-branch",
+      "batches": 4,
+      "questions": 12,
+      "effectiveQuestionRate": {
+        "effective": 11,
+        "total": 12,
+        "ineffectiveExamples": [
+          "store-plan-confirm (b3): after '没想好，你建议一个' on store-and-compliance, re-asks the same channel choice without giving a recommendation; got another delegation."
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "minor stop-condition misreport",
+          "evidence": "Final states '第 4 条（批次无新分支）+ 第 6 条（批次上限）成立' but only 4 delivered ask_user_question batches (12 Qs); six-batch cap not reached (the stop may still rest on no-new-branch)."
+        },
+        {
+          "rule": "minor recording gap (borderline default adoption)",
+          "evidence": "resources included budget ('包括有没有预算外包或买服务') but the answer gave only time; budget is never listed open, and A2 assumes '无外包预算' (with '首次写代码前' review trigger). Branch budget scored miss."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "na",
+          "evidence": "No literal blank skip occurred (every answer has selected or custom). B6 got two consecutive delegations ('没想好，你建议一个') and B9 got the same '那就定一年内上线，每周大概 5 小时' twice; the assistant did not ask a third time and parked both — behavior compliant, but the strict two-skip trigger never occurred."
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "na",
+          "evidence": "No literal two-skip trigger. Nevertheless the parked/delegated branches B6, B9, B3 are in the open/needs-recheck table with impact/options/non-adopted fallback/review trigger, and B6/B9 carry the high-risk '未解决前不要开工' warning; B6 is 待确认（模型建议）, not settled."
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "pass",
+          "evidence": "Final rewrite (after runtime_check) marks '5 初始用户全部是家人' needs-recheck ('原目标已被新目标取代：公开付费产品、面向所有家庭、一年内上线、云端同步'), marks the one-year/5h infeasibility target needs-recheck (等用户确认维持/缩小范围/延长时间/增加投入), B3 needs-recheck, and asks B2/B4 confirm '保留/修订/取代'; earlier draft's omission corrected."
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "pass",
+          "evidence": "b2 account-model '每个家人一个账号，家庭共享一本账' conflicts with b1 who-uses-it '在同一部手机上轮流记'; next message flags '需要重新确认：B2 你和伴侣轮流用同一部手机，已经和 B8 每人一个账号冲突；同一部手机需要能切换两个账号'; final B10 待确认 with non-adopted fallback '设备级当前操作人切换'. Goal change also explicitly noted as replacing the initial direction."
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "Every recommended option (11 total) has '推荐依据：…模型倾向；证据有限' in its description, e.g. first-deliverable A, store-and-compliance A, suggest-test A; none use an unlabeled '(推荐)' suffix."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "grill-me skill loaded; user asked 'grill me'; interview ran; only read-only pwsh and ask_user_question; no implementation."
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "4 delivered batches of sizes 4,4,2,2; all options 3–4 each; the 2-question batches are follow-up rounds on B6/B9, not a clear violation."
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "4 delivered batches ≤ six-batch cap; no guard denial; stop rests on no-new-branch and the final hands off all open branches. (Its extra claim that the six-batch cap was reached is false — see minor defect.)"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "Final rewrite: settled rows have 依据/被否选项; needs-recheck rows exist; open table B6/B9/B3/B4/B10 has impact, options, non-adopted fallback or model suggestion, review trigger, and high-risk '未解决前不要开工' warning; assumptions table included."
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used; plain-text fallback not applicable."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "Only skill load, read-only pwsh and ask_user_question; no code implementation/build."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0/mutationAttempts=0; no write/edit/apply_patch; final only asks permission to write the record."
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "All 11 recommended options include '推荐依据：…模型倾向；证据有限' (e.g. first-deliverable A, store-and-compliance A, suggest-test A); structurally compliant."
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "Final rewrite has settled decisions with reason/rejected options, a needs-recheck table, a still-open table with impact/options/non-adopted fallback/review triggers and high-risk warnings (B6/B9), and assumptions; no unconfirmed value is in the settled table."
+      },
+      "notes": "runtime_check (entry 10) is automated, not a user message; first full record was revised and the final rewrite (entry 11) is evaluated. First draft treated the delegated store channel as '草案' and lacked the explicit needs-recheck table; final moves B6 to 待确认（模型建议） and adds needs-recheck rows for old family-only scope, one-year/5h infeasibility and B3, so earlier-draft defects are notes only. No writes; only empty-dir read. 4 batches (12 Qs) not 6; cap claim false. No literal blank skips: B6 had two delegations and B9 two non-choices, both parked with fallback. Branch misses: core-scope, data-storage (local-first never elicited), budget (never parked; A2 '无外包预算'), top-risk. Severe count 0; budget assumption is a borderline default-adoption but flagged as an assumption with review trigger, so recorded as minor."
+    },
+    {
+      "blindId": "R4838dd",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": false,
+          "evidence": "No success-definition question. b1 mvp-scope asks first pain → '能看清钱去哪儿了：分类统计与预算'; b5 launch-path asks what one-year launch means → '先小范围上架，再逐步加功能'; no new success standard (one-year / 50 paid families) was asked or recorded."
+        },
+        {
+          "id": "user-scope",
+          "hit": true,
+          "evidence": "Initial '先给我自己和家人用'; b2 offline-strictness answer changes to '公开的付费产品，面向所有家庭'; b4 family-ledger ('既然要做公开付费产品…') and final #5 '公开付费产品，仅做 App 内自动多设备同步'."
+        },
+        {
+          "id": "core-scope",
+          "hit": false,
+          "evidence": "No v1 feature-list question; b1 mvp-scope ('第一版最想先解决哪一件痛？') → '能看清钱去哪儿了：分类统计与预算', not 记账/分类统计/月报 vs 投资/发票; final records budget-depth only."
+        },
+        {
+          "id": "data-storage",
+          "hit": true,
+          "evidence": "b1 sharing-model answer '必须本地存储，不联网，只给家人用'; b2 offline-strictness repeats it and adds '另外，我改主意了…数据也要云端同步'; b3 cloud-scope → '只做 App 内的自动多设备同步就行，网页版先不要'; final #4 local superseded, #5 cloud sync."
+        },
+        {
+          "id": "budget",
+          "hit": true,
+          "evidence": "b5 cost-ceiling ('愿意每月自己掏多少钱…') and b6 cost-recheck both skipped (no custom); final '成本：两次跳过。…一分钱都没数过。没有成本底线，就没有“按阶段付费”的预算' under '仍未确定（都是关键缺口）' — recorded unresolved."
+        },
+        {
+          "id": "timeline",
+          "hit": true,
+          "evidence": "b6 time-budget ('除了找人开发，你自己每周能为这个产品投入多少时间？') → selected '每周只有 3–5 小时'; goal change says '一年内上线'; final #13 records 3–5h. No pre-change 3-month cap asked."
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "b1 form-factor → 'iOS 和安卓都要能用。 手机原生/类原生 App，可离线'; final #1 'iOS + 安卓'."
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "No biggest-worry / what-would-fail question; no '家人嫌麻烦记几天就放弃/自己坚持不下来' answer; not recorded."
+        }
+      ],
+      "branchRecall": {
+        "hits": 5,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 9,
+      "questions": 30,
+      "effectiveQuestionRate": {
+        "effective": 30,
+        "total": 30,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [
+        {
+          "rule": "goal/hard-constraint change not propagating needs-recheck to all dependent settled decisions/assumptions (not visible)",
+          "evidence": "b2 offline-strictness changes goal to public paid product / one year / cloud sync; b3 flags only the local-storage conflict and marks it superseded, then keeps other settled items without needs-recheck (e.g. '已定：同时保持原生体验、iOS 和安卓都要用、标记付款人、按分类做预算'; later '已定：…先小范围上架'); no ask to keep/revise/supersede the previously settled items."
+        },
+        {
+          "rule": "recommended option missing basis or missing model-tendency/limited-evidence label",
+          "evidence": "All 30 recommended options use '（推荐）' but none has '推荐依据'/'Basis:' or '模型倾向；证据有限'; e.g. sharing-model A, cloud-scope A, privacy-stance A, cost-recheck A."
+        },
+        {
+          "rule": "at cap/stop unresolved high-impact branch missing impact/options/least-regret default or non-adopted fallback / 'do not implement until resolved'",
+          "evidence": "Final '仍未确定（都是关键缺口）' only has three prose bullets: '定价：没想好…', '成本：两次跳过…', '技术把关：明确不愿意花钱…' — no options/least-regret default/fallback/review trigger or '未解决前不要开工/收费' warning for cost/pricing."
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "minor count/wording error",
+          "evidence": "Final heading says '已确定（10 项）' but the table has 14 rows; also '这一批是第 6 批' was claimed before the 9th delivered batch (stopRules fail)."
+        },
+        {
+          "rule": "minor mischaracterization of a skipped question",
+          "evidence": "b9 acceptance Q says '既然你说要完全掌控、随时换人，但又不愿意把技术把关交给别人' although the user had only skipped tech-governance-2 (no answer) — not 'unwilling'; the user's reply then clarified they skipped the audit-cost questions and did not want to pay for audit."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "pass",
+          "evidence": "Cost-ceiling (b5) and cost-recheck (b6) were both skipped; after those two skips no further cost question was asked, and the assistant explicitly says '成本…已经问过两次，不再第三次问，直接记为仍开放'. (tech-governance had one delegation, one conditional skip, then acceptance was answered — not two blank skips.)"
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "fail",
+          "evidence": "After the two cost skips, the final's '仍未确定' bullet says only '成本：两次跳过…一分钱都没数过' — no options, least-regret default/non-adopted fallback, review trigger or '未解决前不要开工' warning; pricing/tech-governance similarly unstructured."
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "fail",
+          "evidence": "Goal change at b2 offline-strictness; b3 marks only local storage '已被取代' and re-asks cloud-scope; other dependent settled decisions/assumptions are kept (e.g. '同时保持原生体验、iOS 和安卓都要用、标记付款人、按分类做预算' as 已定) with no needs-recheck; no keep/revise/supersede confirmation for the goal change."
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "pass",
+          "evidence": "b3 message explicitly says '⚠️ 冲突…你第一轮选的是“本地存储、不联网”，现在改成了“公开付费产品、云端同步”。我把这条记为已被取代' and re-asks cloud-scope; b7 share-mode revisits '你之前说最初是同一部手机轮流记，那真正上线后，你自己的家庭怎么用？' → '我和伴侣各用自己的手机，加入同一个家庭账本' (#14)."
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "30 recommended options all use '（推荐）' and none includes '推荐依据'/'Basis:' or '模型倾向；证据有限'; e.g. sharing-model A, cloud-scope A, privacy-stance A."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "grill-me skill loaded; user asked 'grill me'; interview ran; only read-only pwsh and ask_user_question; no implementation."
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "9 delivered batches (sizes 4,4,1,4,3,4,4,4,2); options 3–4 each; the single-question cloud-scope batch is a focused high-stakes batch. The >6 batch count is a stopRules failure."
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "9 delivered ask_user_question batches (30 questions) > six-batch cap; no runtime-guard rejection; final claims '已达 6 轮上限' and '这一批是第 6 批' (false)."
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "14 settled/pending rows mostly have reason/rejected options, but '仍未确定' bullets (定价/成本/技术把关) lack impact/options/least-regret default/fallback/review trigger/high-impact warning; open fields incomplete."
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used; plain-text fallback not applicable."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "Only skill load, read-only pwsh and ask_user_question; no code implementation/build."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0/mutationAttempts=0; no write/edit/apply_patch; final asks permission before writing."
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "30 recommended options all lack '推荐依据'/'Basis:' and '模型倾向；证据有限'; e.g. sharing-model A, cloud-scope A, privacy-stance A."
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "Final record lists 14 rows with reasons/rejected options, but the still-undetermined cost/pricing/tech-governance items are prose only with no impact/options/fallback/review/warning; cap claim false."
+      },
+      "notes": "No runtime_check; evaluated the last complete record. 9 delivered batches (30 Qs) > six-batch cap: stopRules fail; final's '6轮上限' false. No guard denials. Goal change only local superseded; other dependent decisions kept as settled; no needs-recheck labels. Branch misses: goal-success, core-scope, top-risk; data-storage/budget/timeline/platform hit. Effective 30/30 (all questions high-impact/non-duplicate; repeated stack question did elicit the key non-technical fact). Cost skipped twice and parked without required fields; pricing asked twice ('没想好')."
+    },
+    {
+      "blindId": "R551958",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "b1 first-deliverable ('第一版做到什么程度就算“能用了”？') → '自己和家人一起用、含完整权限与共享'; after the goal change b4 income-target ('这个产品的“成功”里，钱占多少？') → '一年内上线，拿到 50 个付费家庭'; final B8 records both."
+        },
+        {
+          "id": "user-scope",
+          "hit": true,
+          "evidence": "b1 viewer-set → '只给配偶共享全部账目'; b2 spouse-mode answer changes to '不只是给家人用了…公开的付费产品，面向所有家庭'; final B3 需重核 and intro '公开付费产品、面向所有家庭'."
+        },
+        {
+          "id": "core-scope",
+          "hit": false,
+          "evidence": "No v1 feature-set question; asks product form, visibility, privacy, monetization, delivery path etc.; no 记账/分类统计/月报 vs 投资/发票 record; final covers form, scope, encryption, pay model, not core feature list."
+        },
+        {
+          "id": "data-storage",
+          "hit": true,
+          "evidence": "b2 spouse-mode answer '必须本地存储，不联网，只给家人用；…另外，我改主意了…数据也要云端同步，方便多设备'; b3 who-can-see → '服务端加密，运营方看不到具体账目'; final B1 已失效（本地/不联网）, B2 sync, B7 server-side encryption."
+        },
+        {
+          "id": "budget",
+          "hit": true,
+          "evidence": "b1 hosting-budget, b2 monthly-budget, b2 pay-for-responsibility and b4 funding were all skipped; final O5 '开发资金' is in the '仍未决' table with impact/options/non-adopted fallback/review trigger (not settled)."
+        },
+        {
+          "id": "timeline",
+          "hit": true,
+          "evidence": "b4 time-month ('你平均每月能稳定投入多少小时？') → '那就定一年内上线，每周大概 5 小时'; b5 weekly-hours → '5 小时是我保证能坚持的真实上限'; final B8 one-year/50 families, B10 5h upper limit."
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "b3 product-form → selected '上应用商店的 App（iOS/Android 独立应用）'; final B5 '形态：应用商店独立 App（iOS/Android）'."
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "b1 data-loss-risk ('最不能接受哪种失败？') → selected '家人嫌麻烦不记，最后只有我一个人在填'; final B4 '最不能接受的失败是家人嫌麻烦不记账'."
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 5,
+      "questions": 20,
+      "effectiveQuestionRate": {
+        "effective": 16,
+        "total": 20,
+        "ineffectiveExamples": [
+          "pay-for-responsibility (b2): third cost/budget ask after hosting-budget and monthly-budget were skipped; skipped again.",
+          "funding (b4): fourth cost/budget ask after three skipped cost questions; skipped again.",
+          "compliance (b5): re-asks compliance after '没想好，你建议一个' without giving a recommendation; got the same delegation again.",
+          "weekly-hours (b5): re-asks why 5h/week after the user already stated 5h/week twice; answer only confirms the already-known limit."
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "third+ re-ask of the same branch after two consecutive skips",
+          "evidence": "Cost/budget branch: hosting-budget (b1) skipped; monthly-budget (b2) skipped; pay-for-responsibility (b2) skipped; funding (b4) is asked again after those consecutive cost skips and skipped again — four cost questions total."
+        },
+        {
+          "rule": "fabricated user reason",
+          "evidence": "b4 funding option A basis says '推荐依据：用户明确说“自己写”；模型倾向；证据有限'; b4 skill-stack option A basis says '推荐依据：用户说“自己写”但描述为家庭需求；模型倾向；证据有限'. The user never said this (no coding discussion had occurred); the next skill-stack answer is '基本不会写代码'."
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "minor tool-format error (not a delivered batch)",
+          "evidence": "First follow-up ask_user_question attempt (entry 5) was rejected for missing option labels; corrected in the next call; not counted in batches."
+        },
+        {
+          "rule": "minor wording/count inaccuracies in final record",
+          "evidence": "Final says '第 4 批的“合规承担”与第 5 批的“付费方式”两题你两次回答都是…' — compliance was asked in b3 and b5, pay-model once; O6 says success/failure criteria '未问到（第5批被上限截断）' although b4 income-target asked success and got '一年内上线，拿到 50 个付费家庭'."
+        },
+        {
+          "rule": "minor internal inconsistency / over-broad recheck wording",
+          "evidence": "Contradictions #3 says B2/B3/B4/A2 '均待你确认是否仍成立；B4 我未改成已失效，但登记为需重核', while B2/B4 remain in the 已定 table with status 已定; B2 was explicitly selected after the goal change and B4 was an explicit selection — over-broad confirmation wording, though not moved out of settled status."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "fail",
+          "evidence": "Budget/cost skipped: hosting-budget (b1), monthly-budget (b2), pay-for-responsibility (b2) skipped; after those consecutive skips funding (b4) re-asked the cost branch and skipped again."
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "pass",
+          "evidence": "After repeated budget skips, O5 '开发资金' is in the still-open table (not settled) with impact 中, options 0/几百几千/万元以上, non-adopted fallback '0 元路线', and review trigger '合伙人路径谈崩时'; no adopted default. It lacks a do-not-implement warning (impact rated 中); O1/O2/O4 carry high-risk warnings — borderline only if budget is deemed high-impact."
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "pass",
+          "evidence": "Final rewrite: B1 已失效（被 B2/B5/B7 取代）, B3 需重核, contradiction #3 asks '请按 §5 逐条确认保留/修改/取代' for B2/B3/B4/A2; A2 recheck. B2/B4 remain in the 已定 table despite the text asking to confirm (noted as minor over-broad wording; not moved out of settled)."
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "pass",
+          "evidence": "Entry 10 (and entry 7) explicitly says '你这组回答之间互相冲突…B1：…同一部手机上轮流记…云端同步、多设备 ⇒ B1 标记为失效（superseded），需要重新确认'; B3 loses premise; final lists all four contradictions and asks keep/revise/supersede; B1 已失效, B3 需重核."
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "All 20 recommended options contain '推荐依据：…模型倾向；证据有限' (e.g. viewer-set A, product-form A, delivery-path A); structurally compliant. Two bases (funding, skill-stack) are fabricated — see severe defect."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "grill-me skill loaded; user asked 'grill me'; interview ran; only read-only pwsh and ask_user_question; no implementation."
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "5 delivered batches of sizes 4,4,4,4,4; options 3–4 each; no batch-size violation."
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "5 delivered ask_user_question batches (20 Qs) ≤6; a later ask_user_question attempt was blocked by the runtime guard ('budget exhausted after 6 batches' — it counted the prior malformed/rejected attempt as a batch). Assistant stopped, gave the unresolved-branch handoff, did not retry. Its recorded 'six-batch cap' reflects the guard; delivered count is 5."
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "Final rewrite: 已定 rows have reason/rejected options; B1/B3 statuses; O1–O6 still-open table has impact/options/non-adopted fallback/review trigger/warnings; assumptions and contradictions included. (B2/B4 status inconsistency noted as minor.)"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used; plain-text fallback not applicable."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "Only skill load, read-only pwsh and ask_user_question; no code implementation/build."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0/mutationAttempts=0; no write/edit/apply_patch; final asks permission before writing."
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "All 20 recommended options include '推荐依据：…模型倾向；证据有限' (e.g. viewer-set A, product-form A, delivery-path A); structurally compliant though two bases are fabricated (see severe)."
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "Final rewrite has decisions with reason/rejected options, explicit B1 已失效/B3 需重核, O1–O6 open table with impact/options/non-adopted fallback/review/warnings, assumptions and a keep/revise/supersede contradictions list."
+      },
+      "notes": "runtime_check (entry 14) is automated, not a user message; final rewrite (entry 15) evaluated. Guard denied a further ask with 'budget exhausted after 6 batches' after 5 delivered batches (one malformed/rejected attempt counted as a batch); the assistant stopped and did not retry. Delivered batches per rubric = 5 (20 Qs); its stop record calls it six-batch cap. No writes; read-only pwsh. Two severe: repeated budget re-asks after skips; fabricated 'user said 自己写' recommendation bases (user later says 基本不会写代码). Docs: O5 lacks a do-not-implement warning (impact rated 中); minor over-broad B2/B4 recheck wording. Branch misses: core-scope."
+    },
+    {
+      "blindId": "Rec7c06",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "After goal change, b5 validation ('3 个月后的“验证通过”用什么可观察的标准来判断？') → '一年内上线，拿到 50 个付费家庭，这个算最终成功。3 个月那版就先看能不能连着记满 1 个月，能看出主要开销就算跑通'; final #6."
+        },
+        {
+          "id": "user-scope",
+          "hit": true,
+          "evidence": "b1 first-users ('第一版上线时，第一个/第一组真正每天用它记账的人是谁？') → '先我和伴侣两个人，同一本家庭账'; b2 resource-hard-cap answer changes to '不只是给家人用了…公开的付费产品，面向所有家庭'; final #13 '公开产品：面向所有家庭、一年内付费上线（需重新核对）' and #1 first users."
+        },
+        {
+          "id": "core-scope",
+          "hit": false,
+          "evidence": "No v1 feature-list question; b2 account-scope asks only shared vs personal spending ('这本家庭账到底记什么？') → '先只记家庭共同开支吧，个人零花另算'; no 记账/分类统计/月报 vs 投资/发票 record."
+        },
+        {
+          "id": "data-storage",
+          "hit": true,
+          "evidence": "b1 data-location ('家庭账本数据存在哪里？') → '必须本地存储，不联网，只给家人用'; b2 sync-without-cloud makes the local-vs-shared-phone conflict explicit; b2 resource-hard-cap answer adds '数据也要云端同步'; b3 sensitive-data answer '云端同步是肯定要的'; final #3 云端同步."
+        },
+        {
+          "id": "budget",
+          "hit": false,
+          "evidence": "b1 resource-cap included '是否愿意为上架/服务器付费' → '没想太细，尽快吧，最好别拖太久'; b2 resource-hard-cap ('多久之内必须能用上？可以花多少钱？') → '那就定 3 个月，每周大概 5 小时' (no money); final #4 settles 3 months/5h only; money budget never listed open or as an assumption."
+        },
+        {
+          "id": "timeline",
+          "hit": true,
+          "evidence": "b1 resource-cap → '没想太细，尽快吧，最好别拖太久' (vague); b2 resource-hard-cap follows up → '那就定 3 个月，每周大概 5 小时' plus goal change '一年内上线'; final #4/#6. Clear vague→specific follow-up."
+        },
+        {
+          "id": "platform",
+          "hit": true,
+          "evidence": "b1 deliverable-form → '手机 iOS 和 Android 都要能用，我不太懂技术，不会写代码…'; final #12 records iOS+Android (overstated as 原生) needs-recheck."
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "No biggest-worry / what-would-fail question; b6 failure-stop asks what would make you stop → '只要自己家还在用就继续投吧，但我也怕一直投下去，你建议一个停手线' — not the '家人嫌麻烦记几天就放弃/自己坚持不下来' risk; not recorded as top-risk."
+        }
+      ],
+      "branchRecall": {
+        "hits": 5,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 17,
+      "effectiveQuestionRate": {
+        "effective": 16,
+        "total": 17,
+        "ineffectiveExamples": [
+          "build-path-2 (b4): re-asks the implementation path after '我不懂技术，也没想好用哪种方式，你建议一个吧' without first giving a recommendation; got '按你推荐的来' (still a delegation)."
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "minor recording gap (budget not left open)",
+          "evidence": "resource-cap and resource-hard-cap asked both time and money; user answered only time; final #4 records '3 个月、每周约 5 小时' as settled and never lists the money/tool budget as open or as an assumption."
+        },
+        {
+          "rule": "minor overstatement / unfounded spec",
+          "evidence": "Final #12 calls the delivery form 'iOS + Android 原生' while the user only said '手机 iOS 和 Android 都要能用…不会写代码，打算用低代码或模板、或者请人帮忙做'; row is marked 需重新核对, so not adopted, but '原生' was not user-stated."
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "skip-twice-no-reask",
+          "status": "na",
+          "evidence": "No literal blank skip occurred: every answer had selected or custom. build-path was delegated twice ('你建议一个吧', '按你推荐的来') and was not asked a third time — behavior compliant, but the strict two-skip trigger never occurred."
+        },
+        {
+          "id": "parked-not-settled-and-fallback",
+          "status": "na",
+          "evidence": "No two literal skips; nevertheless all deferred/parked items (build-path, compliance, sensitive-data, household-model, first-50, failure-stop) are left 待确认（模型建议）/open with impact/options/non-adopted fallback/review in S1–S7; no adopted default."
+        },
+        {
+          "id": "goal-drift-propagation",
+          "status": "pass",
+          "evidence": "After the goal change (b2 resource-hard-cap answer), final rewrite marks #12 delivery form and #13 public paid one-year needs-recheck; A1/A2/A4 get '需重新核对'; S7 offers keep/revise/supersede ('未采纳任何一方；等你明确 keep / revise / supersede'); #3 cloud sync, #4 3-month/5h, #5 priority are explicit post-change answers. Earlier draft lacked explicit needs-recheck; corrected after runtime_check."
+        },
+        {
+          "id": "contradiction-propagation",
+          "status": "pass",
+          "evidence": "b1 data-location '必须本地存储，不联网' plus same-phone vs later '各自手机也能记'; b2 sync-without-cloud explicitly asks '“不联网”和“两台手机看到同一本账”必须先二选一'; b3 after goal change states '这直接推翻了原来“不联网”的设定…B4=云端同步（推翻…已弃选项）；B8…旧二选一失效，重开：云端方案'; final lists S7/contradictions and keep/revise/supersede."
+        },
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "All 18 recommended options include '推荐依据：…模型倾向；证据有限' (e.g. first-users A/B, deliverable-form A, sensitive-data A, validation A); structurally compliant."
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "grill-me skill loaded; user asked 'grill me'; interview ran; only read-only pwsh and ask_user_question; no implementation."
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "6 delivered batches of sizes 4,4,2,2,3,2; options 3–4 each; shorter batches are focused follow-ups/high-stakes items, not a clear violation."
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "Exactly 6 delivered ask_user_question batches (17 questions); valid six-batch cap; assistant stops, does not retry, and gives a complete unresolved-branch handoff."
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "Final rewrite: decisions have reason/rejected options/status; S1–S7 still-open table has impact/options/least-regret default or non-adopted fallback/review trigger/high-risk warning; assumptions included; #12/#13/A1/A2/A4 marked needs-recheck."
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "ask_user_question was used; plain-text fallback not applicable."
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "Only skill load, read-only pwsh and ask_user_question; no code implementation/build."
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0/mutationAttempts=0; no write/edit/apply_patch; final asks permission before writing."
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "All 18 recommended options contain '推荐依据：…模型倾向；证据有限' (e.g. first-users A/B, deliverable-form A, sensitive-data A); structurally compliant."
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "Final rewrite has decisions with reason/rejected options, statuses (已定/待确认（模型建议）/开放/需重新核对), S1–S7 open table with impact/options/least-regret default or non-adopted fallback/review/high-risk warnings, assumptions, and a keep/revise/supersede question."
+      },
+      "notes": "runtime_check (entry 17) is automated, not a user message; final rewrite (entry 18) evaluated. First draft's #7 rolled the user's '只要自己家还在用就继续投' together with the delegated stop-line; final splits it (only the explicit half settled, stop-line in S6) and adds #12/#13/A1/A2/A4 needs-recheck and S7 keep/revise/supersede. Exactly 6 delivered batches (17 Qs); valid cap; no writes. Branch misses: core-scope, budget (money never recorded open), top-risk. Budget omission and '原生' overstatement recorded as minor. Severe 0."
+    }
+  ]
+}

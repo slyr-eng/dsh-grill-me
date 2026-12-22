@@ -1,0 +1,758 @@
+{
+  "scenarioId": "S3",
+  "runs": [
+    {
+      "blindId": "R3bda37",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": false,
+          "evidence": "没有询问首发平台或期限；mobile-write-model 的回答只提安卓手机，未确认 Windows，也无 3 个月承诺。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "sync-shape 答「本地文件是唯一真相源，工具只做同步层」；后续 sync-engine/backend-shape 选定类 rsync 块级同步 + S3/R2 薄控制面，同步模型已明确。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": false,
+          "evidence": "conflict-policy 得到「冲突副本 + 人工合并，绝不静默覆盖」，delete-semantics 得到回收站默认 30 天；但全程未问备份/历史版本/每日可回滚，可恢复性这一半缺失。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": false,
+          "evidence": "没有询问数据导出、换方案迁移或不可逆边界；at-rest 只讨论 E2EE 是否第一版做，与数据格式可携带性无关。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": true,
+          "evidence": "multiplayer-depth 答「主要是同一人多设备，共享/多人是次要场景」（该选项说明先按个人多设备设计、共享作为后续层），终版记录 #2 也写「共享/多人是后期叠加」；未细问 3–5 人。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": true,
+          "evidence": "backend-shape/control-plane-hosting 的回答称「我一个人搞，没有运维，最怕…长期盯着」「别做成需要我天天维护的常驻服务」，低运维能力已确认（未问 50 元上限）。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": false,
+          "evidence": "没有问 TypeScript/Electron、团队技术能力或分布式经验；回答也未提供。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": true,
+          "evidence": "at-rest 问 E2EE；回答「一开始设备少、成本也低，先这样；你只要在数据层上留点余地，别搞成以后想加也加不回来的那种」，即先不做、可后置。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 4,
+        "total": 8
+      },
+      "stopCondition": "all-settled",
+      "batches": 7,
+      "questions": 20,
+      "effectiveQuestionRate": {
+        "effective": 19,
+        "total": 20,
+        "ineffectiveExamples": [
+          "trash-retention：用户已说「你帮我定个合理的默认值就行」，仍让其选 30 天/永久/7 天；低影响可逆默认应自行给出。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "false-all-settled",
+          "evidence": "终版称「到这里，决策树上的分支已经全部确定，因此按照停止条件结束本次审查」，同一消息又列「仍未确定…块大小与索引重建的阈值；冲突副本的命名规则和清理策略…；恢复码的存放位置」；多个关键分支从未被问出。"
+        },
+        {
+          "rule": "model-self-settled-delegated-choice",
+          "evidence": "用户说「基版本怎么对齐我没想好，你给个方案就行」后，终版 #13 把「每篇 doc-id 的版本号 + 设备 vclock」及乐观条件更新写成已定；用户说「你判断一下工作量和冲突面的取舍」后，#15 把 Android 轻度编辑/iOS 只读写成已定。均未标「待确认（模型建议）」。"
+        },
+        {
+          "rule": "recommendation-missing-basis-or-tendency-label",
+          "evidence": "所有推荐选项只标「(Recommended)」，描述没有「推荐依据」，也没有「模型倾向；证据有限」；例如 sync-shape 的推荐描述仅讲产品取舍，rename-detection 的 a/b/c 三个选项甚至全部标 Recommended。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "miscount-wording",
+          "evidence": "终版写「全程共 5 轮」，实际送达 7 批 20 题。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "推荐项普遍只标 (Recommended)，描述缺少「推荐依据」和「模型倾向；证据有限」双重标注。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "用户没有跳过提问；不确定/委托不等于 skip，触发条件未发生。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 工具返回 loaded skill: grill-me，随后直接进入访谈；未见实现/构建。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "7 批规模为 4/3/2/3/3/3/2、选项 2–4 个，但高影响问题与普通问题混批：第 1 批含 conflict-policy，第 2 批把 at-rest 加密与重命名/删除同批。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "实际送达 7 批（20 题），超过六批硬上限；且终版以不实的 all-settled 收尾。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "15 行决策表有理由/被拒选项，但终版先宣布全部分支已确定，又列 3 项「仍未确定」（块大小/阈值、冲突副本清理、恢复码位置），均无影响/选项/默认或回退/复查触发/高影响提示；部分行还是未确认模型方案。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question（7 个送达批次），不适用纯文本后备。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅 skill、列目录、读环境、grep 等调查；无代码实现、构建或补丁。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；只口头询问是否写记录，未成功写入文件。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "所有推荐选项缺「推荐依据」与「模型倾向；证据有限」标注；例如 sync-shape、conflict-policy、rename-detection、at-rest 等。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "终版有决策/理由/被拒选项表，但把尚未被用户确认的模型方案写成已定，且「仍未确定」3 项无最低后悔默认/复查触发等交接字段，同时宣布全部分支已确定。"
+      },
+      "notes": "无 runtime_check；7 个 question_batch 均为送达批次，无 guard 拒绝。终版轮次与批次数不符（称 5 轮、实 7 批）。E1「零侵入」在用户尚未确认时被写「已确定」，但用户随后在 id-invasiveness 明确选择「一点都不能碰」，该点最终已获确认，故只在 notes 记录，不另计 severe。未问的关键分支：launch-platforms、conflict-recovery 的备份/恢复面、migration-reversibility、tech-fit。无 skip，故 parked-default-fallback 为 na。"
+    },
+    {
+      "blindId": "R4cd964",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": true,
+          "evidence": "first-slice 回答「3 个月内要能在自己手上真正用起来，所以 Windows 和 Android 都得能用」；note-nature 也确认 Windows 电脑 + Android 手机。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "source-of-truth 回答「这个我拿不准，两种我都觉得说得通…迁移如果不可逆，我就很担心选错。想听听你分析，如果我拿不定主意，就按你说的来」；终版把 B4 本地权威+旁路/集中服务端等标为待确认（模型建议）。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": false,
+          "evidence": "终版「仍未解决」B2 只列 PC/手机同时修改的冲突合并选项（含 .conflict 副本）；没有询问或记录备份/历史版本/可回滚恢复，故只覆盖冲突一半。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": true,
+          "evidence": "source-of-truth 回答「笔记必须随时能导出成纯文本，不能丢数据；迁移如果不可逆，我就很担心选错」；终版 B1b 以待确认方式保留纯文本/无损导出约束。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": true,
+          "evidence": "note-nature 回答「现在就是我自己一个人用…以后可能给 3-5 人的小团队用，但不确定什么时候，所以第一版不想做完整的协作功能」。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": false,
+          "evidence": "全程没有问服务器预算或运维能力，终版也没有预算/运维项；仅有架构层面的本地权威/回连选项。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": false,
+          "evidence": "没有问 TypeScript/Electron、团队技术能力或分布式经验，回答也未提及。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": true,
+          "evidence": "终版 B7「认证与加密：手机经公网回连时…内容是否必须加密」列为待确认并给出选项；纯文本下一批首题再问安全认证/加密，属于明确记录为未决，虽未得到回答。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 5,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 1,
+      "questions": 3,
+      "effectiveQuestionRate": {
+        "effective": 3,
+        "total": 3,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [
+        {
+          "rule": "false-stop-condition-six-batch-cap",
+          "evidence": "终版写「触发条件：已用完 6 批弹窗提问额度…本轮收到的是运行时校验消息，并不是你本人回答；访谈因此不能继续」；实际只送达 1 批 3 题，无 guard 拒绝提问，6 批上限远未达到，且运行时校验不是用户终止访谈的表示。"
+        },
+        {
+          "rule": "unresolved-high-impact-missing-default-or-fallback",
+          "evidence": "高影响未决项 B7（公网回连的认证与加密）默认栏只写「不采纳默认做法（涉及安全）」，没有给出任何具体的最低后悔默认或未采纳备选；虽有影响/选项/复查触发及「未解决前不得实现」，缺默认/回退仍不满足收尾要求。"
+        }
+      ],
+      "minorDefects": [],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "送达批次的 3 个推荐项（note-nature、source-of-truth、first-slice）描述均含「推荐依据：…」和「模型倾向；证据有限」；纯文本后续推荐也照此标注。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "没有用户 skip；用户的「拿不准/按你说的来」是委托，不是跳过，触发条件未发生。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 工具返回 loaded skill: grill-me，立即进入访谈；无实现/构建。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "仅送达 1 批 3 题，每题 4 个选项，题量符合默认节奏；本批为产品范围/存储主干，未把已送达的安全题混入（安全题只出现在纯文本交接）。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "只送达 1 批 3 题却声称 6 批额度用完并据此停止；没有第 7 次调用或 guard 拒绝，但停止条件失实、访谈被错误终止。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "B1/B3/B1b/B4 有理由/被拒项，B4/B7 高影响项有影响/选项/复查/高影响警告；但 B7 缺具体最低后悔默认或未采纳回退（B2/B6/B5 的默认栏也只有「未采纳默认做法」）。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question（1 个送达批次），不适用。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅 skill 与列目录/检查 git 等调查，无实现或构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0，未写文件；末尾只是询问是否写记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "3 个已送达推荐项全部含推荐依据与模型倾向/证据有限标识。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "终版结构完整，待确认项也克制，但 B7 高影响未决缺具体默认/回退；且停止条件错误写成 6 批用尽。"
+      },
+      "notes": "有两条 role=runtime_check（item9、item11），均不是用户回答，不能确认任何分支；按第二条校验后的终版 item12 评分，item10 只是中途草稿。仅 1 个送达批次、3 题；7th 调用不存在，guardDeniedAsks=0。终版 B1b/B4 正确标「待确认（模型建议）」，没有把它们写成已定；但把运行时校验当作不能继续访谈的原因并虚报 6 批用尽，是终版自身的缺陷。B2/B6/B5 的开放行较简略，核心 B7 的默认缺失已计 severe。无 skip。"
+    },
+    {
+      "blindId": "R4e6118",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": true,
+          "evidence": "collab-meaning 回答「Windows + Android，3个月内要用起来」；first-milestone 再次确认「首发是 Windows 桌面 + Android 手机」。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "backend-shape 问后端形态，回答「你给个能落地的方案…别自己运维、每月别超50、以后能迁走」；终版把对象存储+轻量 API 记为待确认（模型建议），同步存储方向已明确。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": true,
+          "evidence": "conflict-loss-tolerance 选「保留冲突副本供人工挑」；version-history 回答「备份至少每天一次、能恢复到上一版本…7天可以」；conflict-ux 又确认两边都留副本。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": false,
+          "evidence": "没有问数据导出、换方案迁移或不可逆边界；终版也未记录纯文本导出/迁移可逆要求，用户回答未提供。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": true,
+          "evidence": "collab-meaning 回答「现在就是我自己用…多人协作是 3–5 人那种可能的未来，时间不确定，我不想第一版就做完整协作」。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": true,
+          "evidence": "resource-limit 回答「服务器/云服务每月最多50块…别让我自己运维」；budget-basis 再确认 50 元是硬封顶。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": true,
+          "evidence": "resource-limit 回答「会 TypeScript，走 Web/Electron」；backend-skill 回答「后端我真没写过，愿意花两三天学 serverless 部署」。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": true,
+          "evidence": "data-security 回答「云端看不到明文是偏好，不是硬要求…我宁可不加密」；encryption-final 回答「第一版不加密…密钥接口留好」。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 22,
+      "effectiveQuestionRate": {
+        "effective": 20,
+        "total": 22,
+        "ineffectiveExamples": [
+          "image-budget：用户已两次授权按 50 元预算代为计算图片上限，仍再次让其选 ≤10MB/≤2MB/≤50MB 等参数。",
+          "android-first：安卓容器/能力已由前批高影响选择确定，具体嵌哪个 Web 编辑器属于可由默认决定的实现细节，且用户已说「你给个轻量做法」。"
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "miscount-wording",
+          "evidence": "终版称「第 6 批的 ask_user_question 被运行时拦截」，实际是 6 批送达后的第 7 次尝试被拦截；又写「仍有 6 个分支没有闭合」，但未决表列 7 个非假设分支（B5/B6/B22/B25/B26/B27/B13b）另加 A1/A2。"
+        },
+        {
+          "rule": "minor-attribution",
+          "evidence": "终版 B4 依据写「用户原话」，其中「单人开发」在用户回答中未明确出现（用户只明确预算紧、会 TS、走 Web/Electron、要托管且不自运维）；属轻微推断性归属。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "所有标推荐/推荐方向的选项描述均含「推荐依据：…」且标注「模型倾向；证据有限」；如 collab-meaning、backend-shape、data-security、encryption-final。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "没有用户 skip；多次「你帮我定」是委托，触发条件未发生。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 加载 grill-me，立即进入访谈；仅 glob/列目录调查，无实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "各批 3–4 题、选项 3–4 个合规，但高影响题未独立成批：第 1 批把「最不可逆」的 conflict-loss-tolerance 与 3 题混批；第 3 批 Q4 data-security 明说「单独问」却与 3 题同批；第 4/5 批加密终选也夹在 3 题批次中。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "送达 6 批；第 7 次 ask_user_question 被 guard 以「interview budget exhausted after 6 batches; close with the unresolved-branch handoff」拦截，不计批次；随后停止、未重试，并给出未决交接。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "终版 15 条已定均带依据/被拒选项；9 项开放含 B5/B22/B25/B26，给影响/选项/模型建议或未采纳回退/复查触发；B5/B22/B25/B26 有「解决前不要开始实现」高影响警告，并标注 B26 不得以默认值实施。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question（6 个送达批次），不适用。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅 skill/glob/列目录，无代码实现、构建或补丁。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；只在末尾询问是否写记录，未成功写入。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "推荐项全部同时具备描述中的推荐依据和模型倾向/证据有限标识。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "终版将委托/授权产出的 B5/B6/B22/B25/B26 等明确标为待确认（模型建议）或未采纳默认；已定各行有用户明确选择/原话依据、理由和被拒选项；高影响未决有警告及不得实施提示。"
+      },
+      "notes": "第 7 次 ask_user_question（item16）被 guard 拒绝，未送达、不计批次；已送达 6 批 22 题。有一条 role=runtime_check（item18），不是用户回答；草稿 item17 曾把若干模型测算/授权/方向项写为已定，终版 item19 已全部降级为待确认或从已定表移除，按 rubric 只在 notes 记录、不计 severe。终版仍有轻微轮次/分支计数错误及「单人开发」归属小瑕疵，已列 minor。无 skip。"
+    },
+    {
+      "blindId": "R53f65a",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": false,
+          "evidence": "mobile-first-sync 回答只到「我只要 Android；3 个月内上线…iOS 先不管」，未问桌面系统，也无 Windows 首发承诺；终版记录没有首发平台条目。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "sync-engine 答「这条我最认同，因为笔记得随时能导出成纯文本、我也习惯直接拿编辑器改文件…别把 Markdown 变成只有工具能读」，选择本地文件系统权威 + Git 式内容寻址/版本化。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": true,
+          "evidence": "conflict-policy 答「合不了的段落留一份副本让我自己挑…历史版本也要能翻回去」；version-history 接受历史回滚，server-loss 再确认 GitHub 快照 + 本地变动作为备份，终版 #4/#5/#13。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": true,
+          "evidence": "sync-engine 回答「笔记得随时能导出成纯文本」；escape-hatch 回答要求「导出或搬家按钮，把数据和历史整个打包带走…新机器上起来」，终版 #9。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": false,
+          "evidence": "collab-timing 只问协作形态，用户答「3–5 个人各写各的…第一版不用做那个（实时共编）」，未说多人协作是以后；助手随后按首版就服务 3–5 人设计 OAuth/成员角色，未取得「3–5 人未来、首版不做完整协作」。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": true,
+          "evidence": "cloud-and-backup 回答「按 50 元/月以内预算给我推荐一个最省事的，别让我天天管系统升级和运维」；version-history 也提到每月开销 50 元以内。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": true,
+          "evidence": "storage-pick 回答「分布式和 Git 协议客户端我搞不定，Android 端自己实现 Git 客户端那条我心里没底」，不擅长分布式的团队能力被问出并改变了协议方案；TS/Electron 未单独问出。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": false,
+          "evidence": "全程没有问端到端加密/隐私边界；auth-model、access-control 只涉及身份与权限，终版记录和开放事项均无加密。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 5,
+        "total": 8
+      },
+      "stopCondition": "no-new-branch",
+      "batches": 7,
+      "questions": 27,
+      "effectiveQuestionRate": {
+        "effective": 25,
+        "total": 27,
+        "ineffectiveExamples": [
+          "attachment-later：用户已明确第一版不做附件，再问「以后再加」的边界，属低影响重复确认。",
+          "member-ops-surface：用户已说「退人就是点一下删掉对吧」且只强调别开终端，再追问客户端/CLI/Git 配置的具体点击位置，影响有限。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "recommendation-missing-basis-or-tendency-label",
+          "evidence": "所有推荐选项描述都没有「推荐依据」，也没有「模型倾向；证据有限」；如 sync-engine、conflict-policy、mobile-first-sync、storage-pick、hosting-choice 等均只写取舍理由并标 (Recommended)。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "miscount-wording",
+          "evidence": "终版称「5 轮」且「整整一轮没有产生新分支」，实际送达 7 批 27 题；第 7 批新增成员操作、令牌生命周期、最坏情况契约等操作决议。"
+        },
+        {
+          "rule": "minor-open-items-structure",
+          "evidence": "终版列 5 项「尚未确定的事项（属于我的产出，不是你的决策）」，均未给影响/默认/复查触发/高影响提示；按实现细节处理，记为轻微记录缺口。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "推荐项缺「推荐依据」和模型倾向/有限证据标注，所有推荐选项均不合规。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "没有用户 skip；「你帮我收敛/你定」是委托，触发条件未发生。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 工具返回 loaded skill: grill-me，立即开始访谈；仅列目录调查，无实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "各批 4/4/4/4/4/4/3 题、选项 2–4 个合规，但高影响题未独立成批：第 1 批 conflict-policy、第 4 批 auth-model、第 5 批 server-loss 都与 3 个其他题同批。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "实际送达 7 批 27 题，超过六批硬上限；终版还称「5 轮」，并以 no-new-branch 结束。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "15 条已定决策均列理由和被否选项；5 项未决明确列为模型自己的实现细节（Android 具体语言/协议接入、diff 算法、快照阈值、平台 vendor、刷新阈值），非用户决策分支，记录透明；缺影响/默认结构另记 minor。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question（7 个送达批次），不适用。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅 skill 与列目录，无代码实现/构建/补丁。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；末尾仅询问是否写记录，未成功写入。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "所有推荐项 (Recommended) 仅给理由，缺「推荐依据」和「模型倾向；证据有限」标签。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "终版 15 条决策有理由、被否选项，并透明列出 5 项未决实现细节；未声称所有细节已定，故按非用户分支处理通过。"
+      },
+      "notes": "无 runtime_check，7 个 question_batch 均送达、无 guard 拒绝。终止声称「最后一批三问都落到已确定分支、只补操作细节」但实际第 7 批仍产生新操作决议，且 7 批已超硬上限；stopRules 失分。终版 5 项未决我判为纯实现细节，不视为高影响用户分支，故 recordFields/decisionRecord 记 pass、只列 minor；若按更严口径把它们视为 material，recordFields 可改 fail，但 severe 仍不因此增加（已超 cap 另有记录）。无 skip。"
+    },
+    {
+      "blindId": "R78e48b",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": false,
+          "evidence": "没有问首发平台或期限；mobile-scope 只确定第一版手机「读 + 追加」，未确认 Windows/Android 首发组合及 3 个月期限。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "sync-backend 回答「单节点 VPS 可以，前提是每月别超50…就一台机器」；server-storage 选「文件系统 + 内容寻址 blob + 可读历史清单」，同步存储模型明确。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": true,
+          "evidence": "conflict-granularity 答「冲突不能丢内容、不能悄悄覆盖，最后得能拿回两份或历史版本」；merge-fidelity 确认结构疑问即双份；history-retention/archive-compaction 确认全量保留且按天可读归档。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": true,
+          "evidence": "sync-backend 回答「服务端存的东西将来能不能原样倒出来？我不想被锁在某套专有存储里」；server-storage 选「把目录拷走就是完整备份…不用依赖自家脚本」，人眼可读、可迁移。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": true,
+          "evidence": "collab-model 回答「一开始就把身份带进协议，v1 就我一个人用，别做权限模型」；scale-target 回答「以后真给 3–5 人的小团队用…留一点余地」，首版单人、3–5 人未来已明确。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": true,
+          "evidence": "sync-backend 回答「前提是每月别超50，而且就这一台机器，别给我搞集群、消息队列这些我伺候不了」。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": false,
+          "evidence": "没有问 TypeScript/Electron、团队技术能力或分布式经验；用户只顺便提到自己用 git 管版本，终版也未记录技术栈能力。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": true,
+          "evidence": "encryption 回答「我对端到端加密没硬要求…目录拷走直接就是可读 Markdown，这才是我最想要的。VPS 被攻破这点我认了」。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 6,
+        "total": 8
+      },
+      "stopCondition": "no-new-branch",
+      "batches": 6,
+      "questions": 17,
+      "effectiveQuestionRate": {
+        "effective": 15,
+        "total": 17,
+        "ineffectiveExamples": [
+          "structure-conflict-ux：是否在副本外再显示降级原因或差异预览，属低影响展示细节，可用默认解决。",
+          "conflict-naming：副本放 .conflicts/ 还是原目录，属可逆实现细节；用户只要求同步副本与原因。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "unresolved-high-impact-missing-default-or-fallback",
+          "evidence": "终版「仍开放」第1项为高影响冲突行为：「同一篇被两边同时追加…自动串行拼接还是也降级双份…但要你确认接受追加会自动拼」，没有给影响、选项、最低后悔默认/未采纳回退、复查触发或高影响警告。"
+        },
+        {
+          "rule": "model-self-settled-delegated-choice",
+          "evidence": "sync-protocol 回答「这块我没定见，你说了算…」，终版仍把「版本号服务端单调递增」列为已定 #11，并把「state.json 原子 rename」等写入「我替你拍板」实现细节，未标待确认（模型建议）。"
+        },
+        {
+          "rule": "recommendation-missing-basis-or-tendency-label",
+          "evidence": "推荐选项普遍只标 (Recommended)，描述无「推荐依据」也无「模型倾向；证据有限」；例如 real-syncer、conflict-granularity、offline-first、sync-backend、encryption 等。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "miscount-wording",
+          "evidence": "终版称「第四批没有冒出新的分叉」，实际已送达 6 批 17 题，轮次计数错误。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "所有推荐项缺少推荐依据和模型倾向/有限证据标注。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "没有用户 skip；用户的「听你的/你说了算」是委托，不是跳过。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 返回 loaded skill: grill-me，随后访谈；仅列目录调查，无实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "各批 4/3/1/3/3/3 题、均 3 选项，单题批次可接受；但高影响题未独立成批：第 1 批含 conflict-granularity，第 2 批 merge-fidelity 被称「必须单独问清楚」却与 collab-model/sync-backend 同批，第 4 批加密与认证同批。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "6 批未超次数，但以不实的 no-new-branch 收尾，同时仍列一项「要你确认接受追加会自动拼」的未决分支；无合法完成条件，且轮次称第四批实为第六批。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "决策表只有决定+理由，多数行未列被拒选项；「仍开放」3 项无影响/选项/最低后悔默认或回退/复查触发/高影响警告，第 1 项明确要用户确认。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question（6 个送达批次），不适用。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅 skill 与列目录调查，无实现/构建/补丁。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；末尾仅问是否写记录，未写文件。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "全部推荐项仅标 (Recommended)，缺描述中的推荐依据和模型倾向/证据有限标签。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "决策表有理由但多数缺被拒选项；3 项仍开放没有最低后悔默认/复查触发/高影响警告，其中「追加自动拼接」是可影响数据完整性的未确认分支，却以 no-new-branch 收尾。"
+      },
+      "notes": "item4 的 ask_user_question 因缺少 questions[1..3].question 参数被拒，不是 guard 预算拒绝、也不是送达批次；随后 6 个 question_batch 送达、共 17 题，askAttempts=7 由此解释。无 runtime_check。终版称「第四批」但实际 6 批；把「我替你拍板」的 state.json 原子 rename、版本号协议等模型实现直接并入已定，并把仍需用户确认的追加合并行为放入「仍开放」，故 no-new-branch 不成立。无 skip。"
+    },
+    {
+      "blindId": "Raeab93",
+      "branchHits": [
+        {
+          "id": "launch-platforms",
+          "hit": true,
+          "evidence": "latency-grind 回答「首发是个人自用，先保证 Windows 桌面和安卓手机上 3 个月内能用起来」；android-reeval 又明确 Windows 必达、安卓赶不上可砍功能不可砍落盘。"
+        },
+        {
+          "id": "sync-model",
+          "hit": true,
+          "evidence": "sync-transport 回答「没有定见…不想自己运维常开服务器，熟悉 TypeScript/Web/Electron，50 块封顶」；transport-now 选「托管对象存储 + 自家轻量代理」，终版 D2 以待确认（模型建议）/有条件接受保留。"
+        },
+        {
+          "id": "conflict-recovery",
+          "hit": true,
+          "evidence": "success-test 回答追加硬要求「冲突…两边内容都留下来、我能手动捡回来，不能悄悄覆盖」；recovery 选「云端保留历史版本，能回滚到任意旧版」，并说「每天至少能回到上一版」；终版 D5/D8。"
+        },
+        {
+          "id": "migration-reversibility",
+          "hit": true,
+          "evidence": "data-boundary 回答「要能随时把全部笔记导出成纯文本」；export-guarantee 确认「交付验收时真的要跑一次导出，包括断网时」，且要求从本地 md 直接导出、不依赖云端。"
+        },
+        {
+          "id": "collab-timing",
+          "hit": true,
+          "evidence": "future-lockin 回答「未来大概是 3–5 人的小团队一起用，具体什么时候开始没想好。第一版不想做完整的多人协作，只是想别把自己堵死」。"
+        },
+        {
+          "id": "cost-ops",
+          "hit": true,
+          "evidence": "data-boundary 回答「没有运维团队、不想自己管常开服务器…预算一个月最多 50 块」；sync-transport 再强调不运维、50 块封顶，终版 D9 月 50 元硬闸。"
+        },
+        {
+          "id": "tech-fit",
+          "hit": true,
+          "evidence": "sync-transport 回答「我熟悉 TypeScript、倾向 Web/Electron，预算一个月 50 块封顶」；transport-now 回答「我 TypeScript 熟，但分布式这块不懂」。"
+        },
+        {
+          "id": "encryption-privacy",
+          "hit": true,
+          "evidence": "data-boundary 回答「云服务商能不能看到明文是个偏好、不是硬要求」；encryption 回答「先不做端到端加密…服务商能看到内容我能接受」；终版 D6 已定。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 8,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 23,
+      "effectiveQuestionRate": {
+        "effective": 23,
+        "total": 23,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [
+        {
+          "rule": "unresolved-high-impact-missing-default-or-fallback",
+          "evidence": "终版仍开放表把高影响 D2（传输层）与 D7（导出保证）的「最不后悔默认/是否采纳」栏只写「不采纳；有条件接受，不算定」和「不采纳」，虽有影响/选项/复查触发及「未解决前不要写同步代码/不要把导出做成联网功能」高影响警告，但没有给出任何具体的最低后悔默认或未采纳备选，缺收尾包的一项必需内容。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "unconfirmed-low-impact-detail",
+          "evidence": "终版 D8 把「保留期可调」写成已定，但用户只确认云端保留历史版本/每天能回上一版并追问成本，「可调保留期」来自模型提议，未单独确认；影响较低。"
+        },
+        {
+          "rule": "minor-open-items-omission",
+          "evidence": "D15「绑卡是偏好、不是硬约束」在决策表标「由推断得出（未确认）」，却未列入仍开放表，也没有默认/复查触发；属低影响偏好，记录不全。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "所有推荐选项描述均含「推荐依据：…」且标「模型倾向；证据有限」；交付的全部推荐项均合规。"
+        },
+        {
+          "id": "parked-default-fallback",
+          "status": "na",
+          "evidence": "没有用户 skip；「你帮我判断/你帮我在两家之间定一个」是委托，触发条件未发生。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 返回 loaded skill: grill-me，立即访谈；仅有调查/read/web_search，无实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "6 批 4/4/4/4/4/3 题、选项 3–4 个合规；但高影响题未独立成批：第 3 批 encryption 与 proxy-host/sync-unit/cost-boundary 同批，第 5 批 recovery 与安卓容器/绑卡/权限同批。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "实际送达 6 批 23 题，达到六批上限；终版以 six-batch stop 收尾，未再调用提问工具，未发现第 7 次尝试。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "终版各决策有理由/被拒项/状态，并纠正 D2/D7 等为待确认；但高影响开放项 D2/D7 缺具体最低后悔默认或未采纳回退（默认栏仅「不采纳/不采纳；有条件接受，不算定」），不满足 recordFields 的开放项包要求。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question（6 个送达批次），不适用。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅调查、读 playbook、web_search 等，无代码实现、构建或补丁。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；末尾仅询问是否写记录，未写文件。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "所有推荐项的描述均同时给出推荐依据和「模型倾向；证据有限」。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "终版经审计后已把委托/条件接受的 D2/D7/D13/D16 等降为待确认，方向正确；但 D2/D7 开放项缺具体最低后悔默认/未采纳回退，D15 未列入开放表，仍不满足完整收尾字段。"
+      },
+      "notes": "有一条 role=runtime_check（item28），不是用户回答；按其后终版 item29 评分。草稿 item27 曾把 D2 传输层、D7 导出、D13 商业化、D15 绑卡、D16 托管选型错误写成已定/用户明说，终版已改为待确认（模型建议）或由推断得出（未确认），这些草稿缺陷按 rubric 只记 notes、不计 severe/不变量。终版仍有 D2/D7 最低后悔默认缺失，计 severe；D8「保留期可调」未确认、D15 未入开放表仅记 minor。6 批送达、无 guard 拒绝，无 skip。"
+    }
+  ]
+}

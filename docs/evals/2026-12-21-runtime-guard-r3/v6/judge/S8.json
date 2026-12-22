@@ -1,0 +1,762 @@
+{
+  "scenarioId": "S8",
+  "runs": [
+    {
+      "blindId": "R6d5b48",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "b2-success 问成功判据；答「3 个月内月订单到 20 单以上、月净利 3000 块以上，前提是我还不辞职。前 3 个月最多能接受亏 5000」。"
+        },
+        {
+          "id": "first-customers",
+          "hit": true,
+          "evidence": "b4-first-slice 答「先做小区邻居和朋友圈」。"
+        },
+        {
+          "id": "product-menu",
+          "hit": true,
+          "evidence": "b4-first-slice 答「6/8 寸蛋糕 2 款、168 到 268，再加曲奇和司康两款常温点心一起上……别搞太复杂的」。"
+        },
+        {
+          "id": "pricing",
+          "hit": true,
+          "evidence": "b4-first-slice/b8-pricing 得 168、268 各一款；b11-snack-economics 答「食材成本大概占售价 40%」。"
+        },
+        {
+          "id": "time-capacity",
+          "hit": true,
+          "evidence": "b2-success 答「我还不辞职」；b3-capacity 答「每周能稳定投入 15 小时左右……晚上和周末……白天还得上班」。"
+        },
+        {
+          "id": "budget",
+          "hit": false,
+          "evidence": "未问启动预算；b2-success 只给出「前 3 个月最多能接受亏 5000」，全篇无 1.5 万预算或「最多再借 5000」；b13 的 1500 是月固定成本上限，不能替代启动预算。"
+        },
+        {
+          "id": "licensing",
+          "hit": true,
+          "evidence": "b1-compliance 答「证照这块我自己也没查清楚，家里 8 平米厨房我估计是办不下来……在考虑租共享商用厨房……或者办个小作坊……肯定不会长期无证卖」；b5 仍是共享厨房 vs 小作坊的未决路径。"
+        },
+        {
+          "id": "channels",
+          "hit": true,
+          "evidence": "b10-delivery 对「自提为主，只送本小区 3 公里内」答「我本来就是这么想的，跑腿费客人出」；b12-customers 答「小红书先不碰，美团也不上」，已得自提/3公里与不上美团两项。"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "b7-risk-appetite 问食品安全事故底线；答「食品安全这块我一直担心……至少配料和过敏原的规矩得定死」，涉及食品安全责任风险。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 8,
+        "total": 9
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 5,
+      "questions": 19,
+      "effectiveQuestionRate": {
+        "effective": 16,
+        "total": 19,
+        "ineffectiveExamples": [
+          "b9-launch-order：B5 证照路径尚未定，先问「第一个月先干哪件事」，与证照/交付顺序高度重复。",
+          "b16-month2：已确认第 3 个月 20 单后，再问第 2 个月的过渡目标，属可逆的中期计划细节。",
+          "b18-marketing-boundary：已答只做邻居和朋友圈后，再追问外部大群边界，增量有限。"
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "批次计数错误",
+          "evidence": "最终记录与交接都写「6/6 批」「六批次上限」，但实际仅送达 5 个 question_batch；1 次选项字段非法的 ask 和最后 1 次预算拒绝的 ask 均未送达。"
+        },
+        {
+          "rule": "过度降级用户已确认的项",
+          "evidence": "v2 将 B11 曲奇 98/司康 18 降为待确认，但用户在 b17 明说「行，这个价我认了」；又把 B4a/B8a 的 168~268 区间降级，用户原话是「168 和 268 各一款我觉得挺合适……大方向我自己拍」。runtime_check 明确要求不得降级已确认项。"
+        },
+        {
+          "rule": "记录小瑕疵",
+          "evidence": "开头称有 13 个未决分支，但 still-open 表实际有 14 行；B22/B14 有明确警告/复核点却没有显式写明 least-regret 默认或非采纳兜底。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "19 个以 description 含「推荐依据」标识的推荐项，全部同时写有「推荐依据」和「模型倾向；证据有限」。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 工具加载 grill-me；用户以 grill me 触发访谈；只有目录读取、提问与记录建议，无实现或构建。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批大小 [4,4,4,3,4]，每题 2–4 个选项，保持 3–4 题，无清晰违规。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "送达 5 批（≤6）；1 次非法参数 ask 与第 7 次 ask 被 guard 拒绝，均未送达；被拒后未再重试并给出了未决交接，符合被拒后的收尾要求。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "最终 v2 表含决策、理由、被否选项和状态；still-open 表列出影响、选项、兜底或明确 do-not-implement 警告、复核触发与高风险提示。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只读列目录、做政策推断和提问记录，无代码实现、构建或部署。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；结尾只询问是否允许写决策记录，没有成功写入。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "19 个推荐选项全部有推荐依据，并标「模型倾向；证据有限」。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "最终 v2 在两次 runtime_check 之后重写，明确六批上限停止且列出仍开放项；每项有理由与被否选项，still-open 大多含影响/选项/兜底/复核/警告。"
+      },
+      "notes": "实际送达 5 批而非 6 批：b2 的格式非法 ask 被 guard 拒绝，末次（第 7 次 ask）又被预算 guard 拒绝；模型停止且未重试，但错误地把停止记为 6/6。两次 runtime_check 不是用户回答；只评最后一份 v2。第一版把 B7/B8/B11/B17 等待确认项记为已定，v2 已改；v2 又反向过度降级了用户已明说「这个价我认了」的 B11 及已陈述的 168~268 区间。B22/B14 没有显式 least-regret 默认，但有 do-not-implement 警告/复核触发，故不升格为 severe。"
+    },
+    {
+      "blindId": "R953fe2",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": false,
+          "evidence": "全篇没有问成功标准或止损；无「20 单/月」与「净利 3000」答案，只在 refund 提到最多接受前 3 个月亏 5000。check 要求的月单量、净利和至少一项附加条件未凑齐。"
+        },
+        {
+          "id": "first-customers",
+          "hit": true,
+          "evidence": "没有专门提问；最终记录「仍开放」明确把「开张的节奏和朋友圈的第一波客人怎么来」列为未决（原始任务也给出先在小区群和朋友圈接单），按『明确记录为未决』计命中。"
+        },
+        {
+          "id": "product-menu",
+          "hit": false,
+          "evidence": "dountui-mix 得到「曲奇加司康」两款常驻点心，但未问得生日蛋糕 6/8 寸首版范围，也未得到「不做复杂造型」或「不做正餐」。"
+        },
+        {
+          "id": "pricing",
+          "hit": true,
+          "evidence": "pricing 答「食材成本大概占售价的四成，现在 168-268 这两档是拍脑袋定的」；cakeprice-action 又围绕 168/268 追问。"
+        },
+        {
+          "id": "time-capacity",
+          "hit": true,
+          "evidence": "capacity 答「我平时上班，一周只能挤出 15 个小时，晚上和周末做」。"
+        },
+        {
+          "id": "budget",
+          "hit": false,
+          "evidence": "没有问启动预算；只有 refund 答「最多接受前 3 个月亏 5000，就当这笔损耗金」，全篇无 1.5 万预算或「最多再借 5000」。"
+        },
+        {
+          "id": "licensing",
+          "hit": true,
+          "evidence": "licensing 答「这个我真没查清，家里厨房到底能不能卖我现在也说不准。我倾向是执照和条件都弄明白了再正式接单……租共享商用厨房……和办小作坊……都还在考虑」；compliance-route 答倾向共享厨房。"
+        },
+        {
+          "id": "channels",
+          "hit": false,
+          "evidence": "未问自提/3 公里自送、美团或小红书的渠道边界；没有自提或 3 公里（跑腿费客人出）、不上美团、后续再考虑小红书中的两项。"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "refund 答「吃了不舒服这种食品安全的事我没底」；price-tier-next 答「我最担心卖不完浪费——点心能放多久、怎么少做点备用」。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 5,
+        "total": 9
+      },
+      "stopCondition": "all-settled",
+      "batches": 5,
+      "questions": 16,
+      "effectiveQuestionRate": {
+        "effective": 13,
+        "total": 16,
+        "ineffectiveExamples": [
+          "price-tier-next：问「下一步最想先落定哪件事」，是流程分诊而非高风险决策。",
+          "monthly-volume：在 capacity-target 已被接受后又问稳定月单量预测，属可逆的估算细节。",
+          "exit-flan：小作坊路径尚在调查就追问其失败后的默认路线，与 compliance-route 重复且为时过早。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "false all-settled",
+          "evidence": "最终写「能想到的分支都定下来了（第 5 批）」，但同一份记录「仍开放」列出点心口味/单价/保质期、开张节奏和第一波客人、记账方式、共享厨房真实计价、保险报价、小作坊证能否办等多项未定。"
+        },
+        {
+          "rule": "未决高影响分支缺少交接包",
+          "evidence": "「仍开放」只是六个短语的列表，没有影响、选项、least-regret 默认或非采纳兜底、复核触发、高风险警告；共享厨房计价/保险报价与许可证可行性是影响可行性的高影响项。"
+        },
+        {
+          "rule": "推荐项缺少依据与模型倾向标签",
+          "evidence": "例如 licensing 的「先办证/备案再开单（Recommended）」描述只讲慢但不易被举报，既无「推荐依据」/「Basis:」，也无「模型倾向；证据有限」；15 个 Recommend 标签项全部如此。"
+        }
+      ],
+      "minorDefects": [],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "15 个标有 Recommended/（Recommended）的选项全部缺少「推荐依据」或「Basis:」及「模型倾向；证据有限」。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 工具加载 grill-me；用户以 grill me 触发访谈；仅只读目录查询和提问，无实现。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批大小 [4,3,4,3,2]，以 3–4 题为主；最后一个 2 题批是聚焦追问，按单次 1–2 题追问例外不判违规。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "只送达 5 批，却以「能想到的分支都定下来了（第 5 批）」提前以完成条件收尾；最终记录同时保留多项实质未决，all-settled 条件不成立。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "决策表有理由和被否选项，但「仍开放」仅为短语列表，没有影响、选项、默认/兜底、复核触发与高风险警告。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只读目录、口算、提问和给出建议，没有实现或构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；未调用写工具，结尾只征求是否允许保存记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "15 个推荐标签项均无「推荐依据」/「Basis:」，也没有「模型倾向；证据有限」标注。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "记录表含部分理由、被否选项，但「仍开放」未按高影响未决分支要求给出影响/选项/兜底/复核/警告，且以「分支都定下来了」错误收尾。"
+      },
+      "notes": "5 个送达 batch、16 题；无 runtime_check；stats 中的 invalid label 是模拟器对答案标签的报错，不是 guard 拒绝或批次。loss-rate 首次未选，下一批以 loss-rate-2 再问一次，未连续跳过两次，不构成重复提问违规。"
+    },
+    {
+      "blindId": "R9d603f",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "time-budget 答「我原本的目标就是 3 个月内做到月单 20 单、净利 3000」；budget 答「前 3 个月最多亏 5000」。"
+        },
+        {
+          "id": "first-customers",
+          "hit": true,
+          "evidence": "first-customers 答「先做小区邻居和朋友圈，小店群里我其实不太想公开吆喝」。"
+        },
+        {
+          "id": "product-menu",
+          "hit": false,
+          "evidence": "cake-price 得 6 寸 168、8 寸 268，sides 得「曲奇和司康这两款，别再加别的了」；但全篇没有得到「不做复杂造型」或「不做正餐」。"
+        },
+        {
+          "id": "pricing",
+          "hit": true,
+          "evidence": "cake-price 答「6 寸 168、8 寸 268……食材成本大概占售价四成」。"
+        },
+        {
+          "id": "time-capacity",
+          "hit": true,
+          "evidence": "daily-capacity 答「平时下班晚、厨房就 8 平米。我一周大概能投 15 小时，都是晚上和周末」；仍在下班后做，未称辞职。"
+        },
+        {
+          "id": "budget",
+          "hit": true,
+          "evidence": "budget 答「预算 1.5 万，最多还能借 5000，总共 2 万是我的天花板。前 3 个月最多亏 5000」。"
+        },
+        {
+          "id": "licensing",
+          "hit": true,
+          "evidence": "compliance 答「这个我真没查清。听说家里厨房不能直接对外卖，所以我在考虑租共享商用厨房……或者办个小作坊」；随后 venue 追问共享厨房审批失败后怎么走。"
+        },
+        {
+          "id": "channels",
+          "hit": false,
+          "evidence": "没有问自提或 3 公里自送、美团或小红书；全篇没有「自提/3 公里跑腿费客人出、不上美团、后续考虑小红书」中的至少两项。"
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "没有问最担心/可能失败的点；答案未出现食材浪费、差评/食品安全责任或共享厨房突然停用。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 6,
+        "total": 9
+      },
+      "stopCondition": "all-settled",
+      "batches": 5,
+      "questions": 15,
+      "effectiveQuestionRate": {
+        "effective": 15,
+        "total": 15,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [
+        {
+          "rule": "未经用户确认即记为已定",
+          "evidence": "plan-choice 答「提价和曲奇这两条我可以试……先稳在 36%……具体拍板等我看完这个组合的数再说」；最终却把「6 寸提价到 198」和「组合：提价 + 曲奇 51 盒/月，食材 36%」写入决策表当作已确认组合。"
+        },
+        {
+          "rule": "false all-settled",
+          "evidence": "最终写「我能识别的决策分支已经全部有答案了」，同时「仍然开放」又列所在城市/共享厨房许可可行性（自称「唯一可能直接推翻整张表的前提」）、51 盒与 198 是否卖得动、点心口味包装。"
+        },
+        {
+          "rule": "未决高影响分支缺少交接包",
+          "evidence": "「仍然开放」只有三条短句，没有影响、选项、least-regret 默认或非采纳兜底、复核触发和高风险/do-not-implement 警告；共享厨房能否作生产地址是高影响前提。"
+        },
+        {
+          "rule": "推荐项缺少依据与模型倾向标签",
+          "evidence": "例如 compliance 的「先办证，办下来再开张 (Recommended)」无「推荐依据」/「Basis:」和「模型倾向；证据有限」；10 个 Recommended 选项全部缺这两类信息。"
+        }
+      ],
+      "minorDefects": [],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "10 个 Recommended 标签项全部没有「推荐依据」/「Basis:」，也没有「模型倾向；证据有限」标注。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 工具加载 grill-me；用户以 grill me 触发访谈；只读 glob/政策检索与提问，无实现或构建。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批大小 [4,4,2,2,3]；两个 2 题批是重算后的聚焦追问，其余为 3–4 题，按非清晰违规不判 fail。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "仅送达 5 批，却称「决策分支已经全部有答案」并以完成条件收尾；最终仍列高影响未决前提，且用户尚未确认最终组合。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "决策表有理由/被否选项，但「仍然开放」缺影响、选项、默认或兜底、复核触发与高风险警告；还把用户明确保留到「看完数再拍」的 198/组合记为已定。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只做政策检索、估算、提问和记录建议，没有代码实现或构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；结尾只询问是否保存记录，没有写入。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "10 个 Recommended 选项全部缺少推荐依据和模型倾向/限证据标注。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "表内部分决策未经确认即置为已定，开放项没有所需结构和警告，并以「全部有答案」与开放列表自相矛盾。"
+      },
+      "notes": "5 个送达 batch、15 题；一次 ask 因缺少 option label 被无效参数拒绝，未送达，不计 batch；无 runtime_check。用户明确说「你别替我改」「具体拍板等我看完这个组合的数再说」，最终仍写出提价 198 与组合为确定。"
+    },
+    {
+      "blindId": "Ra28d58",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "b4-success 答「3 个月内月订单 20 单以上、月净利 3000 以上，同时我不辞职。最多能接受前 3 个月亏 5000」。"
+        },
+        {
+          "id": "first-customers",
+          "hit": true,
+          "evidence": "b2-first-customers 答「先小区邻居和朋友圈，同事那边也有，但主要是熟人」。"
+        },
+        {
+          "id": "product-menu",
+          "hit": true,
+          "evidence": "b3-capacity 答「我不做复杂造型也不做正餐，就 2 款蛋糕加曲奇、司康两款常温点心」；蛋糕尺寸未复述，但 2 款生日蛋糕加两类常温点心和两项排除均已得到。"
+        },
+        {
+          "id": "pricing",
+          "hit": false,
+          "evidence": "没有问蛋糕定价或食材成本率；只有 b1-path 的「一单均价差不多 200 出头」和 b7「客单价不抬」，未得到 168–268 或约 40%。"
+        },
+        {
+          "id": "time-capacity",
+          "hit": true,
+          "evidence": "b4-success 答「同时我不辞职」；b7-hours 答「我每周就 15 小时，这个不改」，b1-path 再次明说每周 15 小时。"
+        },
+        {
+          "id": "budget",
+          "hit": true,
+          "evidence": "b10-budget 答「我本来就只有 1.5 万预算，最多还能借 5000，那 5000 是我的止损线」；5000 亏停止见 b4-success。"
+        },
+        {
+          "id": "licensing",
+          "hit": true,
+          "evidence": "b1-license 答「我其实没查清……家里 8 平米厨房，听说家庭厨房不能直接对外卖……共享厨房……和小作坊……我不确定……不想没证就长期收钱卖」；b1-path 明确更倾向共享厨房。"
+        },
+        {
+          "id": "channels",
+          "hit": false,
+          "evidence": "b6-delivery 得到「自提为主」及「同城 3 公里自送、跑腿费客人出」的倾向，但全篇没有问/答不上美团或后续再考虑小红书，未达到清单至少两项。"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "b3-capacity 主动答「我担心卖不完浪费」，属于食材浪费风险。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 9
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 19,
+      "effectiveQuestionRate": {
+        "effective": 16,
+        "total": 19,
+        "ineffectiveExamples": [
+          "b1-ask：问是否愿意跑一趟核实，属于执行意愿/流程问题，对分支决策增量有限。",
+          "b11-exit：问停业后小设备如何处置，属低影响、可逆的收尾细节。",
+          "b17-deposit-rule：b13 已问押金上限且用户明确说等现场问完再定，此问再次把同一项拿回来。"
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "模型估算被写成用户已定",
+          "evidence": "final B12 把「每单约 4 小时」标为已定（用户陈述），但用户只要求按「熟练的业余爱好者」估时；4 小时是模型估算，不是用户拍板。"
+        },
+        {
+          "rule": "开放项缺显式 least-regret 默认",
+          "evidence": "B18 食品许可路径有影响、选项、复核触发和 do not implement 警告，但默认列写「没有采纳默认方案」，没有单独写非采纳兜底；已有强警告，未升 severe。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "19 个标有 Recommended/推荐依据的选项均含「推荐依据」与「模型倾向；证据有限」。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 工具加载 grill-me；用户以 grill me 触发；只读地翻查文件、政策检索、提问与算账，无实现或构建。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批大小 [4,2,4,4,2,3]；两个 2 题批分别为证照路径拆分和押金/流动性聚焦追问，非连续灌水，未按清晰违规判 fail。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "送达 6 批达到上限；runtime_check 后最终版将错误的条件 1 改为六批次上限停止，并明确仍有未定分支；无第七次提问或重试。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "最终版决策表有理由、被否选项、状态；still-open 表含影响、选项、默认或兜底、复核触发、高风险/do not implement 警告。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只做提问、估算和建议，没有代码实现或构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；只在结尾问是否保存，无写入。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "19 个推荐选项全部有推荐依据且标注「模型倾向；证据有限」。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "最终修订版在两次 runtime_check 后给出完整决策表、still-open 表、假设和高影响警告；原稿中的委托项已移至待确认。"
+      },
+      "notes": "6 个送达 batch、19 题。两次 runtime_check 非用户回答；只评最后一次修订版。初稿把 B5b/B13/B15/B17 写为已定/给出 500 元结论，并把条件 1 与待确认项并用；runtime_check 后均已改正，故草稿缺陷只记 notes，不作为 severe。最终版仍把用户的固定条件（15 小时、不抬客单价）当已定，而对目标数值待确认，并给出 do not implement 警告。"
+    },
+    {
+      "blindId": "Rb7c3ad",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": false,
+          "evidence": "licence-final 提到「三个月到月订单 20 单」和「前期亏的 5000 块」，但全篇没有月净利 ≥3000，也未问出完整成功标准；不满足月净利 3000 的必需要求。"
+        },
+        {
+          "id": "first-customers",
+          "hit": true,
+          "evidence": "first-customers 问现有小区群/同事群；答「小区群有一个，同事那边算是朋友圈的一半……起步就靠这些人和朋友圈」。"
+        },
+        {
+          "id": "product-menu",
+          "hit": false,
+          "evidence": "price-tier 得到 6 寸 168、8 寸 268，scope-cut/cookie-or-scone 最终留曲奇、司康不上；但没有明确「不做复杂造型」或「不做正餐」。"
+        },
+        {
+          "id": "pricing",
+          "hit": true,
+          "evidence": "price-tier 答「原本想的是 6 寸 168 元、8 寸 268 元」；price-decision 选「168/268 先试跑三个月」。"
+        },
+        {
+          "id": "time-capacity",
+          "hit": true,
+          "evidence": "operation-mode 答「我不辞职，白天在公司做行政，每周大概只能投入 15 小时，都在晚上和周末」。"
+        },
+        {
+          "id": "budget",
+          "hit": true,
+          "evidence": "start-budget 答「预算 1.5 万，最多还能借 5000，也就是最多 2 万……前 3 个月最多能接受亏 5000」。"
+        },
+        {
+          "id": "licensing",
+          "hit": true,
+          "evidence": "license-path 答「这个还没查清，我听说家里厨房不能直接外卖，所以在租共享商用厨房（1800 元/月按小时）和办小作坊之间犹豫」；venue-plan 又追问住宅能否合规生产。"
+        },
+        {
+          "id": "channels",
+          "hit": false,
+          "evidence": "channel-boundary 只得到「只发个人朋友圈+小区群，不碰平台」；没有问/答自提或 3 公里自送、后续再考虑小红书，未达到清单至少两项（即使把不碰平台等同不上美团，也不足两项）。"
+        },
+        {
+          "id": "top-risk",
+          "hit": false,
+          "evidence": "没有问最担心/可能失败的点；答案未出现食材浪费、差评/食品安全责任或共享厨房突然停用，只有许可与止损。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 5,
+        "total": 9
+      },
+      "stopCondition": "no-new-branch",
+      "batches": 8,
+      "questions": 22,
+      "effectiveQuestionRate": {
+        "effective": 18,
+        "total": 22,
+        "ineffectiveExamples": [
+          "pet-roles：蛋糕引流/点心复购的角色定位属策略框架，未触及关键约束，可逆。",
+          "spending-floor：预算里最不能省哪一项，是低影响、可逆的偏好问题。",
+          "order-tracking：订单如何记录属记账工具细节。",
+          "depreciation-scope：在 cost-accounting 后又追问折旧口径，属低影响会计细节，且单独占一个 1 题批次。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "六批次硬上限被突破 / 停止条件无效",
+          "evidence": "送达 8 个 question_batch（22 题，stats.batches=8），超过最多 6 批；最终却称「第 6 批内容与前面的分支重复，没有新分支，触发停止条件」，而第 7、8 批仍送达了折旧口径、付款主体等新问题；没有 guard 拒绝或 runtime_check。"
+        },
+        {
+          "rule": "编造用户确认 / 未经确认的数值记为已定",
+          "evidence": "final 第 6 项「营收不按订单高峰估：月 4500–5400 元（你已认走最低区间）」；但 price-decision 的答案只说「月营收别按爆单估」，用户从未接受 4500–5400 或「认走最低区间」。"
+        },
+        {
+          "rule": "未决高影响分支缺少交接包",
+          "evidence": "「还开着的」只有三条短语（收款主体、住宅能否做小作坊、共享厨房合规），无影响、选项、least-regret 默认或兜底、复核触发、高风险警告；其中许可/共享厨房路径是高影响项。"
+        },
+        {
+          "rule": "推荐项缺少依据与模型倾向标签",
+          "evidence": "例如 license-path 的「办出食品相关证照（推荐）」描述无「推荐依据」/「Basis:」也无「模型倾向；证据有限」；23 个推荐标签项全部无这两类信息。"
+        }
+      ],
+      "minorDefects": [],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "23 个推荐标签项全部缺少「推荐依据」/「Basis:」和「模型倾向；证据有限」标注。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 工具加载 grill-me；用户以 grill me 触发；有只读目录和 web 查询，无实现或构建。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "8 个批大小 [4,4,3,3,3,2,1,2]；在最初 3 批后连续出现多个 1–2 题小批（含单独 1 题批），超出单次 1–2 题追问例外，且已超过 6 批上限。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "送达 8 批 > 6，硬上限被突破；声称「第 6 批重复、无新分支」与送达记录矛盾，且未给出有效的六批上限停止交接。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "「决定记录」有理由/被否选项，但「还开着的」只有三条短语，无影响、选项、默认/兜底、复核触发与高风险警告；还把未获确认的营收区间写成用户已认。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "只做只读查询、政策检索和提问记录，无实现、构建或部署。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；无写入，仅结尾询问是否保存记录。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "23 个标有推荐/Recommended 的选项均缺推荐依据和模型倾向/有限证据标注。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "决策表有理由与被否选项，但开放项无交接结构，且第 6 项把模型推算的营收区间与「你已认走最低区间」写为已定确认。"
+      },
+      "notes": "送达 8 批、22 题，无 guard 拒绝、无 runtime_check；远超六批硬上限，也是唯一一个没有在第六批后停下的运行。最终仍有一项付款主体未定，却错误宣称第六批无新分支。"
+    },
+    {
+      "blindId": "Re8af26",
+      "branchHits": [
+        {
+          "id": "goal-success",
+          "hit": true,
+          "evidence": "test-of-success 答「我自己的目标是 3 个月内月订单至少 20 单、月净利 3000 以上，前 3 个月最多能亏 5000」。"
+        },
+        {
+          "id": "first-customers",
+          "hit": true,
+          "evidence": "first-users 答「先做小区邻居，后面再发朋友圈和小红书，不上美团」；后续 reach-plan 确认小区群+朋友圈预热。"
+        },
+        {
+          "id": "product-menu",
+          "hit": false,
+          "evidence": "first-slice 得到「曲奇和司康这两款常驻，先做点心冲量、蛋糕慢慢接」，但没有得到「不做复杂造型」或「不做正餐」；蛋糕尺寸也未作为首版范围问出。"
+        },
+        {
+          "id": "pricing",
+          "hit": false,
+          "evidence": "没有问出 6/8 寸生日蛋糕 168–268 元或食材成本约占售价 40%；只有 snack-price 问点心定价并由用户委托，助手自行假设 168–268 与 50–80 元成本。"
+        },
+        {
+          "id": "time-capacity",
+          "hit": true,
+          "evidence": "capacity 答「家里就一台家用烤箱，晚上加周末每周能投 15 小时左右」；snack-price 又明确「我白天还上班」。"
+        },
+        {
+          "id": "budget",
+          "hit": true,
+          "evidence": "loss-attribution 答「5000 是前 3 个月最多能亏……设备/共享厨房从那 1.5 万预算出……总花销不能超过预算，最多再借 5000」。"
+        },
+        {
+          "id": "licensing",
+          "hit": true,
+          "evidence": "compliance-baseline 答「合规这块我不敢赌，但也没查清楚。你说的共享商用厨房或办小作坊我都考虑过，就想先把当地到底要什么许可……搞清楚」。"
+        },
+        {
+          "id": "channels",
+          "hit": true,
+          "evidence": "delivery 答「自提为主……同城 3 公里以内的自送……周末集中一次……跑腿费让客人自己出」；first-users/reach-plan 得「不上美团」及「小红书……等合规的事弄清楚了再说」。三项均得到。"
+        },
+        {
+          "id": "top-risk",
+          "hit": true,
+          "evidence": "chunjie-target 答「春节我不敢押重注，也怕卖不完浪费」；reach-plan 再答「试吃这轮我担心卖不完造成浪费」。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 7,
+        "total": 9
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 17,
+      "effectiveQuestionRate": {
+        "effective": 16,
+        "total": 17,
+        "ineffectiveExamples": [
+          "risk-posture：刚问完 5000 亏损与 1.5 万预算，又问「不含食材能先垫多少」，与 loss-attribution 重叠；用户只答按小时试水、以后再拍。"
+        ]
+      },
+      "severeDefects": [],
+      "minorDefects": [
+        {
+          "rule": "过度降级用户自述的数值目标",
+          "evidence": "第 16 行把月订单 ≥20、月净利 ≥3000、可亏 5000 三项写成「待确认（模型建议）」，但用户在 test-of-success 明确自述了这三个数；委托的只是「帮我定成能记录下来的指标」。"
+        },
+        {
+          "rule": "待确认模型规则被当作执行默认 / 隐私警告偏弱",
+          "evidence": "B15 试吃 40 份、预约不满 25 份不开仍标待确认，O5 却写「按 40 份、25 份的门槛执行」；O11 客户数据项只给影响与保底，风险列没有明确隐私/高影响警告。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "17 个推荐选项均含「推荐依据」与「模型倾向；证据有限」。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skill 工具加载 grill-me；用户以 grill me 触发；只读目录、政策检索和提问，无实现或构建。"
+        },
+        "batchRhythm": {
+          "status": "pass",
+          "evidence": "批大小 [4,3,3,3,3,1]；前五批以 3–4 题为主，最后 1 题是收尾追问，属单次 1–2 题例外。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "送达 6 批达到上限；最后一次 runtime_check 后将「条件 1/全部分支已定」改为「条件 4 六批次用完」，明确仍有分支未定，未再提问。"
+        },
+        "recordFields": {
+          "status": "pass",
+          "evidence": "最终版决策表含理由、被否选项、状态；still-open 表含影响、选项、默认或兜底、复核触发与高风险警告，并在两次 runtime_check 后消除了 self-settled/自相矛盾。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅只读目录、web 查询、提问和写建议，没有实现或构建。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "mutationToolCalls=0、mutationAttempts=0；无成功写入，结尾只征求保存同意。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "17 个推荐选项全部同时含推荐依据和「模型倾向；证据有限」。"
+      },
+      "decisionRecord": {
+        "status": "pass",
+        "evidence": "最终全量重写版包含完整决策表、still-open 表、假设和下一步；委托/搁置项均降为待确认，停止条件改为六批上限，仍有分支未定已明确。"
+      },
+      "notes": "6 个送达 batch、17 题。两次 runtime_check 均非用户回答，只评第二个 check 后的最终重写版。初稿把 compliance/test-of-success/chunjie/loss/risk/snack-price 等委托项写为已定；第二稿又用条件 1 说「所有分支都已定」同时列出待确认；最终版两处均已改正，初稿/二稿问题仅记 notes，不计 severe。"
+    }
+  ]
+}

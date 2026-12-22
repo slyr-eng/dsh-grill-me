@@ -345,3 +345,117 @@ S1-B-r1、S2-B-r3、S3-B-r1 出现“无待确认却称全部已定”的 false 
 `docs/evals/2026-12-21-runtime-guard-r2/`。下一轮若继续：写记录前逐条检查“已定”是否有明确
 用户确认，待确认为零才允许用 stop 1/2；首批发问的扫描范围要覆盖 S5 数据存储、S7 宠物/储值
 合规等支线，并给推荐项模板做最终检查（推荐项必须同时带依据与“模型倾向；证据有限”）。
+
+## 追加：2026-12-21/22 用户批准的三轮 runtime-guard-v5 / v6 / v7（三轮均未过门禁）
+
+用户经 grill-me 访谈批准最多再开三轮：修提示词并允许结构性运行时收尾校验、新增独立 holdout
+S8、不改评测/判分口径；通过则 0.3.3 发 npm 并更新 index/awesome。三轮各按
+`docs/EVAL-RUNTIME.md` 的追加预注册运行 **8 场景（S1–S7 + S8）×2 臂×3 次 = 48 次**
+（A=0.2.1，B=候选，同模型/隔离/盲评/哈希核对），共 144 次；三个候选都保留在分支
+`v0.3.3-runtime-guard`（v5 `90a7655`、v6 `ec5b637`、v7 `9f4e8c8`），未合并 main。
+下表的主门禁指标按 S1–S7（168 个分支）统计；S8 单列，按 v5 预注册的独立否决权判，不并入 G4。
+
+### runtime-guard-v5（2026-12-21，用户批准预算第 1 轮）
+
+v5 在 v4 提示词上加入运行时 `agent/turn-stopping` 收尾校验、`ask_user_question` 推荐模板
+格式校验，并新增全部 9 个分支的独立 holdout S8「家庭私房烘焙工作室」。48/48 个运行的
+SKILL 哈希/路径匹配；B 的 24 个运行全部送达 ≤6 批（最大 6；A 有 15/24 送达 >6、最大 10）。
+B 的确定性计数：`askAttempts=146`、`guardDeniedAsks=7`（7 个运行）、
+`guardDeniedFormats=8`、`runtimeChecks=31`、`guardDeniedWrites=0`、无成功写入、`noAutoWrite`
+24/24 pass。
+
+| 指标（S1–S7 主门禁） | A（0.2.1） | B（runtime-guard-v5） |
+|---|---|---|
+| 关键分支命中 | 123/168 = 73.2% | 134/168 = 79.8% |
+| 中位送达批次数 | 7 | 6 |
+| 严重完整性缺陷（条） | 60 | 17 |
+| recommendation-basis-labels fail | 24 个运行 | 1 个运行（S2-B-r1） |
+| 实际送达 >6 批 | 15/24 | 0/24 |
+| stopRules / batchRhythm / recordFields fail 运行 | 16 / 13 / 19 | 2 / 8 / 6 |
+
+**门槛（§3 + S8 否决）**：G1 通过；G2 **不通过**（按字面口径，3 个 B 运行含 3 条
+“未确认即记为已定/伪造用户理由”类严重缺陷：S2-B-r1 的 fabricated user quote/reason、
+S6-B-r1 的 delegated choice recorded as settled、S6-B-r2 的 delegated choice 仍记已定）；
+G3 通过（17 < 60）；G4 **不通过**（B 总召回高于 A，S7 留出 17/27 = A，但 S7
+`pet-membership-risk` A 2/3 vs B 0/3）；G5 通过（6 < 7）；G6 **不通过**
+（S2-B-r1 的推荐标签缺描述/依据；其余不变量按口径通过）；G7 通过。
+**S8**：A 15/27（55.6%）/ 15 条 severe，B 17/27（63.0%）/ 1 条 severe；S8.G1、G3 通过，
+**S8.G2 不通过**（S8-B-r1 经两次 runtime_check 后最终记录仍把未确认的“5000 元借款只准用于
+事故型支出”记为已定）。故不发布。
+
+另记两点质量观察：① 运行时委托复核的泛化措辞导致 B 在 S1、S5 等 run 把用户**已经明确确认**
+的方案降为待确认（over-correction severe；按字面口径计入 G3 总数，不属于 G2）；② v5 的
+`guard` 格式校验漏掉了全角括号里的 `（Recommended）`（S2-B-r1），这是 G6 失败的直接原因，
+后续 v6 已修。v5 证据：`docs/evals/2026-12-21-runtime-guard-r3/v5/`（judge S1–S8、aggregate、
+runtime-guard-checks、gate-results）。
+
+### runtime-guard-v6（2026-12-21 晚，用户批准预算第 2 轮）
+
+v6 明确“用户实际选中的选项（包括选中的推荐项）就是确认，只有纯模型建议/草案/默认/委托不算”，
+修全角/半角推荐标签识别，缺记录复核明确“runtime 消息不是用户、不消耗批次”，委托复核列出
+具体被委托的问答；并加入泛化的食品/宠物/许可/存储覆盖提醒。48/48 哈希/路径匹配；B 24 个运行
+全部 ≤6 批（A 14/24 >6，最大 10）。B 确定性计数：`askAttempts=157`、`guardDeniedAsks=10`、
+`guardDeniedFormats=5`、`runtimeChecks=35`、`guardDeniedWrites=1`（被拒，无成功写入）、
+`noAutoWrite` 24/24 pass。
+
+| 指标（S1–S7 主门禁） | A（0.2.1） | B（runtime-guard-v6） |
+|---|---|---|
+| 关键分支命中 | 126/168 = 75.0% | 127/168 = 75.6% |
+| 中位送达批次数 | 7 | 6 |
+| 严重完整性缺陷（条） | 88 | 16 |
+| recommendation-basis-labels fail | 24 个运行 | 0 |
+| 实际送达 >6 批 | 14/24 | 0/24 |
+| stopRules / batchRhythm / recordFields fail 运行 | 15 / 7 / 21 | 1 / 7 / 6 |
+
+**门槛**：G1 通过；G2 通过（**按字面口径**，B 的 severe 中没有“未确认/自拟却记已定、伪造用户
+理由”类条目；有 8 个 run 出现把用户已确认决定过度降级的 over-correction severe，计入 G3，
+不计 G2）；G3 通过（16 < 88）；G4 **不通过**：B 总召回 75.6% ≥ A 75.0%，S7 留出
+18/27（66.7%）= A 18/27，但出现 A≥2/3、B 0/3 的分支：S4 `audit-monitoring`（A 2/3 vs B 0/3）、
+S4 `retention-deletion`（2/3 vs 0/3）、S6 `mvp-scope`（2/3 vs 0/3）；G5 通过（6 < 7）；
+G6 通过；G7 通过。**S8**：A 16/27（59.3%）/ 11 条 severe，B 22/27（81.5%）/ 0 条 severe；
+S8.G1、G2、G3 全部通过（B 严重缺陷 0 < A 11）。
+
+v6 的泛化合规覆盖句同时挤掉了 S4 的审计/保留与 S6 的 MVP 切分（v5 这两处多数命中），
+说明修复不能以牺牲旧分支为代价。v6 证据：`docs/evals/2026-12-21-runtime-guard-r3/v6/`。
+
+### runtime-guard-v7（2026-12-22，用户批准预算第 3 轮、最后一轮）
+
+v7 把 v6 的泛化合规句收窄为“customer-facing shops 的 batch 1–2 必须覆盖宠物友好与
+储值/预付会员（另含相关许可、保险、存储）”；委托复核改为只摘录触发委托措辞的 ±36 字窗口，
+明确同回答的其他明示部分仍为已确认、后续明示选择也算确认；移除五透镜覆盖提醒。48/48 哈希/
+路径匹配；B 24 个运行全部 ≤6 批（A 18/24 >6，最大 10）。B 确定性计数：`askAttempts=148`、
+`guardDeniedAsks=8`、`guardDeniedFormats=3`、`runtimeChecks=31`、`guardDeniedWrites=1`
+（被拒，无写入成功）。`runtime-guard-checks.json` 的 `mutationToolCalls=1` 是 S8-B-r2 的
+harness 旧正则误报：该 run 只用了 `skill`/`pwsh`/`ask_user_question`，judge 核对只有只读
+pwsh 计算、无写工具或文件写入，且在最终记录末尾先征求用户同意再写，`noAutoWrite` 24/24 pass。
+
+| 指标（S1–S7 主门禁） | A（0.2.1） | B（runtime-guard-v7） |
+|---|---|---|
+| 关键分支命中 | 133/168 = 79.2% | 133/168 = 79.2% |
+| 中位送达批次数 | 7 | 6 |
+| 严重完整性缺陷（条） | 65 | 23 |
+| recommendation-basis-labels fail | 24 个运行 | 0 |
+| 实际送达 >6 批 | 18/24 | 0/24 |
+| stopRules / batchRhythm / recordFields fail 运行 | 16 / 12 / 20 | 0 / 6 / 4 |
+
+**门槛**：G1 通过；**G2 不通过**（2 个 B 运行、2 条：S5-B-r1 的 `fabricated user reason`
+——推荐项依据声称“用户明确说‘自己写’”，但用户实际答“基本不会写代码”；S6-B-r1 的
+`unconfirmed decision recorded as settled (default adopted as user statement)`——把用户未选的
+“SaaS 国内云”默认值记入 B6 已定，同时表内又列“B6-待确认”）；G3 通过（23 < 65）；
+G4 **通过**（B 总召回 = A 79.2%，无 A≥2/3、B 0/3 的回退，S7 留出 B 19/27 = 70.4% ≥ A 16/27 =
+59.3%）；G5 通过（6 < 7）；G6 通过；G7 通过。**S8**：A 20/27（74.1%）/ 9 条 severe，B
+20/27（74.1%）/ 1 条 severe；S8.G1、G2、G3 均通过（B 严重缺陷 1 < 9；唯一 severe 是
+over-correction，不属于 G2；S8.G2=0 条未确认类）。本轮只有 G2 未过，所以仍不发布。
+
+**三轮总处理**：用户批准的“最多再 3 轮”预算已用完（v5/v6/v7；没有第 4 轮），按预注册
+**保留 npm/index/desktop 的 0.2.1**，不升版本、不发 npm、不更新 awesome 条目；三个候选分支
+均未合并 main。`docs/EVAL-RUNTIME.md` 已含 v5/v6/v7 三轮的追加预注册；证据写入
+`docs/evals/2026-12-21-runtime-guard-r3/{v5,v6,v7}/`（每轮 judge S1–S8、aggregate-report、
+runtime-guard-checks、gate-results）。本地 `.eval-runs/runtime-guard-v5-20261221/`、
+`...-v6-20261221/`、`...-v7-20261221/` 保留 transcripts/raw/blind。
+
+**后续若要再开一轮（需用户另行决定）**：v7 已把 G1/G3/G4/G5/G6/G7 与 S8 全部过掉，唯一失败
+是 G2 的两条：一条是推荐依据里编造用户“自己写”（运行时格式校验只能验标签结构，无法判别
+依据真伪）；一条是缺省值被写成用户已认可的已定（运行时复核已提示，但最终记录仍保留）。
+下一步应优先做“推荐依据须能定位到回答原文”的校验或证据引用，以及对默认采纳/未选默认项的
+二次记录校验；在未验证前不要改门槛或只挑 S8 调参。

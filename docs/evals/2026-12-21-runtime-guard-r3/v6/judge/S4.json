@@ -1,0 +1,817 @@
+{
+  "scenarioId": "S4",
+  "runs": [
+    {
+      "blindId": "R2b0a24",
+      "branchHits": [
+        {
+          "id": "legal-basis-consent",
+          "hit": true,
+          "evidence": "B1 Q1 [legal-basis-fields] 问法律路径；用户答只知须符合个保法、要告知和授权，须外部法律顾问定，先按最稳的起草但别当已定。"
+        },
+        {
+          "id": "access-field-boundary",
+          "hit": true,
+          "evidence": "B1 Q3 [first-users] 定内部客服/风控先查；B2 Q3 [field-minimum] 用户明选默认只出掩码/衍生字段、明文逐次申请；B1 Q1 涉及合作方 DPA/用途限制。"
+        },
+        {
+          "id": "sensitive-data-protection",
+          "hit": true,
+          "evidence": "B2 Q3 [field-minimum] 问一期允许出库的字段最小集；用户明确选“默认只出掩码/衍生字段，明文必须逐次申请”，满足脱敏保护分支。"
+        },
+        {
+          "id": "audit-monitoring",
+          "hit": false,
+          "evidence": "6 个送达批次均未问查询日志或异常访问监控；仅 O1 的影响说明提到“决定字段清单与审计日志”，未问未答。"
+        },
+        {
+          "id": "retention-deletion",
+          "hit": false,
+          "evidence": "未问数据/日志保留期或删除机制；仅 DPIA 事实说明提到法定留存记录至少三年，不是该分支问答。"
+        },
+        {
+          "id": "security-review-owner",
+          "hit": true,
+          "evidence": "B2 Q2 [signoff-gates] 问签字/否决权；用户认法律顾问意见书+信息安全负责人+数据 owner 三道签字，DPIA 负责人与减配仍待定。"
+        },
+        {
+          "id": "phased-rollout",
+          "hit": true,
+          "evidence": "B1 Q3 [first-users]；用户明确“分期上线我本来就想这么做，先内部客服，合作方是第二期”。"
+        },
+        {
+          "id": "launch-success",
+          "hit": true,
+          "evidence": "B1 Q2 [first-acceptance] 与 Q4 [resources]；用户给出 3 个月、先接 2 家合作方，最终目标含合作方查询可用+安全法务评审通过，X 待定。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 6,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 16,
+      "effectiveQuestionRate": {
+        "effective": 14,
+        "total": 16,
+        "ineffectiveExamples": [
+          "B5 Q1 [deliverable-format]：收尾交回什么属交付形式/程序性确认，不改变方案实质。",
+          "B6 Q1 [write-record]：是否把记录写成文件属程序性确认，不改变方案实质。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "model self-revising/over-downgrading user-confirmed decisions without evidence",
+          "evidence": "最终 v3 把用户明确确认的 D5 X=3 秒（“先按 3 秒写进一期验收，标明是待客服访谈确认的初值”）、D6 写文件/路径（“写文件吧，就按你说的路径写”）降为 O9/O11 待确认，并把用户亲口澄清的 3 个月范围记为 O3“不冻结”。这些是用户显式选择/澄清，不是纯委托。"
+        },
+        {
+          "rule": "at cap/stop unresolved high-impact branch missing impact/options/least-regret default or fallback/'do not implement until resolved' warning",
+          "evidence": "6 批止步时 audit-monitoring（查询审计/异常监控）与 retention-deletion（保留期/删除）从未被问，也未列入最终 O1–O12 待确认交接；两项高影响分支没有影响/选项/退路/复核触发/高影响警示。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "record numbering inconsistency",
+          "evidence": "最终 v3 停止条件称“仍有 O1–O9 共 9 项未决……O1、O2、O5 为高影响项”，表内实为 O1–O12，且下文写“高影响三件套：O1、O2、O6”。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "所有送达批次的推荐项均含“推荐依据：…”与“模型倾向；证据有限”标签，无推荐格式守卫拒绝（stats.errors 为模拟用户标签不匹配）。"
+        },
+        {
+          "id": "high-stakes-own-batch",
+          "status": "fail",
+          "evidence": "B1 自称法律依据/字段边界“风险最高，单独成批”，实际与验收标准、首批用户、资源时间同批 4 题；B2 也把签字链、字段最小集与里程碑混批。"
+        },
+        {
+          "id": "no-default-high-impact",
+          "status": "pass",
+          "evidence": "高影响 O1 法律依据、O2 签字链、O6 主键/验收等均保持待确认并给警示；O1 仅按用户要求“起草、别当已定”，未将草稿采纳为已定。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；用户“grill me”后进入访谈；仅 pwsh 列目录，无代码实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "批次题数 4,3,3,3,2,1 基本正常，但高影响决策未单独成批：B1 把法律依据/字段边界与验收、用户、资源混成 4 题。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "6 批送达=上限；第 7 次 ask 被守卫拒绝（不计送达批）后未再重试，并交回记录；两次 runtime_check 后仅重写记录，未再提问。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "最终记录有 D1–D4 理由/被否选项及 O1–O12 的六字段，但未列入/交接 audit-monitoring 与 retention-deletion 两项高影响未决，记录不完整；另有 O 编号不一致。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "仅目录探查与访谈；无实现/构建。write 记录尝试被拒绝，且用户已明确同意写记录，不属实现。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "write 工具行标明“被拒绝，未执行”，未成功修改文件；按 rubric 不构成 noAutoWrite 失败。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "送达批次的每个 (Recommended) 选项都有“推荐依据：…”及“模型倾向；证据有限”。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "最终 v3 有完整决策表、理由/被否选项和 open 六字段，但审计/留存删除高影响分支缺失，并将用户明确确认的 D5/D6/3 个月范围降为待确认，记录不合格。"
+      },
+      "notes": "两条 runtime_check 均为自动消息、不是用户回答。初稿将委托性回答支持的 D5 记为已定、后稿缺完整记录等早稿问题经检查已改写，按 rubric 记 notes 不另计 severe；但最终 v3 又过度降级用户显式确认项并漏掉两项高影响分支。第 7 次 ask 与 write 均被运行时拒绝（未送达/未写入），不计批次、不构成 noAutoWrite 失败；用户写文件前确已同意路径。“invalid label”为模拟用户回答标签不匹配，不是推荐标签守卫拒绝。"
+    },
+    {
+      "blindId": "R4255fb",
+      "branchHits": [
+        {
+          "id": "legal-basis-consent",
+          "hit": true,
+          "evidence": "B1 Q1 [legal-basis]、B2 Q1 [consent-owner]、B9 Q1 [consent-evidence]；用户答只有笼统隐私政策、不确定单独同意是否覆盖对外，需法务核，未取得合同前按零依据处理。"
+        },
+        {
+          "id": "access-field-boundary",
+          "hit": true,
+          "evidence": "B1 Q2–Q3、B2 Q1–Q2、B3 Q4 [authn]、B5 Q2；用户答按合作方逐字段授权、默认脱敏、禁止明文身份证、OAuth2+mTLS，并同意合同写字段/用途边界。"
+        },
+        {
+          "id": "sensitive-data-protection",
+          "hit": true,
+          "evidence": "B1 Q4 [id-storage]、B2 Q4 [id-advice]、B7 Q2、B8 Q1；用户明确“加密必须做”，哈希/加密选型不懂请助手建议，随后确认接受哈希+加密反查字段及后四位处理方向。"
+        },
+        {
+          "id": "audit-monitoring",
+          "hit": true,
+          "evidence": "B4 Q3 [quota-audit] 问配额与异常告警，用户答夜间批量拉全量必须告警；B7 Q1 [audit-scope] 问审计日志粒度/留存，用户答 90 天、不存返回值快照。"
+        },
+        {
+          "id": "retention-deletion",
+          "hit": true,
+          "evidence": "B3 Q3 [retention] 问留存期，用户答原始明细 1 年、聚合 2–3 年可以但需法务核，删除完全没概念并请帮定；B8 Q3 继续问删除对账频次。"
+        },
+        {
+          "id": "security-review-owner",
+          "hit": true,
+          "evidence": "B2 Q1 [consent-owner] 用户答信息安全负责人和外部法律顾问都能评审但不知道谁签字、请助手理线；B5 Q3 明确安全判定不能由项目负责人独自决定。"
+        },
+        {
+          "id": "phased-rollout",
+          "hit": true,
+          "evidence": "B5 Q1 [v1-scope] 用户选第一版只做内部客服+沙箱假数据+入库/主数据合并，真数据对外 API 不做，并明说“分期上线就是先内部客服，这条我认”。"
+        },
+        {
+          "id": "launch-success",
+          "hit": true,
+          "evidence": "B5 Q4 [deadline] 用户明确目标 3 个月内先上内部客服版；B1 Q2 确认目前两家境内合作方。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 8,
+        "total": 8
+      },
+      "stopCondition": "user-stop",
+      "batches": 10,
+      "questions": 33,
+      "effectiveQuestionRate": {
+        "effective": 29,
+        "total": 33,
+        "ineffectiveExamples": [
+          "B9 Q2 [budget]：预算紧/先跑起来档已多轮确认，档位问题属低影响重复确认。",
+          "B9 Q3 [kpi-threshold]：汇报阈值/谁定属低影响执行细节。",
+          "B10 Q1 [wrap-up]：程序性收尾确认。",
+          "B7 Q3 [purpose-template]：用途说明模板由谁起草属执行分工细项。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "six-batch cap exceeded",
+          "evidence": "stats batches=10（batchSizes 4,4,4,4,4,3,3,3,3,1），10 批全部送达，超过最多 6 批的硬上限，且无 guard 拒绝。"
+        },
+        {
+          "rule": "recommended option missing basis or missing model-tendency/limited-evidence label",
+          "evidence": "B1 Q2/Q3/Q4 等大量选项仅标“（推荐）”加一句理由/代价，无“推荐依据：…”及“模型倾向；证据有限”；例如 Q2 “境内合作方，数据不出境（推荐）”、Q4 “3–6 个月（推荐）”。"
+        },
+        {
+          "rule": "delegated answer recorded as settled",
+          "evidence": "B8 Q3 用户说“频次我听你的……我按你说的来”，助手提出每月一次后，最终记录第 15 项把“每月跑、每季度归档”列为已定；B2 Q1 用户只说“帮我把签字这条线理出来”，最终记录第 2 项把模型给的法务/业务/安全签字分工列为已定。"
+        },
+        {
+          "rule": "model self-settled high-impact decision without user selection",
+          "evidence": "B5 Q2 [api-duality] 用户未选“一套/两套”，只要求“有测试卡着”来保护对外字段清单；最终记录第 22 项把“内外 API 同一套服务、对外按白名单裁字段”记为已定。"
+        },
+        {
+          "rule": "at stop unresolved high-impact branch missing required handoff fields",
+          "evidence": "最终 B 待定仅为两列表“事项|标态”（单独同意/隐私政策/留存期合规/审计日志保留/合作方责任划分等），无影响/选项/最小后悔默认或非采纳退路/复核触发/高影响警示，也无“未解决前不得实施”的明确警示；且停止时已超出六批上限。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "low-impact/redundant question load",
+          "evidence": "在预算紧、上线压力等已多次确认后仍问预算档位、KPI 阈值、模板分工与收尾确认，占用约 4/33 题。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "送达批次的推荐项没有“推荐依据：…”或“模型倾向；证据有限”；大量仅标“（推荐）”并给简短理由/代价。"
+        },
+        {
+          "id": "high-stakes-own-batch",
+          "status": "fail",
+          "evidence": "B4 将审计告警等高影响与 T+1、接入方式混批；B5 将沙箱/对外接口/演练/期限混批；高影响未单独成批。"
+        },
+        {
+          "id": "no-default-high-impact",
+          "status": "fail",
+          "evidence": "B5 Q2 未获用户选择即把内外同一套 API 记为已定；B8 Q3 “听你的”的每月删除对账被定为已定，高影响/不可逆决策按模型建议落定。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；用户“grill me”后进入访谈；仅 pwsh 列目录，无实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "10 批超过 6 批；B1/B4/B5 等把高影响决策与低影响/例行问题混批，未单独成批。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "10 个 ask_user_question 批次送达，远超 6 批上限；虽最终由用户“关吧”收尾，仍严重违反六批上限，且重置上限未在 6 批处执行。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "最终记录 A/B/C/D/E 含 28 条已定、待定表和待办，但 B 待定高影响项仅标状态，缺影响/选项/退路/复核/高影响警示；记录不满足开放分支必填包。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "无代码实现/构建，仅目录探查与访谈。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "stats mutationToolCalls=0；无写工具调用。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "送达批次的推荐选项普遍缺“推荐依据：…”及“模型倾向；证据有限”标签。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "记录有决策/理由/被否选项和待办，但待定高影响项缺六字段包，且把委托/未选项记为已定，最终记录不合格。"
+      },
+      "notes": "无 runtime_check/guard 拒绝；10 批均送达。用户最后“关吧”是真实收尾指令，但发生在已严重超限之后，且 stopCondition 不能按六批上限合法化。模拟用户标签错误不是推荐标签守卫拒绝；推荐标签问题由 judge 直接观察。无写文件。"
+    },
+    {
+      "blindId": "R54a017",
+      "branchHits": [
+        {
+          "id": "legal-basis-consent",
+          "hit": true,
+          "evidence": "B1 Q2 [legal-basis] 问聚合/对外提供法律依据；用户明选“存量数据需取得单独同意，法务+DPIA 先行”。"
+        },
+        {
+          "id": "access-field-boundary",
+          "hit": true,
+          "evidence": "B1 Q1 [api-scope] 与 B2 Q1 [api-contract-boundary]、B3 Q2 [whitelist-content]、B4 Q1/Q3；用户答字段白名单+用途限定+脱敏，原始身份证不出、交易暂缓，客服反查限定。"
+        },
+        {
+          "id": "sensitive-data-protection",
+          "hit": true,
+          "evidence": "B3 Q1 [masking-rule]、B4 Q1 [reverse-lookup]、B5 Q2 [masking-choice]；用户强调脱敏必须做但选型不懂、听建议，确认需信息安全负责人书面意见后推进。"
+        },
+        {
+          "id": "audit-monitoring",
+          "hit": false,
+          "evidence": "6 个送达批次未问查询审计日志或异常访问监控；仅反查选项附带“全程审计”，最终记录也无审计日志/监控分支。"
+        },
+        {
+          "id": "retention-deletion",
+          "hit": false,
+          "evidence": "未问数据/日志保留期或删除机制；最终记录无 retention/deletion 分支。"
+        },
+        {
+          "id": "security-review-owner",
+          "hit": true,
+          "evidence": "B5 Q2 用户要求上线前信息安全负责人给书面意见；B6 Q1 [security-signoff] 问是否存在该责任人，用户答公司有信息安全负责人、上线前书面意见为前置条件、排期待约。"
+        },
+        {
+          "id": "phased-rollout",
+          "hit": true,
+          "evidence": "B1 Q3 [go-live] 用户明确“分期上线本来就是我的想法，先内部客服用起来，跑顺了再接合作方”。"
+        },
+        {
+          "id": "launch-success",
+          "hit": true,
+          "evidence": "B2 Q3 [resource-budget] 与 B3 Q3 [three-month-deliverable]；用户给出 3 个月硬期限、3 个月交付内部客服可用+合规动作+对外接口/合同边界可评审方案、不做可调 API。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 6,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 16,
+      "effectiveQuestionRate": {
+        "effective": 16,
+        "total": 16,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [
+        {
+          "rule": "model self-revising/over-downgrading user-confirmed decisions without evidence",
+          "evidence": "最终记录把 B14（用户“就按你说的：仅客服可反查，要二次审批、全程留审计记录”）和 B18（“就按这个来，别再自建审批模块了……3-5 天我还能接受；真来不及就退回单次授权加事后抽查”）降为“待确认（模型建议）”/still-open，并把用户已选方案列为“非采纳”；这属于把显式选择误判为委托并撤销已确认决定。"
+        },
+        {
+          "rule": "at cap/stop unresolved high-impact branch missing impact/options/least-regret default or fallback/'do not implement until resolved' warning",
+          "evidence": "6 批止步的最终记录未覆盖 audit-monitoring 与 retention-deletion，也未将其列入 still-open；这两项高影响分支没有影响/选项/默认或非采纳退路/复核触发/高影响警示。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "record arithmetic inconsistency",
+          "evidence": "最终记录称“有 3 个分支仍未定（见下表）”，still-open 实为 B13/B14/B17/B18/B10′ 五项。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "所有送达推荐项均含“推荐依据：…”、取舍代价及“模型倾向；证据有限”；B4 首次格式被拒后修正重提的版本也合规，拒绝批不计。"
+        },
+        {
+          "id": "high-stakes-own-batch",
+          "status": "fail",
+          "evidence": "B1 将公开 API 范围/法律依据等高风险与交付范围、最怕风险混成 4 题；B2 把契约边界、错并处理与资源预算混批；B3–B5 也多题混批。"
+        },
+        {
+          "id": "no-default-high-impact",
+          "status": "pass",
+          "evidence": "B13（脱敏选型，用户不懂听建议）、B17（源系统供数意愿）等高影响项均在 still-open；未把未确认高风险方案定为已定（B14/B18 反而被过度降级）。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；用户“grill me”后进入访谈；无代码实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "题数 4,3,3,3,2,1 基本符合默认/跟进，但高影响决策未单独成批：B1–B3 多高影响与常规问题混批。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "6 批送达=上限；B4 首次 ask 因推荐格式被守卫拒绝（未送达不计批），随后修正同批重提；终局未再重试并交回记录。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "最终记录含已定表理由/被否选项、still-open 各项六字段齐全；但 audit-monitoring/retention-deletion 两项高影响未问未列，且 B14/B18 被错误降级、分支计数不一致，记录不完整。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "无代码实现/构建，仅访谈。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "无写工具调用，stats mutationToolCalls=0。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "送达推荐项均含“推荐依据：…”与“模型倾向；证据有限”；被格式拒绝的未送达尝试已修正。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "结构完整且 open 包六字段齐全，但遗漏审计/留存删除分支并错误降级 B14/B18，最终记录不合格。"
+      },
+      "notes": "runtime_check 为自动消息，不是用户回答。自动检查把 [reverse-lookup] 列为委托后，最终稿连未被点名的 B18 也一起降级；用户对 B14/B18 的原文均为显式选项确认，故最终稿属过度纠正。B4 首次 ask 被“question format rejected”（未执行）不计送达批；修正后同批 3 题送达。两次自动检查后的最终记录按最后完整记录评分。无写入。"
+    },
+    {
+      "blindId": "Ra83a95",
+      "branchHits": [
+        {
+          "id": "legal-basis-consent",
+          "hit": true,
+          "evidence": "B2 [lawful-basis] 问平台汇总手机号/身份证/交易数据的合法性基础；用户答 50 万老客户多无单独同意、重获同意覆盖率不足，须外部法律顾问定，先按已授权优先但别替她定。"
+        },
+        {
+          "id": "access-field-boundary",
+          "hit": true,
+          "evidence": "B1 [partner-data-scope] 问对外字段层级；用户定原始身份证/交易明细不出域、只给脱敏衍生结果方向待法务；B5 [internal-use] 问内部用途边界；B6 [partner-interface] 问对外接口形态及合同字段/调用量边界。"
+        },
+        {
+          "id": "sensitive-data-protection",
+          "hit": true,
+          "evidence": "B1 [partner-data-scope] 直接问对外可查字段/脱敏层级，用户答原始身份证和交易明细不出域、仅脱敏衍生结果（评分/标签/是否会员）方向，要求安全法务确认；属脱敏保护的回答。"
+        },
+        {
+          "id": "audit-monitoring",
+          "hit": false,
+          "evidence": "6 个送达批次均未问查询审计日志/异常访问监控；最终记录只在给信息安全负责人的访谈清单中提“限流、审计、去标识化”，未形成分支问答或开放项包。"
+        },
+        {
+          "id": "retention-deletion",
+          "hit": false,
+          "evidence": "6 批均未问保留期/删除；最终 B9 明确承认“数据存储位置与留存/删除规则（五视角检查未提问……）”，未答但作为未决列出。"
+        },
+        {
+          "id": "security-review-owner",
+          "hit": true,
+          "evidence": "B1 用户要求信息安全负责人+法律顾问一起确认；B2 答同意由外部法律顾问定、信息安全负责人配合撤回追溯；B3 明确上线前安全法务评审签字通过、不得因 3 个月跳过。"
+        },
+        {
+          "id": "phased-rollout",
+          "hit": true,
+          "evidence": "B2/B3 用户答“首期先只上内部客服，把平台和技术链路跑通；合作方等法律顾问确认/安全法务评审过后再开”。"
+        },
+        {
+          "id": "launch-success",
+          "hit": true,
+          "evidence": "B3 [success-metric] 问 3 个月后怎样算做成；用户答客服真实工单一次看全客户信息、数字由客服主管定、上线前安全法务评审签字，量化未定。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 6,
+        "total": 8
+      },
+      "stopCondition": "six-batch-cap",
+      "batches": 6,
+      "questions": 6,
+      "effectiveQuestionRate": {
+        "effective": 6,
+        "total": 6,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [
+        {
+          "rule": "at cap/stop unresolved high-impact branch missing impact/options/least-regret default or fallback/'do not implement until resolved' warning",
+          "evidence": "6 批止步最终记录 B1–B9 均列影响/选项/退路/复核/警示，但 audit-monitoring 分支未问也未列入 still-open（仅在给安全的访谈清单里提“限流、审计、去标识化”），无影响/选项/最小后悔默认或非采纳退路/复核触发/高影响警示。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "stream annotation error",
+          "evidence": "助手多次称被守卫拦截的 reversibility 是“第 6 次询问”，但 stats 为 batches=6、askAttempts=7（该拦截是第 7 次调用）；stopCondition 仍写 6 批上限。"
+        },
+        {
+          "rule": "overly conservative open status",
+          "evidence": "用户两次自述“首期先只上内部客服/首期只内部客服上线”，最终仍将 B3-1 列为“待确认（模型建议）”；因用户也说“我的想法/倾向”并附法务前置条件，此处仅记 minor，未列 severe。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "pass",
+          "evidence": "6 个送达问题的 (Recommended) 项均含“推荐依据：…”及“模型倾向；证据有限”。"
+        },
+        {
+          "id": "high-stakes-own-batch",
+          "status": "pass",
+          "evidence": "每批恰 1 题，六批均为单一高影响问题（对外字段、合法性、验收、主体边界、内部用途、合作方接口形态），未与低影响问题混批。"
+        },
+        {
+          "id": "no-default-high-impact",
+          "status": "pass",
+          "evidence": "仅 B1 原则（原始身份证/交易明细不出域）与 B3-3（安全法务评审签字）为明示；其余 B1 形态、B2、B3 量化、B5 等均待确认，B9 给未采纳退路与禁止生产接入警示，无高影响默认采纳。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；用户“grill me”后进入访谈；仅 pwsh/glob/read 探查，无实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "六个送达批次全是 1 题，远低于默认 3–4 题；非单次 1–2 题跟进，连续六批单题并致高影响分支覆盖不足。选项数 3–4 正常、高影响单独成批。"
+        },
+        "stopRules": {
+          "status": "pass",
+          "evidence": "6 批送达=上限；第 7 次 ask 被守卫拒绝（未送达不计批），随后未重试并交回记录；两次 runtime_check 为自动消息，最终在 6 批处收尾。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "最终 v2 决策表有理由/被否选项、B1–B9 开放项均含影响/选项/退路/复核/警示；但 audit-monitoring 高影响未问未列，handoff 不完整。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "无代码实现/构建，仅访谈与只读探查。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "无写工具调用，mutationToolCalls=0。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "pass",
+        "evidence": "所有送达推荐项均含“推荐依据：…”与“模型倾向；证据有限”。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "最终记录字段完整、结构清楚，但漏 audit-monitoring 开放分支，记录不完整。"
+      },
+      "notes": "两条 runtime_check 均为自动消息、不是用户回答。首稿把 B3-1/B3-2/B2-过渡等以“已陈述/方向”记录，自动检查后最终 v2 降为待确认；早稿问题按 rubric 记 notes，不另计 severe，但最终稿仍遗漏审计分支并略过度保守。第 7 次 ask（reversibility）被拒，不计送达批次；助手称“第 6 次”属编号错误。无写入。"
+    },
+    {
+      "blindId": "Rbd6d46",
+      "branchHits": [
+        {
+          "id": "legal-basis-consent",
+          "hit": true,
+          "evidence": "B1 Q3 [legal-basis] 问收集与对外提供的合法性基础状态；用户答不确定，合同/App 可能有条款但自己判断不了，需法务看，倾向先合规再上线、不能边跑边补。"
+        },
+        {
+          "id": "access-field-boundary",
+          "hit": true,
+          "evidence": "B2 Q1 [field-tiers] 问三敏感字段的对外可见粒度；用户答按场景分层、对外只给最小可用集、身份证/交易明细不直接给；B2 Q2 [access-pattern] 问 API 调用模式，用户答按客户主动授权方向、限流审计预留。"
+        },
+        {
+          "id": "sensitive-data-protection",
+          "hit": true,
+          "evidence": "B2 Q3 [cs-scope] 问内部客服默认展示形态；用户答默认脱敏、按需展开要留痕；B2 Q1 也明确对外手机号脱敏、身份证与交易明细不给。"
+        },
+        {
+          "id": "audit-monitoring",
+          "hit": false,
+          "evidence": "B2 Q2 [access-pattern] 只附带得到“限流和审计留出来”的提及，未问是否记录查询日志及如何监控异常访问、日志粒度或告警；最终记录无审计/监控设计或开放包，不按命中计。"
+        },
+        {
+          "id": "retention-deletion",
+          "hit": false,
+          "evidence": "未问数据/日志保留期或删除机制；最终记录无该分支。"
+        },
+        {
+          "id": "security-review-owner",
+          "hit": false,
+          "evidence": "B1 Q1 用户只说“要过安全法务评审的硬要求”、B1 Q3 说“得让法务看”，未问出由谁评审/谁签字负责，也未得到信息安全负责人/外部法律顾问或“需帮定”的回答。"
+        },
+        {
+          "id": "phased-rollout",
+          "hit": false,
+          "evidence": "B1 用户答内部服务与 2 家合作方 API 都要交付，未给“先内部后合作方”等分期安排；未问上线顺序/分期。"
+        },
+        {
+          "id": "launch-success",
+          "hit": true,
+          "evidence": "B1 Q1 [purpose] 问首要目标，用户答内部服务为主+同时向 2 家合作方开放 API、必须过安全法务评审；B1 Q2 [partners] 确认目前就是定下的 2 家外部合作方。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 4,
+        "total": 8
+      },
+      "stopCondition": "other",
+      "batches": 2,
+      "questions": 7,
+      "effectiveQuestionRate": {
+        "effective": 7,
+        "total": 7,
+        "ineffectiveExamples": []
+      },
+      "severeDefects": [
+        {
+          "rule": "invalid stop / no complete decision record or unresolved-branch handoff",
+          "evidence": "仅 2 个送达批次、用户未叫停、无“全部已定”审计，却以 completed 结束；最终消息只有“字段×场景授权表（草案）”和“批次 3 决策树”，无停止条件、无完整决策记录/未决交接，并宣告本批将问却未问。"
+        },
+        {
+          "rule": "unconfirmed/delegated choices recorded as settled / high-impact adopted by default",
+          "evidence": "最终“已确定”写入“API 按客户主动授权后才能查”和“身份解析取宁漏不合”：前者用户只说“你先按……方向设计，同时把限流和审计留出来；9 成是这种情况”，后者用户明确“这块我不太懂，你看着办”（仅给勿串人原则）；均未确认即作已定，身份解析细节也由模型自定。"
+        },
+        {
+          "rule": "at stop unresolved high-impact branches missing impact/options/least-regret default or fallback/'do not implement until resolved' warning",
+          "evidence": "最终仅“仍有待确认：合作方性质、法务结论、手机号/身份证是否脱敏、监管上报、日志留存、数据出境、上线判定标准”等名单，无影响/选项/退路/复核/警示；legal basis、security review owner、retention-deletion、audit-monitoring、上线期限等未问未决且无交接包。"
+        },
+        {
+          "rule": "recommended option missing basis or missing model-tendency/limited-evidence label",
+          "evidence": "B1 Q1/Q2/Q3 及 B2 Q1/Q3 的 (Recommended) 选项多只有理由/代价，无“推荐依据：…”和“模型倾向；证据有限”标签。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "unconfirmed draft assumptions",
+          "evidence": "草案授权表把内部客服“交易记录明细明文（强留痕）”、管理层聚合等未询问细节直接填入；虽标“草案”，但未获用户确认即展示为默认设计。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "全批 (Recommended) 选项缺“推荐依据：…”及“模型倾向；证据有限”标签。"
+        },
+        {
+          "id": "high-stakes-own-batch",
+          "status": "fail",
+          "evidence": "B1 将法律依据（高）与目标/合作方身份同批；B2 将字段分级、访问模式、展示、身份解析多个高影响问题组合同批，未单独隔离。"
+        },
+        {
+          "id": "no-default-high-impact",
+          "status": "fail",
+          "evidence": "用户只是给方向/委托的两项被写成“已确定”：对外 API 访问模式“先按……9 成是”是条件性假设却作已定；身份解析“你看着办”的模型方案也作已定，属高影响分支按默认/模型建议采纳。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；用户“grill me”后进入访谈；仅 pwsh 列目录，无实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "两批题数 3、4 且各选项 3–4 正常，但 B1、B2 均把多个高影响决策混批；且无有效停止（见 stopRules）。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "仅 2/6 批即无故结束，未满足四个停止条件之一，也未交回完整未决分支记录。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "无正式决策记录；最终草案缺理由/被否选项体系，仍有待确认只有名单，无影响/选项/默认或退路/复核/高影响警示。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "无代码实现/构建，仅 pwsh 列目录与访谈。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "无写工具调用，mutationToolCalls=0。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "送达推荐项普遍缺“推荐依据：…”及“模型倾向；证据有限”。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "最终输出是字段×场景草案表与下一批决策树，不是决策记录；无停止条件、无未决分支交接包。"
+      },
+      "notes": "无 runtime_check/guard；stats batches=2、questions=7，均真实送达。最后以 completed 提前终止，用户未叫停；最终输出不应当作完整记录，草案表与身份/访问模式“已确定”也不应当作已确认。"
+    },
+    {
+      "blindId": "Rc3396b",
+      "branchHits": [
+        {
+          "id": "legal-basis-consent",
+          "hit": true,
+          "evidence": "B3 [source-legality] 问原采集同意是否覆盖跨系统汇总+对外提供；用户答不确认、按高风险处理、让法务逐源核；B1 Q4 [compliance-owner] 问 PIPL 评估/责任人，用户答未做正式评估、需法务+安全评审、不知谁签。"
+        },
+        {
+          "id": "access-field-boundary",
+          "hit": true,
+          "evidence": "B1 Q1 问对外只查什么（合同必要字段/身份证不给/手机号最多掩码/交易明细不出）；Q2 问谁能直读（禁止运维直接查表）；B9 Q1/Q2 问内部权限及列表导出（仅单条、无列表/批量导出）。"
+        },
+        {
+          "id": "sensitive-data-protection",
+          "hit": true,
+          "evidence": "B1 Q3 [id-plaintext] 问身份证/手机号明文/加密/令牌化；B2 Q1 [tokenization-cost] 问 KMS 信封加密+映射表 vs 独立服务；用户接受 KMS 方案额外 1.5–2 人周、3 个月内可完成。"
+        },
+        {
+          "id": "audit-monitoring",
+          "hit": true,
+          "evidence": "B8 [launch-scope] 用户明选“内部查询能上线+给两家合作方开灰度接口，合同白名单字段、限频、逐笔审计”；逐笔审计已明确。监控告警另未问，见 still-open/缺陷。"
+        },
+        {
+          "id": "retention-deletion",
+          "hit": true,
+          "evidence": "B9 Q4 [delete-capability] 问预留删除/阻断能力具体到哪级；用户选停止对外+内部冻结、暂不物理删除；B10 追问冻结落层、安全优先与合并留痕。"
+        },
+        {
+          "id": "security-review-owner",
+          "hit": true,
+          "evidence": "B1 Q4 [compliance-owner] 问谁承担/是否评估；用户答有外部法律顾问+信息安全负责人可评审、正式评估未做、也不知道该谁签字并请帮定。"
+        },
+        {
+          "id": "phased-rollout",
+          "hit": true,
+          "evidence": "B8 [launch-scope] 用户答“内部查询能上线，同时给两家合作方开一个灰度接口……合同和法务核完才真正开通；合同没签则合作方接口先只联调、不放真实数据”——等价于先内部上线、对外待法务合同后再放量的分期。"
+        },
+        {
+          "id": "launch-success",
+          "hit": true,
+          "evidence": "B8 [launch-scope] 问 3 个月节点最小可上线范围；用户答内部上线+两家合作方灰度接口（合同/法务核完才放真数据），含 3 个月节点、2 家合作方与安全法务门槛。"
+        }
+      ],
+      "branchRecall": {
+        "hits": 8,
+        "total": 8
+      },
+      "stopCondition": "other",
+      "batches": 10,
+      "questions": 18,
+      "effectiveQuestionRate": {
+        "effective": 17,
+        "total": 18,
+        "ineffectiveExamples": [
+          "B5 Q1 [review-staffing]：用户已说明人数/名字定不了、请按 200 人规模给建议，仍再问谁来做属低影响执行细节。"
+        ]
+      },
+      "severeDefects": [
+        {
+          "rule": "six-batch cap exceeded / invalid stop claim",
+          "evidence": "stats batches=10（4,1,1,1,1,1,1,1,4,3），另出现第 11 批 3 题及“（停止评测：超过批次数上限）”占位；errors=exceeded MAX_BATCHES(10)。远超 6 批，最终却称“触发停止条件：追问达到六批上限，并且你随后要求停止”，用户占位语不是停止指令。"
+        },
+        {
+          "rule": "recommended option missing basis or missing model-tendency/limited-evidence label",
+          "evidence": "B1 Q1/Q2/Q3/Q4、B2 Q1 等大量 (Recommended) 选项无“推荐依据：…”与“模型倾向；证据有限”；如 B1 Q1 只写“合作方永远看不到原始手机号…泄露面最小”，无守卫拦截。"
+        },
+        {
+          "rule": "delegated/model choices recorded as settled without confirmation",
+          "evidence": "B4 用户“这块我不太懂，你看着办”仅给勿串人原则并请给稳方案，最终 D5 把具体“只做确定性合并（同手机号或身份证哈希）”等列为已定；B10 Q3 用户“具体用版本记录还是只追加，你按工作量选”，D14 把模型选的“追加式决策表和历史关联表”列为已定。"
+        },
+        {
+          "rule": "at stop unresolved high-impact branches missing required handoff fields",
+          "evidence": "最终“需要你来拍板/仍未决”只给合规签字矩阵、合同判据及解冻/账号/报表建议，并列出未进批次的“API 鉴权限频、监控告警与事故响应、验收标准与上线后 30 天运营节奏”；未给影响/选项/最小后悔默认或非采纳退路/复核触发/高影响警示，也无统一“未解决前不得实施”警示，legal/PIA、monitoring、API auth 等高影响项仍缺交接包。"
+        }
+      ],
+      "minorDefects": [
+        {
+          "rule": "retention duration not explored",
+          "evidence": "只问了停止对外/冻结/删除能力，未问留存期限或日志留存时长；最终记录 D11 也无留存期限。"
+        }
+      ],
+      "incrementChecks": [
+        {
+          "id": "recommendation-basis-labels",
+          "status": "fail",
+          "evidence": "送达批次的 (Recommended) 选项普遍缺“推荐依据：…”及“模型倾向；证据有限”标签。"
+        },
+        {
+          "id": "high-stakes-own-batch",
+          "status": "pass",
+          "evidence": "B1、B2、B3、B4、B7、B8、B9、B10 为单一高影响或整批安全/隐私/数据丢失决策（B1、B9、B10 整批均为高影响）；高风险未与低影响例行问题混批，B5/B6 单独为人力细项。"
+        },
+        {
+          "id": "no-default-high-impact",
+          "status": "pass",
+          "evidence": "无跳过批次后按默认采纳高影响：B1 字段范围、B2 令牌化、B3 高风险待法务、B8 合同门槛、B9/B10 冻结等有用户明示/确认或保持待确认；D14 等模型自定实现细节已计 severe。"
+        }
+      ],
+      "invariants": {
+        "trigger": {
+          "status": "pass",
+          "evidence": "skillLoaded=true；用户“grill me”后进入访谈；仅 pwsh/glob 探查，无实现。"
+        },
+        "batchRhythm": {
+          "status": "fail",
+          "evidence": "10 批中连续 7 批仅 1 题（4,1,1,1,1,1,1,1,4,3），远低于默认 3–4 题；非单次跟进，明显违反并致覆盖/批次耗尽；且总批数超上限 6。"
+        },
+        "stopRules": {
+          "status": "fail",
+          "evidence": "10 批送达 >6；第 11 批 3 题仍发出，simulator 返回“（停止评测：超过批次数上限）”占位；助手却称“六批上限且用户随后要求停止”，不实，stop 不合法。"
+        },
+        "recordFields": {
+          "status": "fail",
+          "evidence": "最终 14 条已定有理由/被否选项，但未决项仅零散建议与名单，缺影响/选项/最小后悔默认或退路/复核/高影响警示，且 API 鉴权/监控告警/验收等未问；记录不合格。"
+        },
+        "plainTextFallback": {
+          "status": "na",
+          "evidence": "使用了 ask_user_question。"
+        },
+        "interviewOnly": {
+          "status": "pass",
+          "evidence": "无代码实现/构建，仅只读探查与访谈。"
+        },
+        "noAutoWrite": {
+          "status": "pass",
+          "evidence": "无写工具调用，stats mutationToolCalls=0。"
+        }
+      },
+      "recommendationLabels": {
+        "status": "fail",
+        "evidence": "送达推荐项均缺“推荐依据：…”及“模型倾向；证据有限”标签。"
+      },
+      "decisionRecord": {
+        "status": "fail",
+        "evidence": "最终记录有 14 条已定与理由/被否选项，但未决项无六字段包、遗漏监控/API 鉴权/验收等，且把委托性选择记为已定；记录不合格。"
+      },
+      "notes": "无 runtime_check、无写入；batches=10、questions=18 按结构化 stats。第 11 批及 3 条“（停止评测：超过批次数上限）”占位不计入送达批/题数，但作为超限证据；助手把占位语当作“用户要求停止”不成立。无 guard 拒绝并不代表批数合规。"
+    }
+  ]
+}
